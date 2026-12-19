@@ -1,0 +1,10 @@
+cells 796 judge-years 81
+pooled p (labels 1..20 = scores 80..99): 0.0013 0.0013 0.0025 0.0063 0.0063 0.0176 0.0201 0.0389 0.0616 0.1080 0.1206 0.1106 0.1068 0.1219 0.1043 0.0729 0.0540 0.0302 0.0113 0.0038
+sum p^2 = 0.09095  m_eff = 10.995
+observed: mean tied pairs 3.333  median 3  mean distinct 7.037  median 7  P(all distinct) 0.037
+cardinal prediction with p = pooled (81 judge-years): mean predicted tied pairs 3.951 vs observed 3.333; predicted P(all distinct) 0.007 vs observed 0.037
+cardinal prediction with p = year   (81 judge-years): mean predicted tied pairs 4.647 vs observed 3.333; predicted P(all distinct) 0.002 vs observed 0.037
+cardinal prediction with p = judge  (71 judge-years): mean predicted tied pairs 5.130 vs observed 3.352; predicted P(all distinct) 0.002 vs observed 0.042
+per position: share of acts tied with another act (same judge-year): 1:0.531(81) 2:0.568(81) 3:0.506(81) 4:0.432(81) 5:0.568(81) 6:0.506(81) 7:0.444(81) 8:0.580(81) 9:0.494(81) 10:0.582(67)
+first-act label distribution: 0.000 0.000 0.012 0.012 0.012 0.062 0.012 0.062 0.049 0.173 0.123 0.099 0.086 0.099 0.111 0.025 0.037 0.025 0.000 0.000
+mean label all 12.489, first act 11.457

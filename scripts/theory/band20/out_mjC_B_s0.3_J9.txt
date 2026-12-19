@@ -1,0 +1,3 @@
+# policy=B sigma=0.3 J=9 m=20 n=10 N=20000 seed=2026
+P(advancing set = true top 3) = 0.7545(0.0030)   P(true top 3 strictly separated) = 0.7399(0.0031)
+per position k: P(true-top-3 act at k advances): 0.8539(0.0046) 0.9038(0.0038) 0.9319(0.0032) 0.9490(0.0028) 0.9390(0.0031) 0.9289(0.0033) 0.9307(0.0033) 0.9243(0.0034) 0.9069(0.0037) 0.9023(0.0038)

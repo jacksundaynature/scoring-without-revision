@@ -1,37 +1,43 @@
 # Scoring without revision: order-preserving integer labels for items arriving in random order
 
+2026-12-19 (version 2)
+
 2026-12-19 (version 1)
 
-> **Status.** Version 1, 2026-12-19. Written by AI systems (Anthropic Claude; refereed by OpenAI Codex, which also contributed Theorem 4′ and several proof repairs; see "Verification"). **No human has verified any proof or computation.** The only human contribution is the check of two column headers of the data against a broadcast recording (§8.5 (a)). Statements about novelty mean only that we found nothing equivalent in the literature we searched (listed in §9). Every result carries one of these labels:
+> **Status.** Version 2, 2026-12-19. Written by AI systems: Anthropic Claude wrote the text, and OpenAI Codex refereed it. Codex also contributed Theorems 4′, 4″ and 6.2–6.5, Theorem 8.2, the general-$n$ remainder in Theorem 9.2, several proof repairs and certified numerical bounds; see "Verification". **No human has verified any proof or computation.** Version 2 adds the following:
+>
+> - the fourth exact layer and the strip $n=m-1$ (§§5–6);
+> - top-$K$ selection (§8);
+> - a judge who knows the quality distribution, compared with the observed score distribution (§9);
+> - top-3 selection by a panel (§10);
+> - sections on data and on running order, disclosure and review (inserted separately).
+>
+> Statements about novelty mean only that we found nothing equivalent in the literature we searched (§13). Every result carries one of these labels:
 > **[proved]** a proof is given here;
 > **[Lean]** also machine-checked in Lean 4 / Mathlib, with no `sorry` and only the standard axioms `propext`, `Classical.choice`, `Quot.sound`;
 > **[computed]** verified by exact rational computation over the stated range;
+> **[simulated]** Monte Carlo with a fixed seed and standard errors;
 > **[conjecture]**.
 > The models are mathematical models. They make no claim about how any real judge behaves.
 
 ## Abstract
 
-A judge sees $n$ performances one at a time, in uniformly random order. Right after each performance the judge must give it an integer score from a scale of $m$ values, and a score can never be changed. The judge sees only how the new performance ranks against the ones already seen. How should the judge score so that the final scores reproduce the true order with no ties and no inversions?
+A judge sees $n$ performances one at a time, in uniformly random order. Right after each one, the judge must give it an integer score from a scale of $m$ values, and a score can never be changed. The judge sees only how the new performance ranks against those already seen. How should the judge score so that the final scores reproduce the true order?
 
-We first reduce the problem to binary trees. A strategy that ignores the global history is a binary tree $T$ with $m$ nodes, and it succeeds exactly when the random binary search tree (BST) built from the $n$ items embeds in $T$.
+A strategy that ignores the global history is a binary tree with $m$ nodes, and it succeeds exactly when the random binary search tree (BST) of the $n$ items embeds in it. This tree construction goes back to the sparse case of *secretary ranking* (Assadi, Balkanski and Paes Leme), which gives asymptotic bounds. We study the exact finite optimisation.
 
-This tree construction goes back to the sparse case of *secretary ranking* (Assadi, Balkanski and Paes Leme), which gives asymptotic bounds. We study the exact finite optimisation.
+- **Strict order.**
+  - *Worst case [proved, Lean; essentially known].* Strict order can be guaranteed against every arrival order iff $m\ge2^n-1$.
+  - *Universal bound [proved, Lean].* The success probability is at most $1-(2^n-1-m)/n!$.
+  - *Exact optima [proved].* With $h=\lfloor\log_2(m+1)\rfloor$, the optimum and all optimal first scores are known in closed form for $n\le h+4$, for $n=m-1$ and for $n=m$. In all these cases a heap-shaped tree is optimal, and adaptivity gains nothing over a clairvoyant bound.
+  - *Computation [computed].* The heap is optimal for all $n,m\le320$.
+  - *Conjecture A.* The heap is optimal in general.
+  - *First score.* The first score that is optimal for every $n$ sits at a power of two from one end of the scale.
+- **Top-$K$ selection.** Asking only that the best $K$ acts be scored strictly above the rest changes the answer [proved]. The worst-case threshold becomes $m\ge\binom nK+1$, polynomial rather than exponential in $n$. Forbidding inversions costs nothing. On a twenty-value band the best first score for selecting three of ten acts leaves twice as much room above as below.
+- **A judge who knows the quality distribution [proved; computed].** For such a judge the expected number of tied pairs is $\binom n2\sum p_i^2$ for label frequencies $p$. We compare this judge with the rank-only judge (adaptivity is worth more for strict order, prior knowledge for ties on narrow scales) and with the observed score distribution of eleven contest editions. That distribution resolves the top of the field coarsely compared with the quantiser that is optimal for selecting three acts.
+- **Running order, disclosure and revision (§12) [simulated; some statements proved].** In a model of irrevocable integer scoring calibrated to the score data, strict order consistency alone gives only a small running-order effect at the cut ($D_{\rm adv}=+0.017$), whereas a lower score level for the first few acts gives a large one ($+0.35$ to $+0.53$); among the specifications examined, only the latter could reproduce the observed pattern in which the first three positions rank worse (mean normalised rank gap $+0.194$), and the data do not determine its size. Showing all scores after each act with a moderate reaction is nearly equivalent in the model to never showing them, while showing other judges' scores for the current act before committing lowers the rate of selecting exactly the true top three by 0.013–0.034 when there is no low start, in line with an effective-panel-size theorem (seven judges who each put weight 0.6 on the earlier judges' mean act like 3.34 independent judges). A full rescoring after the last act removes the order effect exactly, whereas the effect of revising a single act depends strongly on how ties among the candidate acts are broken.
 
-Results:
-
-- **Worst case [proved, Lean; essentially known].** Against an adversarial order, strict order can be guaranteed iff $m\ge2^n-1$.
-- **Universal upper bound [proved, Lean].** For every adaptive strategy and $m\ge1$, the success probability is at most $1-(2^n-1-m)/n!$.
-- **Exact optima at the first three non-trivial sizes [proved].** For $h=\lfloor\log_2(m+1)\rfloor$, the optimum is known in closed form at $n=h+1$, $h+2$ and $h+3$, together with the complete sets of optimal first scores. The case $n=h+3$ is due to the referee (OpenAI Codex).
-  - In these cases a *heap-shaped* tree is optimal, and adaptive play gains nothing over a clairvoyant bound.
-  - The same holds on the diagonal $m=n$, where heap optimality is a theorem of Dobrow and Fill.
-- **Computation [computed].** For all $n\le m\le150$ and for $n\le16$, $m\le260$, the heap is optimal.
-  - The only first scores that can be optimal for every $n$ sit at a power of two from one end of the scale, not in the middle. Necessity is proved for every $m$.
-- **Conjecture A** says that the heap is optimal for all $n$ and $m$.
-
-Two variations change the picture.
-
-- If the goal is instead the fewest tied pairs, the optimal first score is central.
-- If there are several judges with independent perception noise, each following a deterministic strategy, the first performer's own total is a constant (Proposition 5). Simulations show a resulting effect of position in the running order.
+With several judges and perception noise, the first act's own total is fixed by the strategy (Proposition 5), and simulations show the resulting effects of position.
 
 ---
 
@@ -47,13 +53,15 @@ If the first act gets a score near the top and a later act is better still, the 
 
 This is the "no relabelling" extreme of *online list labelling* (order maintenance): items arriving online receive integer labels whose order must match the order of the items. In the classical problem, relabelling is allowed and its cost is minimised. Here relabelling is forbidden, and we ask for the probability, over a uniformly random arrival order, that the labelling is strictly order-preserving.
 
-We stress that this is a model. We do not claim that actual judges follow (or should follow) any of the strategies below. Section 8.5 reports descriptive statistics of the scores of one real contest; it describes the inputs of the model and does not test it.
+We stress that this is a model. We do not claim that actual judges follow (or should follow) any of the strategies below. Real scores enter in two places only: as summary statistics compared with models (§9), and in the separate data section.
 
-**Main messages.**
+**What this paper adds.**
 
-1. With $m$ labels and an adversarial order, $\lfloor\log_2(m+1)\rfloor$ items can be kept in order: 6 on a 0–100 scale, 4 on a band of 21 values. Random order helps a lot, but not completely. For 10 acts the best achievable probability of a fully correct order is about $0.198$ on 21 values and $0.916$ on 101 values (Table 1).
-2. When the goal is a fully correct order, the first score that is optimal for every $n$ is *not* the middle of the scale. Up to mirror symmetry it leaves exactly $2^k-1$ free values on one side: labels 38 or 64 on a 101-value scale, 8 or 14 on 21 values. This is proved to be necessary for every $m$, and sufficiency is computed. The corresponding policy is the "heap" tree used for array-embedded heaps.
-3. With several judges, a deterministic first score cannot depend on what the judges perceive, so the first act's own total is a constant. In simulations the first position is then strongly affected, in a direction that matches whether the first score sits below or above the centre.
+1. **Strict order, exactly.** With $m$ labels and an adversarial order, $\lfloor\log_2(m+1)\rfloor$ items can be kept in order: 6 on a 0–100 scale. Random order helps a lot, but not completely: for 10 acts the best probability of a fully correct order is $0.170$ on 20 values and $0.916$ on 101 values. We find the exact optimum in four layers above the worst-case threshold ($n\le h+4$), next to the diagonal ($n=m-1$, $m$) and, by computation, for all $n,m\le320$. In every case it is attained by the heap-shaped tree used for array-embedded heaps (§§5–6).
+2. **The first score depends on the goal.** For a fully correct order, the first score that is optimal for every $n$ is not central: it leaves exactly $2^k-1$ values free on one side. For fewest ties it is central (§7). For top-$K$ selection it leaves more room above than below (§8).
+3. **Selection is much easier than ordering.** Separating the top $K$ needs $\binom nK+1$ labels in the worst case, against $2^n-1$ for full order (§8).
+4. **Prior knowledge against adaptivity.** A judge who knows the quality distribution and scores by quantiles is governed by the effective number of labels $1/\sum p_i^2$. Compared with the rank-only judge, such a judge loses for strict order but wins for ties when the scale is narrow. The observed score distribution is compared with both (§9).
+5. **Panels.** With several judges, a deterministic first score does not depend on perception, so the first act's own total is fixed. In simulations this produces position effects. Policies that are optimal for one noiseless judge can behave very differently in a noisy panel (§10).
 
 ---
 
@@ -111,7 +119,7 @@ This threshold is essentially folklore. Assadi, Balkanski and Paes Leme [ABP, §
 - ($\ge$) The midpoint strategy keeps every gap at $g+1\ge\lfloor (m+1)/2^k\rfloor$ after $k$ items.
 - In random order every relative-rank sequence has positive probability, which gives the consequence. $\square$
 
-*Formalisation* (`../../lean/WorstCase.lean`). The game state is the multiset of gap sizes. `Win s (n+1)` says: for every gap size $g\in s$ chosen by the adversary there is $a<g$ with `Win (a ::ₘ (g-1-a) ::ₘ s.erase g) n`. Proved statements:
+*Formalisation* (`lean/WorstCase.lean`). The game state is the multiset of gap sizes. `Win s (n+1)` says: for every gap size $g\in s$ chosen by the adversary there is $a<g$ with `Win (a ::ₘ (g-1-a) ::ₘ s.erase g) n`. Proved statements:
 
 - `win_iff : Win s n ↔ ∀ g ∈ s, n ≤ Nat.log 2 (g+1)`
 - `worst_case : Win {m} n ↔ n ≤ Nat.log 2 (m+1)`
@@ -135,7 +143,7 @@ $$V(n,m)\le L(n,m)\le 1-\frac{2^n-1-m}{n!}.$$
 
 An earlier version of these notes omitted the zero-gap cases. The referee supplied them, and they were already present in the Lean proof. $\square$
 
-The hypothesis $m\ge1$ is needed: for $(n,m)=(2,0)$ and $(3,0)$ the right-hand side is negative. *Formalisation* (`../../lean/UpperBound.lean`): `L` is defined by well-founded recursion into `ℚ`, and the proved statement is `L_upper : 1 ≤ m → L n m ≤ 1 - (2^n - 1 - m)/n!`. A sanity check `#eval` reproduces $L(4,7)=2/3$, $L(5,7)=1/3$, $L(4,5)=1/3$ and $L(6,7)=1/9$. The modelling step $V\le L$ (the probabilistic semantics of adaptive strategies) is not formalised.
+The hypothesis $m\ge1$ is needed: for $(n,m)=(2,0)$ and $(3,0)$ the right-hand side is negative. *Formalisation* (`lean/UpperBound.lean`): `L` is defined by well-founded recursion into `ℚ`, and the proved statement is `L_upper : 1 ≤ m → L n m ≤ 1 - (2^n - 1 - m)/n!`. A sanity check `#eval` reproduces $L(4,7)=2/3$, $L(5,7)=1/3$, $L(4,5)=1/3$ and $L(6,7)=1/9$. The modelling step $V\le L$ (the probabilistic semantics of adaptive strategies) is not formalised.
 
 ---
 
@@ -197,14 +205,41 @@ The proof follows the same pattern as Theorem 4:
 
 Example: $V(9,101)=24719/25920$.
 
-**Corollary [proved].** For every $m$ and every $n\le h(m)+3$, the heap is optimal and $V(n,m)=L(n,m)$. Conjecture A therefore holds in these layers.
+**Theorem 4″ ($n=h+4$) [proved by the referee (OpenAI Codex), with finite computational bases; reviewed line by line and recomputed by us].** Keep the notation of Theorem 4′. Write $D^{(3)}_h$ for its numerator $D_h$, $E^{(3)}_h$ for $E_h$, and $p=2^{h-1}$.
+
+*Ingredients.*
+
+- A second periodic function:
+  $$\theta(r)=10\lfloor r/8\rfloor+\vartheta_{r\bmod 8},\qquad(\vartheta_0,\dots,\vartheta_7)=(0,0,0,0,1,3,5,7).$$
+- Four polynomials in $h$, of degrees 6, 4, 2 and 6:
+  $$\lambda_h=130+\sum_{t=4}^h(t+3)\alpha_t,\qquad \mu_h=108+\sum_{t=4}^h(t+3)\beta_t,\qquad \nu_h=6h^2+42h-88,$$
+  $$\eta_h=\lambda_h+\tfrac12(\mu_h+\nu_h)+50+2E^{(3)}_{h+1}.$$
+
+*Statement.* For $h\ge3$ and $m=2^h-1+r$ with $0\le r<2^h$,
+$$V(h+4,m)=L(h+4,m)=1-\frac{\mathcal D_h(r)}{(h+4)!},\qquad \mathcal D_h(r)=2^h\eta_h-\lambda_h r-\mu_h\lfloor r/2\rfloor-\nu_h\psi(r)-40\,\theta(r),$$
+and the heap attains this value.
+
+*Optimal first labels.*
+
+- For $h\ge4$, a first split $(a,b)$ is optimal iff $p-1\le a,b\le2p-1$ and at least one of the offsets $a-(p-1)$, $b-(p-1)$ is divisible by $8$.
+- For $h=3$ only the two heap labels are optimal.
+- For $h\le2$ the cases are finite. At $(n,m)=(6,6)$ the value is $1/36$ with labels $3,4$; at $(6,m)$ with $m\le5$ success is impossible.
+
+*Idea of the proof.* The structure is the same as for Theorems 4 and 4′, one layer deeper.
+
+- Inside the central window the factor-scaled deficit of a split exceeds $\mathcal D_h(r)$ by $G(x+y)-G(x)-G(y)$, where $G=\mu_h\lfloor\cdot/2\rfloor+\nu_h\psi+40\theta$. This depends only on the offsets mod 8, is positive unless one offset is $\equiv0$, and is checked on the $7\times7$ table of nonzero residues.
+- A child above the window loses at least $(\lambda_h-\alpha_{h+1}-\beta_{h+1}-12)t$.
+- Children below the window are excluded by three polynomial inequalities, each certified by positive Newton coefficients.
+- The heights $h\le4$ are covered by finite computations: the 26 bases $(6,3..6)$, $(7,7..14)$, $(8,15..30)$, together with the exact value $8!A_9(7)=156160$ used at $h=5$.
+
+**Corollary [proved].** For every $m$ and every $n\le h(m)+4$, the heap is optimal and $V(n,m)=L(n,m)$. Conjecture A therefore holds in these layers.
 
 **Example ($m=101$, a 0–100 scale).** Here $h=6$.
 
 - At $n=7$ the optimal first labels form the interval $[38,64]$, i.e. scores 37–63 on 0–100.
 - At $n=8$ they are the even labels $38,40,\dots,64$.
 - At $n=9$ (Theorem 4′) the condition becomes $a\equiv3$ or $a\equiv1 \pmod 4$, so the set is again the even labels $38,\dots,64$.
-- At $n=10$ [computed] the set shrinks to $\{38,40,46,48,54,56,62,64\}$.
+- At $n=10$ (Theorem 4″: offsets divisible by 8) the set shrinks to $\{38,40,46,48,54,56,62,64\}$, and $V(10,101)=332299/362880$ is now proved.
 - Only the two heap labels, 38 and 64, are optimal for every $n$ (§6).
 
 ---
@@ -218,7 +253,8 @@ These are exactly the subtree sizes of the array-embedded (heap-shaped) binary t
 **Theorem 5 [computed; exact rational arithmetic].** The success probability of the heap tree equals the clairvoyant bound, $P_{H_m}(n)=L(n,m)$, on the following ranges:
 
 - by us: all $n\le m\le 150$, and all $n\le16$ with $m\le260$;
-- independently by the referee: all $0\le n,m\le200$, and $n\le12$ with $m\le510$.
+- independently by the referee: all $0\le n,m\le320$ (every root split compared with the heap split in exact integer arithmetic), and $n\le12$ with $m\le510$;
+- spot checks by the referee near $m\approx2n$ (up to $m=640$) and near the diagonal (up to $m=2063$), without a violation.
 
 Hence on these ranges:
 
@@ -240,7 +276,7 @@ Further values: $V(9,101)=24719/25920$ and $V(8,101)=3293/3360$. The smallest $m
 
 *Remarks.*
 
-- Theorems 3, 4 and 4′ prove Conjecture A for all $n\le h(m)+3$.
+- Theorems 3, 4, 4′ and 4″ prove Conjecture A for all $n\le h(m)+4$.
 - The diagonal $m=n$ is also proved; see Proposition 6.1 below.
 
 **Proposition 6.1 ($m=n$) [proved; heap optimality is known].** The proof of the formula is the referee's.
@@ -260,19 +296,68 @@ That the heap shape minimises $\prod_v|T_v|$, uniquely up to independent left/ri
 **Proposition 6 (reduction to dyadic endpoint inequalities) [proved].** Fix $n$ and $m$ with $h=h(m)$ and $n\le 2h$. Assume the heap tree attains $L(j,x)$ for all $j<n$ and $x<m$ (induction hypothesis), and put $A_n(x)=\sum_{j<n}\delta(j,x)$. On the window
 $$x=2^{h-1}-1+r,\qquad 0\le r\le W:=2^{h-1},$$
 write $\varphi(r)=A_n(x)$ and suppose
-$$\text{(C1)}\quad \varphi(r_1)+\varphi(r_2)\ge\varphi(0)+\varphi(r_1+r_2)\qquad (r_1+r_2\le W),$$
-$$\text{(C2)}\quad \varphi(r_1)+\varphi(r_2)\ge\varphi(W)+\varphi(r_1+r_2-W)\qquad (r_1+r_2\ge W).$$
+$$\text{(D1)}\quad \varphi(r_1)+\varphi(r_2)\ge\varphi(0)+\varphi(r_1+r_2)\qquad (r_1+r_2\le W),$$
+$$\text{(D2)}\quad \varphi(r_1)+\varphi(r_2)\ge\varphi(W)+\varphi(r_1+r_2-W)\qquad (r_1+r_2\ge W).$$
 Then, among *balanced* first splits (both gaps in the window), the heap split is optimal, and its value is $\frac1n\{A_n(s)+A_n(t)\}$.
 
-*Proof.* For balanced splits $h(a)+h(b)\ge 2h-2\ge n-2$, so by Lemma X (applied split by split) $\Delta_n(a,b)=A_n(a)+A_n(b)$. The heap split has $r_s=0$ or $r_t=W$, and (C1)/(C2) say that moving to that endpoint does not increase the sum. $\square$
+*Proof.* For balanced splits $h(a)+h(b)\ge 2h-2\ge n-2$, so by Lemma X (applied split by split) $\Delta_n(a,b)=A_n(a)+A_n(b)$. The heap split has $r_s=0$ or $r_t=W$, and (D1)/(D2) say that moving to that endpoint does not increase the sum. $\square$
 
 The statement concerns balanced splits only. It does not claim that the overall minimum equals the min-plus convolution; see the caution after Lemma X.
 
-- (C1) and (C2) hold **[computed]** for all $n\le16$ and all windows up to $x\le255$: 181,008 inequalities, no violation (`dyadic_test.py`).
-- At $n=h+2$, $\varphi$ is affine minus $2\lfloor r/2\rfloor$, and (C1)/(C2) reduce to the superadditivity of $\lfloor\cdot/2\rfloor$. This is the mechanism behind Theorem 4.
+- (D1) and (D2) hold **[computed]** for all $n\le16$ and all windows up to $x\le255$: 181,008 inequalities, no violation (`dyadic_test.py`).
+- At $n=h+2$, $\varphi$ is affine minus $2\lfloor r/2\rfloor$, and (D1)/(D2) reduce to the superadditivity of $\lfloor\cdot/2\rfloor$. This is the mechanism behind Theorem 4.
 - Unbalanced splits still need a separate argument, as in steps 4–5 of the proof of Theorem 4.
 - At $n=h+3$ the residue structure mod 4 in Theorem 4′ plays the same role.
 - The 0–100 case $(n,m)=(10,101)$ satisfies $n\le 2h=12$, so it is inside the scope of Proposition 6. The narrow-band cases $(10,m\le31)$ are not ($2h\le8$), and there they rest on Theorem 5 alone.
+- At $n=h+4$ the residues are taken mod 8 (Theorem 4″).
+
+### 6.3 Next to the diagonal, a failed proof strategy, and asymptotics
+
+All results in this subsection are due to the referee (OpenAI Codex). We reviewed each one line by line and recomputed the finite parts.
+
+**Integer form.** For a fixed tree $T$, the number $c_T(n)=n!\Pr[\mathrm{BST}_n\subseteq T]$ is an integer. It counts the sequences of $n$ distinct vertices of $T$ in which every vertex appears after its parent. For a root with subtrees $A$ and $B$,
+$$c_T(n)=\sum_j\tbinom{n-1}{j}c_A(j)\,c_B(n-1-j).$$
+The clairvoyant bound has the same integer recursion with a maximum over root splits.
+
+**Theorem 6.2 ($n=m-1$) [proved, using Dobrow–Fill].** For every $m\ge1$,
+$$V(m-1,m)=L(m-1,m)=m\,L(m,m).$$
+The heap attains this value, and for $m\ge2$ the optimal first labels are exactly the two heap labels.
+
+*Why.*
+
+- A history of $m-1$ vertices in a tree with $m$ vertices has exactly one completion. Hence $c_T(m-1)=c_T(m)$ for every fixed tree.
+- For the bound, fix a split $(a,b)$ with $a+b=m-1$. At horizon $m-1$ only two terms of the recursion survive, $j=a-1$ and $j=a$. By induction both carry the product $C(a,a)C(b,b)$. Their binomial weights add up, by Pascal's rule, to the single weight $\binom{m-1}{a}$ of the horizon-$m$ recursion.
+- So every split scores the same at horizons $m-1$ and $m$, and the diagonal result (Proposition 6.1) transfers, including the uniqueness of the optimal root split.
+
+We checked the identity and the optimal labels for $m\le90$.
+
+**Remark (a natural proof strategy fails) [proved].** One might try to prove Conjecture A by moving one node at a time across the root towards the heap split, never decreasing any coefficient. At $(n,m)=(6,7)$ the root scores $6!\times$(success) of the splits $(0,6),(1,5),(2,4),(3,3)$ are $20,48,45,80$; we recomputed these. From $(1,5)$ both one-node moves lower the score, yet $(3,3)$ is best. The scores are relaxation maxima, so choosing other subtrees cannot help either. This blocks that particular strategy; it is not a counterexample to Conjecture A.
+
+**Theorem 6.3 (every fixed layer of the heap) [proved, for the heap only].** Fix $k\ge1$ and write $1-P_{H_m}(h+k)=\widehat B_{h,k}(r)/(h+k)!$ with $m=2^h-1+r$, $0\le r\le2^h$. Then for all $h\ge k-1$
+$$\widehat B_{h,k}(r)=2^hU_k(h)+r\,W_k(h)+Q_{k,\,r\bmod 2^{k-1}}(h).$$
+Here $U_k$ and $W_k$ are polynomials of degree at most $2k-2$, the periodic part has degree at most $2k-4$, and $Q_{k,0}=0$.
+
+*Why.*
+
+- For $h\ge k$ the cross terms of the two heap children vanish.
+- One heap child has offset $0$ or $2^{h-1}$, which is divisible by every period $2^{i-1}$ with $i\le k$.
+- The deficit therefore obeys a linear recursion in $h$, with weights $(h+k-1)!/(h+i-1)!$, and discrete summation raises the degrees as stated.
+
+Layers 1 to 4 (Theorems 3–4″) are instances; we checked the affine-plus-periodic form for $k\le5$ and $h\le8$. For $k\ge5$ the theorem does not give optimality. The remaining tasks are the sign of the residue polynomials $Q_{k,x}+Q_{k,y}-Q_{k,x+y}$ and the control of unbalanced splits.
+
+**Theorem 6.4 (polynomial scales) [proved, using known results on the height of random BSTs].** The heap is sandwiched between perfect trees, so
+$$\Pr[\mathcal H_n\le h]\ \le\ P_{H_m}(n)\ \le\ \Pr[\mathcal H_n\le h+1],$$
+where $\mathcal H_n$ is the height of $\mathrm{BST}_n$ and $h=h(m)$. Combined with $\mathcal H_n=\alpha\ln n-\beta\ln\ln n+O_P(1)$, where $\alpha\approx4.311$ solves $\alpha\ln(2e/\alpha)=1$ and $\beta=3\alpha/(2\alpha-2)$ (Reed's theorem; the referee took the statement from a published secondary source, and we have not read Reed's paper), this gives the following.
+
+- For $m=\lfloor n^c\rfloor$ the heap succeeds with probability tending to $1$ if $c\ge c_*=\alpha\ln2\approx2.988$, and to $0$ if $c<c_*$. The transition sits at $m\approx n^{c_*}/(\ln n)^{\beta\ln2}$.
+- This is the exponent in the sparse theorem of [ABP]. The heap does not improve it, and the smallest heap capacity reaching a given success level is within a factor $2$ of the smallest adequate perfect tree.
+
+**Theorem 6.5 (linear scales) [proved].** For fixed $c\ge1$, $P_{H_{\lfloor cn\rfloor}}(n)=e^{-\Theta_c(n)}$.
+
+- *Lower bound.* Since there are fewer than $4^n$ shapes, the most probable shape has probability at least $4^{-n}$, and the heap of size $n$ sits inside the heap of size $\lfloor cn\rfloor$.
+- *Upper bound.* Cut the random BST $K$ levels above the maximal allowed depth. Linearly many of the subtrees below the cut must each be large yet fit into a perfect tree of height $K$. Each does so with probability at most $1-2^K/(K+1)!$, independently given the sizes.
+
+At $c=1$ the exact rate is $c^*=\sum_j2^{-j}\log(2^j-1)\approx0.946$ (Theorem 9.2). These statements concern the heap. They bound $V$ from below; they bound $V$ from above only where the heap is known to be optimal.
 
 ---
 
@@ -301,7 +386,325 @@ The two heap orientations have the same objective-A value. Overall, the best act
 
 ---
 
-## 8. Several judges
+## 8. Selecting the top $K$
+
+In many contests the scores decide who advances; a full ranking is not needed. Here we replace "strict order" by "the best $K$ acts are scored strictly above the rest", keeping the model of §2: uniformly random arrival, labels $1,\dots,m$ fixed on arrival, and only relative ranks observed.
+
+**Objectives.** Fix $1\le K<n$.
+
+- **C1:** every act of the true top $K$ receives a label strictly higher than every other act. Ties and inversions inside the top $K$, and inside the rest, are allowed.
+- **C2:** C1, and the true best act has the unique highest label.
+- **C3:** C1, with weakly order-preserving labels (no inversions anywhere; ties allowed).
+- **C4:** C2, with weakly order-preserving labels.
+
+### 8.1 Reduction and the clamping theorem
+
+**Lemma 8.1 (value reduction) [proved; checked by exhaustive search for $n,m\le6$, $K\le3$].** For C1–C4, the optimal continuation value after $k$ arrivals depends only on two things:
+
+- the labels $y_1,\dots,y_K$ of the current top $K$ (in true order);
+- the largest label $M$ among the other acts seen ($M=0$ if there are none).
+
+*Proof.* An act that is below the $K$-th among those seen stays outside the top $K$, because later arrivals can only push it down. Its label therefore matters only through $M$, and success requires $\min_iy_i>M$.
+
+- When an act enters the top $K$, the previous $K$-th act is demoted and $M\leftarrow\max(M,y_K)$.
+- An act arriving below the current $K$-th is best given label $1$ under C1/C2, or its lower neighbour's label (or $1$) under C3/C4. Either way $M\leftarrow\max(M,1)$. $\square$
+
+The lemma is a statement about values. To *execute* a legal C3/C4 assignment below the top, the judge needs the ordered list of labels, not just $M$. For example, with $K=1$ the label lists $(5,4,4,4)$ and $(5,4,1,1)$ (from the top down) have the same $y_1$ and $M$, but an act arriving between the third and fourth items must receive $4$ in the first case and $1$ in the second. This distinction was pointed out by the referee.
+
+**Theorem 8.2 (clamping) [proved; the argument is the referee's; we checked it line by line].** Any online policy can be converted into a weakly order-preserving policy that keeps every strict rank cut the original achieves, on every arrival sequence. Hence C1 and C3 have the same optimal value, and so do C2 and C4. This holds for random as well as worst-case arrival.
+
+*Proof.* Run the original policy privately. When it proposes $s$ for a new act, let $L$ and $U$ be the converted labels of the act's current lower and upper neighbours in true rank ($L=1$ and $U=m$ if a neighbour is missing), and output $\max(L,\min(s,U))$. The converted labels are weakly ordered by construction.
+
+Fix an arrival sequence and a cut that the original separates, with threshold $T$: acts below the cut have original labels $\le T$, and acts above it have original labels $>T$. We argue by induction over arrivals.
+
+- An act below the cut has a lower neighbour that is also below the cut, so that neighbour's converted label is $\le T$; or the neighbour is the sentinel $1\le T$. Its own proposal is $\le T$, so its converted label is $\le T$.
+- Symmetrically, an act above the cut has an upper neighbour whose converted label is $>T$, or the sentinel $m>T$, so its converted label is $>T$.
+
+C1 is the cut at $K$; C2 adds the cut at $1$. $\square$
+
+The exact computations below found C1 = C3 and C2 = C4; Theorem 8.2 explains why this holds in general.
+
+### 8.2 Worst case
+
+**Theorem 8.3 [proved].** Let $n>K\ge1$. Against every arrival order, the judge can guarantee C1 (equivalently, C3) if and only if
+$$m\ \ge\ \binom nK+1 .$$
+
+Examples:
+
+- $K=1$ (a unique winner) needs $m\ge n+1$.
+- Separating the top three of ten acts needs $121$ labels.
+- Twenty labels guarantee the top three only up to $n=5$; 101 labels, up to $n=9$.
+
+Compare this with Theorem 1: strict order needs $2^n-1$ labels.
+
+*Proof (C3; C1 follows by Theorem 8.2).*
+
+*Floor.* Put $F=\max(M,1)$. Since $n>K$, some act finishes outside the top $K$ with label $\ge1$, so the top labels must finish above $F$. The referee pointed out that $F$, not $M$, is the right floor at the moment the top first fills.
+
+*State.* Let $c=\min(k,K)$ be the number of acts currently in the top (labels $x_c\le\dots\le x_1$), $r$ the number of arrivals left, and $v=K-c$. The gaps are $h_0=x_c-F$, $h_i=x_{c-i}-x_{c-i+1}$ for $0<i<c$, and $h_c=m-x_1$; for $c=0$ there is the single gap $h_0=m-F$. Binomial coefficients out of range are $0$.
+
+*Claim.* The judge wins iff
+$$h_i\ge\binom r{v+i}\qquad(0\le i\le c).\tag{$*$}$$
+
+- *Base.* At $r=0$ we have $c=K$, and $(*)$ is exactly the success condition $h_0\ge1$.
+- *Sufficiency.* An arrival below the top changes nothing, and $\binom ri\ge\binom{r-1}i$. An arrival into gap $i$ is placed $\binom{r-1}{v+i-1}$ above the gap's lower end. By Pascal's rule, the two new gaps and every shifted old gap satisfy $(*)$ with $r-1$. When $c<K$ the value of $v$ drops by one; when $c=K$ the old bottom act is demoted and becomes the floor.
+- *Necessity.* If $h_i<\binom r{v+i}$, the adversary sends an act into gap $i$. The two next-step bounds sum to the violated bound, so every split fails one of them, and induction applies. In the remaining case $c=K$, $i=0$, the adversary sends all remaining acts below the top.
+
+*Conclusion.* Initially $c=0$ and $h_0=m-1$, so $(*)$ reads $m-1\ge\binom nK$. $\square$
+
+The sufficiency part gives an explicit rule, which we call the *Pascal rule*: place an entering act $\binom{r-1}{t}$ labels above its lower neighbour, where $t$ is the index of its gap counted from the bottom of an imagined full top $K$.
+
+### 8.3 An illustration on a twenty-label band
+
+For a concrete scale we take $m=20$, with score $=79+$label (scores 80–99). This band was chosen after looking at the published scores of one contest: in 2015–2025 every final-round score lies in 80–99. It is a data-selected illustrative parameter. It is not an independently validated scale, and the argument of §9 does not depend on it. Each edition has $n=9$ or $10$ acts.
+
+**Objectives A and B [computed, exact].**
+
+| $n$ | $V(n,20)$ (A) | best first scores (A) | min $E$[tied pairs] (B) | best first scores (B) |
+|---|---|---|---|---|
+| 10 | $308407/1814400\approx0.170$ | 87, 92 | $223033/90720\approx2.458$ | 89, 90 |
+| 9 | $50447/181440\approx0.278$ | 87, 92 | $10421/6048\approx1.723$ | 89, 90 |
+
+At $n=10$ the probability of no tie at all is $0.170$ under the A-optimal heap policies and $0.145$ under the B-optimal policy. The expected number of distinct scores is the same under all three policies, $7341497/907200\approx8.09$ (and $34457/4536$ at $n=9$). We have no explanation for this coincidence.
+
+**Objective C [computed, exact; recomputed by the referee].**
+
+| $n$ | C1 = C3 | best first score | C2 = C4 | best first score |
+|---|---|---|---|---|
+| 10 | $81521/86400\approx0.9435$ | 86 | $3329093/3628800\approx0.9174$ | 86 |
+| 9 | $115261/120960\approx0.9529$ | 86 | $56183/60480\approx0.9290$ | 85 |
+
+The first score therefore depends on the objective. At $n=10$:
+
+- 87 or 92 for full order: a power-of-two position, with 12 or 7 values free above;
+- 89 or 90 for fewest ties: near the centre;
+- 86 for top-three selection: 13 values free above and 6 below.
+
+So, within the model, leaving more room above than below is favoured by the selection objective. The optimum is flat near the top: under C1 the first scores 85, 86, 87, 88 and 92 give $0.9416$, $0.9435$, $0.9424$, $0.9394$ and $0.9004$.
+
+**Opening moves of one C1-optimal policy** ($n=10$; the lowest optimal label is used when there are ties):
+
+| step | situation | score |
+|---|---|---|
+| act 1 | — | 86 |
+| act 2 | better / worse than act 1 | 92 / 81 |
+| act 3, after (92, 86) | new best / between / worst | 96 / 88 / 81 |
+| act 3, after (86, 81) | new best / between / worst | 93 / 83 / 80 |
+| any act arriving below the current provisional top 3 | — | 80 |
+
+The last row is allowed because C1 ignores the order below the cut. It is one choice among optimal ones: clamping (Theorem 8.2) gives another optimal policy that keeps the order.
+
+**Each policy evaluated under C** ($n=10$, exact). The two "C-optimal" rows are different policies, each optimised for its own objective.
+
+| policy | C1 | C2 |
+|---|---|---|
+| C1-optimal (lowest label on ties) | 0.9435 | 0.6930 |
+| C2-optimal (lowest label on ties) | 0.9174 | 0.9174 |
+| A, heap-low (first 87) | 0.8233 | 0.8058 |
+| A, heap-high (first 92) | 0.7383 | 0.6715 |
+| B (first 89) | 0.7712 | 0.7256 |
+
+**Position effects for one judge [computed, exact].** The table gives the probability that a true top-3 act appearing $k$-th is scored strictly above every act outside the top 3.
+
+| $k$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| C1-optimal | .990 | .986 | .981 | .970 | .974 | .962 | .944 | .983 | .972 | .924 |
+| A, heap-low | .981 | .980 | .961 | .958 | .949 | .934 | .916 | .900 | .885 | .872 |
+| B | .932 | .908 | .936 | .950 | .943 | .933 | .912 | .887 | .842 | .826 |
+
+For these three policies, position 10 is the worst place for a strong act. Under heap-low the decline is almost monotone; under the C1-optimal policy it is not.
+
+---
+
+## 9. A judge who knows the quality distribution: the cardinal model and the two poles
+
+> This section compares models with summary statistics of published scores. Saying that a model is closer to the data describes numbers only. It is not a claim about how any real judge thinks or scores, and no judge or act is named or assessed.
+
+The rank model of §§2–8 gives the judge no absolute information at all. As a second benchmark we assume the opposite: the judge knows the population distribution $F$ of quality and can place each act on it.
+
+### 9.1 The cardinal model
+
+**Model.** The judge maps quality to a label by a fixed function $Q$, the same for every position and independent of the other acts. Put $p_i=P(Q(X)=i)$ for $X\sim F$. If the $n$ acts are i.i.d. from $F$, their labels are i.i.d. with law $p$.
+
+**Proposition 9.1 [proved; classical].** In the cardinal model:
+
+1. $E[\#\text{tied pairs}]=\binom n2\sum_ip_i^2$.
+2. $P(\text{all labels distinct})=n!\,e_n(p)$, where $e_n$ is the $n$-th elementary symmetric polynomial.
+3. If $n\ge2$, (1) is minimised only by the uniform $p$. If $2\le n\le m$, (2) is maximised only by the uniform $p$. (For $n=1$ every $p$ is optimal; for $n>m$ the probability in (2) is $0$.)
+4. If $F$ is atomless, the monotone quantile rule with uniform $p$ exists. It never inverts, and it gives $P(\text{strict order})=n!\binom mn/m^n$.
+
+*Proof.*
+
+- (1): each of the $\binom n2$ pairs ties with probability $\sum p_i^2$.
+- (2): count injective assignments of labels.
+- (3), first part: Cauchy–Schwarz gives $\sum p_i^2\ge1/m$, with equality only for uniform $p$.
+- (3), second part: fix all coordinates except $p_i,p_j$ and call the rest $R$. Then $e_n(p)=p_ip_j\,e_{n-2}(R)+(p_i+p_j)\,e_{n-1}(R)+e_n(R)$. The uniform $p$ has $e_n>0$, so every maximiser has at least $n$ positive coordinates, and hence $e_{n-2}(R)>0$ for every pair $i,j$ (this repair is the referee's). Replacing two unequal coordinates by their average then strictly increases $e_n$. So a maximiser, which exists by compactness, has all coordinates equal.
+- (4): with uniform $p$ the labels are distinct with probability $\prod_{i<n}(1-i/m)$, and a monotone rule never inverts. $\square$
+
+These are standard facts: the birthday problem with unequal probabilities (Joag-Dev and Proschan 1992; Clevenson and Watkins 1991) and the Schur-concavity of $e_n$ (Marshall, Olkin and Arnold, §3.F). We include the short proof for completeness.
+
+Part (1) shows that the *expected* number of tied pairs depends only on the effective number of labels $m_{\rm eff}=1/\sum p_i^2$ (the inverse Simpson index): it equals $\binom n2/m_{\rm eff}$. The rest of the tie distribution is not determined by $m_{\rm eff}$, and $m_{\rm eff}$ is not a substitute for the label count in the rank model.
+
+### 9.2 The observed score distribution
+
+We use the final-round scores of eleven editions (2015–2025) of one contest. That is 81 judge-editions with 796 scores; 14 editions have nine acts and 67 have ten. All scores lie in 80–99 [data, descriptive]. Our counts agree with the referee's independent audit.
+
+| quantity | all 81 groups | the 67 ten-act groups |
+|---|---|---|
+| shape of the pooled distribution | concentrated in the middle of the band; scores 89–94 each carry at least 10% | — |
+| $\sum\hat p_i^2$ and $m_{\rm eff}$ | $14407/158404\approx0.0910$; $m_{\rm eff}\approx10.99$ | — |
+| mean tied pairs (median) | 3.33 (3) | 3.48 |
+| median number of distinct scores | 7 | 7 |
+| share of groups with no tie | $3/81$ | $3/67$ |
+| share of acts tied with another act, first / last position | 0.53 (81 groups) / 0.58 (67 groups) | 0.54 / 0.58 |
+| mean score, first act / all acts | 90.46 / 91.49 | 90.82 / 91.76 |
+
+The tie shares by position range from 0.43 to 0.58 with no trend. Naive binomial standard errors are about 0.055 (0.060 at position 10). These standard errors ignore the fact that acts and judges are shared across groups.
+
+**Comparison with Proposition 9.1 [descriptive].** We plug the observed score frequencies into Proposition 9.1(1). Doing this naively, with the squared frequencies $\sum(c_i/N)^2$ of a training histogram of size $N$, is biased upwards: its expectation is $\theta+(1-\theta)/N$. The referee pointed this out. The unbiased collision estimate is $\sum c_i(c_i-1)/(N(N-1))$. With it, and with each prediction compared only on the groups it covers:
+
+| training scores | groups covered | observed mean tied pairs | naive prediction | corrected prediction |
+|---|---|---|---|---|
+| all scores pooled | 81 | 3.33 | 3.95 | 3.90 |
+| same edition, other judges | 81 | 3.33 | 4.65 | 4.01 |
+| same judge, other editions | 71 | 3.35 | 5.13 | 3.95 |
+
+The large gaps in the naive column were mostly bias. A second reference keeps each stratum's multiset of scores and the actual group sizes, and allocates the scores to groups at random. This gives expected means of 3.90 (pooled), 4.03 (by edition) and 3.94 (by judge), against 3.33 observed.
+
+So a deficit of roughly half a tied pair per group remains, but it does not identify a mechanism. Independence is itself an assumption: a fixed cardinal rule produces fewer ties than the i.i.d. formula whenever the field is spread more evenly than an i.i.d. sample, for instance one act from each of several bins. Heterogeneity between judges and editions, and the fact that all judges in an edition score the same acts, also matter. Probabilities computed from the score histogram below are model predictions, not observed selection accuracies.
+
+### 9.3 The two poles on equal terms
+
+We compare the rank judge (no prior, adaptive) with the cardinal judge (full prior, not adaptive) on the same $(n,m)$:
+
+- for strict order, $V(n,m)$ against $n!\binom mn/m^n$;
+- for ties, the objective-B optimum $W(n,m)$ against $\binom n2/m$.
+
+The cardinal values are optimal by Proposition 9.1.
+
+**Table 9.1 [computed, exact; recomputed by the referee]** ($n=10$):
+
+| $m$ | 10 | 12 | 15 | 20 | 25 | 26 | 30 |
+|---|---|---|---|---|---|---|---|
+| strict order, rank | .00093 | .0113 | .0698 | .1700 | .3024 | .3256 | .4439 |
+| strict order, cardinal | .00036 | .0039 | .0189 | .0655 | .1244 | .1365 | .1846 |
+| tied pairs, rank | 5.791 | 4.738 | 3.197 | 2.458 | 1.806 | 1.677 | 1.159 |
+| tied pairs, cardinal | 4.500 | 3.750 | 3.000 | 2.250 | 1.800 | 1.731 | 1.500 |
+
+- **Strict order.** The rank judge does better in every case checked.
+- **Ties.** The cardinal judge does strictly better exactly when:
+
+| $n$ | values of $m$ |
+|---|---|
+| 6 | $m=6$ |
+| 7 | $8$–$9$ |
+| 8 | $8$–$12$ |
+| 9 | $9$–$14$ |
+| 10 | $10$–$25$ |
+| 3–5 | none |
+
+  These windows are established for all $m\ge n$. We scanned $m\le70$, $39$ and $29$ for $n=8,9,10$. Beyond those ranges the referee covered the remaining $m$ with explicit heap policies whose expected ties lie below $\binom n2/m$, together with $W=0$ for $m\ge2^n-1$.
+
+**Theorem 9.2 (two limits) [proved].**
+
+*(a) Large scales.* Fix $n\ge2$. For $m\ge2^n-1$ the rank judge achieves strict order with probability $1$ (Theorem 1). The cardinal judge fails with probability $1-\prod_{i<n}(1-i/m)=\binom n2/m+O(m^{-2})$ as $m\to\infty$.
+
+*(b) The diagonal $m=n$.* By Proposition 6.1, $-\log V(n,n)=S(n):=\sum_{v}\log|(H_n)_v|$. Moreover
+$$S(n)=c\,n+O(\log(n+1)),\qquad c=\sum_{j\ge1}2^{-j}\log(2^j-1)=2\log2-\sum_{k\ge1}\frac1{k(2^{k+1}-1)}\approx0.94576 .$$
+Here $c<\frac75-\frac13-\frac1{14}=\frac{209}{210}<1$. Hence
+$$\log\frac{V(n,n)}{n!/n^n}=(1-c)n+O(\log(n+1)),$$
+so the rank judge is exponentially better on the diagonal. Furthermore, $V(n,n)>n!/n^n$ for every $n\ge3$, with equality at $n=1,2$.
+
+*Proof of (b).* The exponential rate is already in Dobrow and Fill (Theorems 3–4), as the referee reports; we have not read that part. The remainder bound is the referee's, and we checked it line by line.
+
+- *Perfect trees.* For a perfect tree of size $2^j-1$, direct summation gives $S(2^j-1)=2^jc-(j+2)\log2+\epsilon_j$ with $0\le\epsilon_j\le\frac23 2^{-j}$.
+- *Recursion.* For general $n$ the heap has one perfect child of size $2^j-1$, with $1\le n/2^j\le3$, and one heap child of size $q\le\frac23(n+1)-1$. Writing $E(n)=S(n)-cn$, the root recursion becomes $E(n)=E(q)+\log(n/2^{j+2})+\epsilon_j$. Each step adds a bounded amount, and there are $O(\log n)$ steps.
+- *Strict inequality.* The same recursion gives $E(n)\le0$, so $V(n,n)\ge e^{-cn}$. Combined with $c<19/20$ and Stirling's bound, this gives $V(n,n)>n!/n^n$ for $n\ge64$. The cases $n\le63$ were checked exactly by the referee and again by us. We also checked $E(n)\le0$ for $n\le2\cdot10^5$.
+
+Numerically, $S(n)/n=0.94564$ at $n=10^5$ and $0.94575$ at $n=1.5\cdot10^6$. $\square$
+
+On the diagonal the tie comparison goes the other way at $n=8,9,10$: rank $3.91$, $4.79$, $5.79$ against cardinal $3.5$, $4.0$, $4.5$. We have not determined this for larger $n$.
+
+**Conjecture 9.3.** $V(n,m)\ge n!\binom mn/m^n$ for all $n\le m$. In other words, for strict order, adaptivity always beats full prior knowledge of $F$. The referee verified it in exact arithmetic, through the heap lower bound, for all $n\le m\le512$ and for $n\le64$, $m\le1024$ (164,096 pairs). Equality occurs only at $n=1$ and $(n,m)=(2,2)$.
+
+### 9.4 An intermediate model [simulated]
+
+**Model.**
+
+- Qualities are $X\sim N(0,1)$, and the judge perceives $Y=X+\sigma\varepsilon$.
+- The judge knows the law of $Y$, so they can compute the perceived quantile $q=\Phi(Y/\sqrt{1+\sigma^2})$.
+- The judge knows the exact relative ranks among the acts seen so far.
+
+**Three rules.**
+
+- **Quantile:** label $Q_p(q)$, ignoring ranks.
+- **Heap:** the rank-only rule of §6, ignoring the prior.
+- **Mixed:** the target $Q_p(q)$ is clamped into the room left by the act's neighbours in true rank. If there is no room, the act shares the label of the neighbour nearer the target. This rule never inverts.
+
+Bins $p$ are uniform on the twenty-label band or equal to the observed pooled frequencies. We use $n=10$, $N=20{,}000$ runs and seed 2026; standard errors are at most $0.004$. The referee's independent implementation (seed 286) agrees within Monte Carlo error.
+
+| rule | $p$ | $\sigma$ | mean tied pairs (median) | P(no tie) | tie share, position 1 → 10 | P(no inversion) | P(top 3 separated) |
+|---|---|---|---|---|---|---|---|
+| quantile | observed | 0 / .3 / .6 | 4.1 (4) | .005 | .56 → .55 | 1 / .13 / .01 | .61 / .40 / .22 |
+| quantile | uniform | 0 / .3 / .6 | 2.25 (2) | .065 | .37 → .37 | 1 / .07 / .005 | .78 / .48 / .26 |
+| mixed | observed | 0 | 2.12 (2) | .102 | .25 → .45 | 1 | .75 |
+| mixed | observed | 0.3 | 2.86 (2) | .064 | .30 → .50 | 1 | .70 |
+| mixed | observed | 0.6 | 4.02 (3) | .035 | .38 → .57 | 1 | .63 |
+| heap | — | — | 2.55 (2) | .168 | .12 → .51 | 1 | .83 |
+| *data, 67 ten-act groups* | | | *3.48* | *.045* | *.54 → .58* | | |
+
+*Descriptive comparison.*
+
+- **Tie counts.** The observed number lies between the mixed rule at moderate noise and the quantile rule.
+- **Tie shares by position.** The flat observed profile resembles the quantile rule. The mixed and heap rules concentrate ties late.
+- **First act.** In the data the first act's mean score is about one point below the overall mean (90.82 against 91.76 in the ten-act groups). Under both the quantile and the mixed rule the first act's score follows $p$ itself, whose mean is the pooled mean 91.5, so neither rule produces a lower first score. Under the mixed rule the later positions do not all share the first act's distribution: its second act's distribution already differs from its first.[^mixed] Among the rules here, only rank-based optimisation produces a low fixed first score: 87 for objective A, 86 for top-3 selection (§8.3).
+
+None of this identifies a mechanism.
+
+[^mixed]: The referee's exact counterexample: at $\sigma=0$ with the observed histogram, score 90 has probability $24/199\approx0.1206$ for the first act and $37385/316808\approx0.1180$ for the second.
+
+### 9.5 Selecting the top $K$ with a prior
+
+For a *monotone* quantiser, top-$K$ selection succeeds iff the $K$-th and $(K+1)$-th best qualities fall into different bins. In quantile coordinates, the failure probability is a sum of explicit cell costs.
+
+**Proposition 9.4 [proved].** With two labels, the optimal cut is at the quantile $1-K/n$. The resulting success probability is $\binom nK(K/n)^K(1-K/n)^{n-K}$. So the uniform cut is optimal only when $K=n/2$.
+
+*Proof.* Success means exactly $K$ acts above the cut $t$, which has probability $\binom nK(1-t)^Kt^{n-K}$. This is maximised at $1-t=K/n$. $\square$
+
+**Proposition 9.5 ($K=1$, any $m$) [proved; the referee's argument, checked by us].** Let $f_m$ be the optimal failure probability with $m$ bins, and $t_m$ the optimal lowest cut of the top bin. Then $f_1=1$ and
+$$t_m=\frac{n-1}{n-1+f_{m-1}},\qquad f_m=1-t_m^{\,n-1},$$
+and the remaining cuts are those of the $(m-1)$-bin optimum scaled by $t_m$.
+
+*Proof.* Split according to the top bin $[t,1]$:
+
+- the two best acts both land in $[t,1]$: failure;
+- exactly one act lands in $[t,1]$: success;
+- all acts lie below $t$: the problem restarts on $[0,t]$, scaled by $t$.
+
+This gives failure $1-nt^{n-1}+(n-1+f_{m-1})t^n$. Minimising over $t$ gives the stated formulas. $\square$
+
+**Optimal quantisers on twenty labels.**
+
+| $n,K$ | uniform | observed $p$ | optimum | status |
+|---|---|---|---|---|
+| 10, 3 | 0.784 | 0.610 | 0.8634 | [computed with a global certificate by the referee] |
+| 9, 3 | 0.803 | 0.632 | 0.8671 | [computed with a global certificate by the referee] |
+| 10, 1 | 0.769 | 0.749 | 0.9162 | [proved, Prop. 9.5] |
+
+Our numerical optimum for $(10,3)$, 0.863406, lies inside the referee's certified interval $[0.863405,\,0.863422]$. That interval comes from an integer grid computation plus a Hessian bound; we have not checked the Hessian bound ourselves.
+
+**Shape of the optimal quantisers.**
+
+- For $K=3$, $n=10$ there is one wide bottom bin with 39% of the mass, so every clearly weaker act gets the floor. Eighteen narrow bins of 2.2–6.1% each cover the quantiles 0.39–0.91, where the third and fourth best acts are likely to fall. The top bin holds 9%.
+- For $K=1$ the bottom bin holds 59.9% of the mass, and the remaining bins shrink upwards from 6.7% to 1.0%.
+
+The observed frequencies are largest (10–12% per score) in the middle of the field, which means coarse resolution there. Under this model they lose 25.4 percentage points of top-3 separation against the optimum (0.610 against 0.863), a relative loss of 29%.
+
+In short, selection rewards fine resolution above the middle and coarse resolution at the bottom, the same lesson as in §8.
+
+---
+
+## 10. Several judges
 
 **Model.** Each contest draws true strengths $\theta_i\sim N(0,1)$ i.i.d., in a uniformly random running order. Judge $j$ perceives $\theta_i+\sigma\varepsilon_{ij}$, with $\varepsilon$ i.i.d. $N(0,1)$, and labels online with one of the strategies above. The total is the sum over $J$ judges, and ties in the total are broken uniformly at random.
 
@@ -341,15 +744,50 @@ P(the truly best act wins | it appears $k$-th):
 
 These are properties of the model, not observations about any contest. The simulations use floating-point random numbers; they are the only non-exact computations in this paper.
 
-### 8.5 Data: the M-1 Grand Prix finals, 2001–2025
+### 10.1 Selecting three of ten by a panel [simulated]
 
-This section reports descriptive statistics from real scores. They are the quantities the model of §2 takes as input. They do **not** validate the model: the judges' strategies are unobserved, the label range is not fixed in advance, and there are only 21 contests. Where the data and the model point the same way, we say so and no more. All numbers below are copied from the program outputs listed under *Reproducibility* at the end of this section.
+We use the same panel model with $m=20$ and $n=10$, scores $79+$label, and $J$ judges sharing one policy. The three highest totals advance, with ties broken uniformly at random. Runs: $N=20{,}000$, seed 2026, standard errors $0.003$–$0.0035$. The referee's independent implementation reproduces the first table.
 
-#### (a) Data
+The C1 and C2 rows use one specific optimal policy each: on ties between optimal labels, the lowest optimal label is taken (§8.3). The table reports the probability that the advancing set is exactly the true top 3, after tie-breaking.
 
-**Scope.** The M-1 Grand Prix is an annual manzai (stand-up comedy duo) contest. In the first round of the final, each act performs once, in an order fixed by lot, and each judge gives it an integer score out of 100 right after the performance. Scores are not revised later. The three acts with the highest totals advance to a final round (two acts in 2001). We use every final held so far: 2001–2010 and 2015–2025, 21 contests in all. There was no contest in 2011–2014. The 2026 final had not yet been held when the data were collected (19 December 2026).
+| $\sigma$ | $J$ | C1 policy | C2 policy | A, heap-low | B |
+|---|---|---|---|---|---|
+| 0.3 | 7 | 0.594 | 0.609 | 0.749 | 0.739 |
+| 0.3 | 9 | 0.602 | 0.623 | 0.764 | 0.755 |
+| 1 | 7 | 0.296 | 0.315 | 0.406 | 0.411 |
+| 1 | 9 | 0.318 | 0.344 | 0.443 | 0.453 |
 
-| period | acts per final | judges | first-round cells |
+The low C rows come from these particular policies, not from single-judge C-optimality as such. The lowest-label convention gives every act below the provisional top 3 the floor score. With noise, a true top-3 act that one judge misperceives as weak then loses many points, and the effect is largest at late positions: under the C1 policy at $\sigma=0.3$, $J=7$, a true top-3 act advances with probability $0.92$ at position 1 but $0.50$ at position 10.
+
+Clamping the same policies (Theorem 8.2) keeps their single-judge optimality. The referee's simulation with clamping gives the following; we have not rerun it.
+
+| $\sigma=0.3$ | C1 raw | C1 clamped | C2 raw | C2 clamped |
+|---|---|---|---|---|
+| $J=7$ | 0.594 | 0.737 | 0.609 | 0.737 |
+| $J=9$ | 0.602 | 0.751 | 0.623 | 0.756 |
+
+With clamping, the C1 policy at $J=7$ advances a true top-3 act at position 10 with probability $0.860$, up from $0.498$. So among single-judge optima, the choice among tied labels matters for panels.
+
+*Validation.* At $\sigma=0$ and $J=1$ the C1 simulation gives:
+
+- $0.9413$ for strict top-3 separation, against the exact $0.94353$ (a deviation of about 1.4 standard errors);
+- $0.9450$ for the correct advancing set after tie-breaking.
+
+The second is a different event from C1: a tie at the cut can still resolve correctly.
+
+---
+
+## 11. Data: first-round scores of a televised comedy contest, 2001–2025
+
+> **Status.** This section is descriptive. It reports the quantities that the models of §§2–10 and §12 take as input, and places them beside those models. It does **not** validate any model: the judges' strategies are unobserved, and there are only 21 contests. Two permutation tests were fixed in advance (T1 and T2 in §11.4). Every other $p$-value below is a further measure of the same hypothesis as T1, not an additional test. Three facts rest on a person viewing broadcasts rather than on documents: the judge-to-column assignment in 2001 and in 2006, and the order of commitment and disclosure (§11.4). No judge or act is named. The comparisons with the models are not independent checks of them. All numbers are copied from the program outputs listed at the end of the section, and every ranking uses integer or rational arithmetic.
+
+### 11.1 Data and sources
+
+**Scope.** The contest is the M-1 Grand Prix, an annual competition for manzai (stand-up comedy duos) broadcast in Japan (official site <https://www.m-1gp.com/>). In the first round of the final, each act performs once, and each judge gives it an integer score of at most 100 right after the performance. The three acts with the highest totals advance to a final round (two acts in 2001). We use every final held so far: 2001–2010 and 2015–2025, 21 contests in all. There was no contest in 2011–2014. The 2026 final had not been held when the data were collected (19 December 2026).
+
+**Table 11.1.** Size of the first round.
+
+| years | acts per final | judges | first-round cells |
 |---|---|---|---|
 | 2001 | 10 | 7 judges + 3 audience venues | 100 |
 | 2002–2010 | 9 | 7 | 63 per year |
@@ -358,107 +796,150 @@ This section reports descriptive statistics from real scores. They are the quant
 | 2017–2023 | 10 | 7 | 70 per year |
 | 2024–2025 | 10 | 9 | 90 per year |
 
-In total there are 199 acts and 1,463 first-round score cells. In 2001 the official total also included three audience venues, each contributing a score from 0 to 100 (100 spectators with one point each). The tables in (b) and (c) exclude these three columns, leaving 151 judge-years and 1,433 judge cells. The data also contain the 446 final-round vote cells (one vote per judge per year).
+There are 199 acts and 1,463 first-round cells. In 2001 the official total also included three audience venues, each contributing 0–100 points (100 spectators with one point each). All analyses of judges exclude these three columns, which leaves 151 judge-years, 1,433 judge cells and 37 people. One short name in the source tables covers two different people, and they are kept apart. The data also contain the 446 final-round vote cells.
 
-**Sources and cross-checking.** The primary source is the Japanese Wikipedia: the main article on the contest for 2001–2010, and one article per contest from 2015 on. Revision ids are recorded in `../../data/sources.md`. The second source is the archive of the official contest website. For 2021 the official page shows scores only as images, so we used a news article that lists every judge's scores instead (ORICON NEWS, <https://www.oricon.co.jp/news/2218321/full/>). On the official pages for 2022–2025, judges' names are rendered from CSS sprite images, and we read these images by eye. We parsed both sources by program and compared them cell by cell.
+**Running order.** The order was drawn by lot in every year, but the procedure changed. In 2001–2004 the lots were drawn on the day of the final, and in 2005–2016 at the press conference that announced the finalists. From 2002 to 2016, the act that came through the same-day repechage was placed last. In our data it is last in all 15 of these contests. Since 2017 the order has been drawn live during the broadcast, one lot at a time, and the repechage act is part of the draw. There was no repechage in 2001. The position is therefore random for every act in 2001 and from 2017 on, and for every act except the last in 2002–2016. All permutations below permute positions only among the acts whose position was drawn, and the same permutation is applied to all judges of a contest.
 
-- **Scores:** 1,443 cells compared, 36 disagreeing. All 36 come from two cases in which the score columns are identical but two adjacent column headers are swapped: 2001 (18 cells) and 2006 (18 cells). In both cases a broadcast recording was checked by a person for one act (19 December 2026): the seating order and the score shown match the Wikipedia assignment, so the official archive's headers are transposed. For 2006, two personal blog posts written on the day of the broadcast and the day after also agree with the Wikipedia assignment. The data use the Wikipedia assignment. In any case, none of the analyses below depend on which judge is which, except the judge-by-judge robustness lists in `../../outputs/data/summary.md`.
-- **Totals:** for all 199 acts, the sum of judges' scores equals the published total in both sources.
-- **Final-round votes:** these agree judge by judge in every year. For 2021 the comparison rests on a single article (Owarai Natalie, <https://natalie.mu/owarai/news/458406>).
-- **Advancement:** the official rule reproduces the set of acts that advanced in all 21 years. The rule is: highest total wins; on equal totals, the act scored higher by more judges ranks higher.
-- **Weak points:** the 2021 final-round votes rest on one article, and the 2022–2025 judge names come from images read by eye.
-- **A non-independent repository:** the repository <https://github.com/shinjimatsumiya/m1-order-effect> (2017–2025) agrees in all 670 overlapping cells. It was itself transcribed from Wikipedia and the official site, so this is a transcription check, not an independent source. It carries no license, so we used it only for comparison.
+**Sources and cross-checking.** The primary source is the Japanese Wikipedia: the main article for 2001–2010, and one article per contest from 2015 on. Revision ids are in `data/sources.md`. The second source is the archive of the official site. For 2021 the official page shows scores only as images, so a news article listing every judge's scores is used instead (<https://www.oricon.co.jp/news/2218321/full/>). On the official pages for 2022–2025, judges' names are rendered from image sprites, which were read by eye. Both sources were parsed by program and compared cell by cell.
 
-**Reproducibility.** `../../scripts/data/run_all.sh` re-runs the whole chain from the saved raw files: parsing, cross-checking, consistency checks, analysis, summaries and independent re-computations. All rank comparisons use integer or rational arithmetic.
+- **Scores:** 1,443 cells compared, 36 disagreeing. All 36 come from two cases where the score columns agree but two adjacent column headers are swapped: 2001 (18 cells) and 2006 (18 cells). In each case a person checked one act in a broadcast recording (19 December 2026). The seating order and the scores shown agree with the Wikipedia assignment, so the archive's headers are transposed. For 2006, two personal blog posts from the day of the broadcast and the day after also agree with Wikipedia. Only the judge-by-judge lists depend on which judge is which.
+- **Totals:** for all 199 acts, the judges' scores sum to the published total in both sources.
+- **Final-round votes:** agree judge by judge in every year. For 2021 they rest on a single article (<https://natalie.mu/owarai/news/458406>).
+- **Advancement:** the official rule reproduces the advancing acts in all 21 years. The rule is: highest total first; on equal totals, the act scored higher by more judges ranks higher.
+- **A non-independent repository:** <https://github.com/shinjimatsumiya/m1-order-effect> (2017–2025) agrees in all 670 overlapping cells. It was itself transcribed from the same two sources, so this is a transcription check. It carries no license and was used only for comparison.
 
-#### (b) What the model takes as input
+### 11.2 The empirical score distribution
 
-For each judge-year we record the scores actually used:
+**Table 11.2.** Judge scores by period. $p_i$ is the share of cells with score $i$ and $H=-\sum p_i\log p_i$. Standard deviations and skewness use population formulas.
 
-- the **used range** $m=\max-\min+1$;
-- the number of distinct scores;
-- the number of tied pairs;
-- the tie structure (the sizes of the groups of equal scores).
+| period | cells | mean | s.d. | min | Q1 | median | Q3 | max | skewness | distinct scores | $1/\sum p_i^2$ | $\exp(H)$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2001–2007 | 448 | 84.54 | 8.38 | 50 | 80 | 85 | 90 | 99 | −1.09 | 36 | 20.89 | 25.00 |
+| 2008–2010 | 189 | 89.72 | 4.03 | 79 | 87 | 90 | 92 | 100 | 0.10 | 21 | 12.81 | 15.15 |
+| 2015–2019 | 336 | 90.62 | 3.26 | 80 | 89 | 90.5 | 93 | 99 | −0.21 | 20 | 10.87 | 13.11 |
+| 2020–2025 | 460 | 92.12 | 2.85 | 84 | 90 | 92 | 94 | 99 | −0.17 | 16 | 10.39 | 11.53 |
 
-In the model, $m$ is the number of available labels, fixed before the first act. **In the data, $m$ is the range that turned out to be used, not a range fixed in advance.** It is the range of the realised labels, so it is selected by the outcome. In particular, a judge who gives all $n$ acts different scores must have used $m\ge n$. Comparisons of $L(n,m)$ with observed ties are therefore only indicative.
+The distribution narrows mainly from below. The mean rises from 84.5 to 92.1, the standard deviation falls from 8.4 to 2.9, and the lowest score rises from 50 to 84, while the highest stays at 99 or 100. The yearly standard deviation is 10.7 in 2001 and 9.1 in 2002. It is 5.2–7.0 in 2003–2007 and 3.6–4.3 in 2008–2010. From 2015 on it is 2.4–4.0, and at most 3.2 in every year except 2018. The window 85–95 holds 224 of 448 cells in the first period and 400 of 460 in the last. The effective numbers of labels fall from about 21–25 to about 10–12. From 2015 on the yearly $1/\sum p_i^2$ lies between 8.4 and 12.5. Per-period histograms are in `outputs/data/empirical_hist_<period>.csv`, for use in the cardinal model of §9.
 
-| quantity (151 judge-years) | min | Q1 | median | Q3 | max |
-|---|---|---|---|---|---|
-| used range $m$ | 4 | 9 | 11 | 16 | 31 |
-| distinct scores | 3 | 6 | 7 | 8 | 10 |
-| tied pairs | 0 | 1 | 3 | 4 | 16 |
-| lowest score | 50 | 80 | 85 | 88 | 93 |
-| highest score | 75 | 94 | 95 | 97 | 100 |
+**The range each judge used.** For each judge-year we also record the realised range $m=\max-\min+1$. It is selected by the outcome: a judge who gives all $n$ acts different scores must have $m\ge n$. It is therefore a description, not the label count of §2, which is fixed before the first act. §11.3 uses a label set fixed in advance instead.
 
-The used range has narrowed over time, while the median number of distinct scores has not changed:
+**Table 11.3.** Realised range and ties per judge-year. $L(n,m)$ is the clairvoyant bound of §2, which equals the optimum $V(n,m)$ throughout this range (Theorem 5).
 
-| period | judge-years | median $m$ | $m$ quartiles | range of $m$ | median distinct | median tied pairs | judge-years with no tie |
-|---|---|---|---|---|---|---|---|
-| 2001–2010 | 70 | 16 | 12 / 16 / 20 | 8–31 | 7 | 2 | 9 |
-| 2015–2019 | 35 | 10 | 7 / 10 / 12 | 6–17 | 7 | 3 | 1 |
-| 2020–2025 | 46 | 9 | 7 / 9 / 10 | 4–12 | 7 | 3 | 2 |
-
-The most frequent tie structures are 2-2 (36 judge-years), a single tied pair (26), 2-2-2 (25), 3-2-2 (13), no tie (12) and 3-2 (12).
-
-**Comparison with Theorem 1.** The largest used range is 31, giving $h(31)=\lfloor\log_2 32\rfloor=5$. So even the widest range in the data guarantees strict order for at most 5 acts, against 9 or 10 in the contest. The distribution of $h(m)$ over the 151 judge-years is: $h=2$: 8, $h=3$: 94, $h=4$: 47, $h=5$: 2. In 48 judge-years $m<n$, so ties were unavoidable by the pigeonhole principle, and $L(n,m)=0$.
-
-**$L(n,m)$ per judge-year.** We evaluated the clairvoyant bound $L(n,m)$ of §2 at each judge-year's $n$ and used range $m$. We recomputed it independently, reproducing $L(10,21)=14951/75600$ and $L(10,15)=22/315$. $L$ bounds the success probability of every strategy; by Theorem 5 it equals the optimum $V(n,m)$ throughout the range met here.
-
-- Across the 151 judge-years: minimum 0, Q1 0, median 0.0113, Q3 0.1701, maximum 0.6168.
-- By period, the median is 0.1701 (2001–2010), 0.0025 (2015–2019) and 0 (2020–2025).
-- The sum of $L$ is 13.11 (12.24, 0.80 and 0.065 by period). If every judge-year were independent and played optimally with its used range, this sum would bound the expected number of tie-free judge-years. The observed numbers are 12 overall (9, 1 and 2 by period).
-
-Under the selection effect noted above, this is a statement about orders of magnitude only. Two of the tie-free judge-years occurred at $L<0.006$.
-
-#### (c) Running position
-
-The running order was drawn by lot in every year. In 2002–2016, however, the act that won the same-day repechage was always placed last (position 9), so position 9 in those years mixes a position effect with a selection effect. Position 10 exists only in 2001 and 2017–2025 (74 judge cells).
-
-For every judge cell we record three things:
-
-- (a′) the act's position within that judge's *final* range, $(s-\min)/(\max-\min)\in[0,1]$;
-- (b′) whether the score equals that judge's score for some earlier act;
-- (c′) whether the score falls outside the range $[\min,\max]$ the judge had used so far.
-
-For (b′) we also give the exact expected share if running order were independent of the scores. This keeps each judge's multiset of scores fixed and averages over uniformly random orders of the lottery-drawn acts, computed combinatorially. The formula was checked against 3,000 simulated permutations.
-
-| position | cells | (a′) median | (a′) mean | at judge's min | at judge's max | (b′) tied with earlier | (b′) expected if order independent | (c′) outside range so far |
+| period | judge-years | $m$ quartiles | $m$ range | median distinct scores | median tied pairs | no tie | $m<n$ | $\sum L(n,m)$ |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 151 | 0.375 | 0.400 | 28 | 9 | 0 | 0 | — |
-| 2 | 151 | 0.333 | 0.372 | 26 | 10 | 0.033 | 0.073 | 0.967 |
-| 3 | 151 | 0.400 | 0.428 | 21 | 7 | 0.093 | 0.140 | 0.609 |
-| 4 | 151 | 0.556 | 0.527 | 17 | 21 | 0.159 | 0.201 | 0.464 |
-| 5 | 151 | 0.600 | 0.605 | 5 | 32 | 0.311 | 0.258 | 0.391 |
-| 6 | 151 | 0.500 | 0.507 | 24 | 27 | 0.265 | 0.311 | 0.351 |
-| 7 | 151 | 0.500 | 0.522 | 19 | 28 | 0.384 | 0.361 | 0.265 |
-| 8 | 151 | 0.500 | 0.517 | 15 | 17 | 0.450 | 0.407 | 0.185 |
-| 9 | 151 | 0.667 | 0.598 | 14 | 29 | 0.457 | 0.446 | 0.179 |
-| 10 | 74 | 0.500 | 0.504 | 11 | 10 | 0.622 | 0.532 | 0.122 |
+| 2001–2007 | 49 | 15 / 17 / 21.5 | 10–31 | 7 | 2 | 8 | 0 | 10.771 |
+| 2008–2010 | 21 | 9.5 / 11 / 15 | 8–19 | 7 | 2 | 1 | 3 | 1.468 |
+| 2015–2019 | 35 | 7 / 10 / 12 | 6–17 | 7 | 3 | 1 | 14 | 0.801 |
+| 2020–2025 | 46 | 7 / 9 / 10 | 4–12 | 7 | 3 | 2 | 31 | 0.065 |
+| all | 151 | 9 / 11 / 16 | 4–31 | 7 | 3 | 12 | 48 | 13.106 |
 
-The first act sits low in the judge's final range: median 0.375, and 28 of 151 first-act scores are the judge's lowest score of the year. Ties with an earlier act occur less often than the order-independent expectation at positions 2–4, and more often at positions 5 and 7–10.
+The range has narrowed, but the median number of distinct scores has stayed at 7. The most frequent tie structures are 2-2 (36 judge-years), a single tied pair (26), 2-2-2 (25), 3-2-2 (13), no tie (12) and 3-2 (12). The widest range, 31, gives $h(31)=\lfloor\log_2 32\rfloor=5$ in Theorem 1, so even that range guarantees strict order for at most 5 acts, against 9 or 10 in the contest. Over the 151 judge-years, $h=2$ occurs 8 times, $h=3$ 94 times, $h=4$ 47 times and $h=5$ twice. In 48 judge-years $m<n$, so ties were forced and $L(n,m)=0$. If every judge-year had played optimally on its realised range, $\sum L$ would bound the expected number of tie-free judge-years. The bound is 13.11 against 12 observed. Because $m$ is selected by the outcome, this agreement is one of order of magnitude only.
 
-**Two pre-specified permutation tests.** Both tests were fixed before computing them, and no other tests were run.
+**Differences between judges.** Within one year, the standard deviation of the judges' mean scores is 2.0–8.1 in 2001–2007, 0.9–2.1 in 2008–2010, 0.5–1.2 in 2015–2019 and 0.9–1.4 in 2020–2025. The standard deviation of one judge's scores within one year has quartiles 2.38 / 3.20 / 4.79 over the 151 judge-years. From 2008 on, the differences between judges' means are small compared with the spread of each judge's own scores. To see whether a judge's level persists, take each judge-year's mean minus the mean of all judges that year. For the 23 people who judged in two or more years (137 judge-years), the standard deviation of their average deviation is 1.63 across people. The median of each person's standard deviation across years is 1.08. Of the total variance of the deviations (7.04), 4.17, or 59%, lies within persons. Over 114 pairs of consecutive appearances of the same person, the deviations have Pearson correlation 0.56.
 
-- *Null distribution:* within each year, the running order of the lottery-drawn acts was permuted uniformly. In 2002–2016 the repechage act was kept last. The same permutation was applied to all judges of a year, so correlation between judges is preserved.
-- *Settings:* 20,000 permutations, seed 20261219. Two-sided $p=(1+\#\{|T-\bar T|\ge|T_{\rm obs}-\bar T|\})/(N+1)$. Bonferroni correction for two tests, level $0.05/2$.
-- **T1**, the mean normalised position (a′) of the first acts: observed 0.4002, permutation mean 0.4860, $p=0.1247$. Not below the corrected level.
-- **T2**, $\sum$ position $\times$ [tied with an earlier act] over all judge cells: observed 2654, permutation mean 2555.5, $p=0.0064$. Below the corrected level.
+### 11.3 An a-priori label set, and three benchmarks for ties
 
-T2 says that, with each judge's scores held fixed, the ties fall at later positions more often than a random order would place them. In the exact enumerations of §7, the probability of being in a tie also rises with position. The two directions agree; this is **not a test of the model**, which makes other predictions we have not examined. With 21 contests and one panel per year, we claim no more than this.
+**The 80–99 band.** Since 2015 every first-round score lies in 80–99. Taking labels $k=1,\dots,20$ for scores $79+k$ gives $m=20$, fixed in advance, for every judge-year. The share of judge cells in this band is 0.50 in 2001 and 0.59 in 2002. It is 0.825–0.968 in 2003–2007. From 2008 on only two cells lie outside (100 in 2009, 79 in 2010), and in 2015–2025 all 796 cells are inside. The main set for this subsection is 2015–2025: 81 judge-years, 14 with $n=9$ and 67 with $n=10$. Adding 2008–2010, without the two judge-years with an out-of-band score, gives 100 judge-years, with close results (`outputs/data/band20_summary.md`). The band is about twice the effective number of labels of Table 11.2: the scores 80–83 hold 9 of the 796 cells.
 
-#### (d) Aggregation rules (summary)
+**Table 11.4.** Main set, 796 cells.
 
-A separate question is how much the first-round outcome depends on the aggregation rule. We treat each judge's scores as a weak order of the acts and recompute the top three and the top act under several rules:
+| score | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 | 91 | 92 | 93 | 94 | 95 | 96 | 97 | 98 | 99 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| all cells | 1 | 1 | 2 | 5 | 5 | 14 | 16 | 31 | 49 | 86 | 96 | 88 | 85 | 97 | 83 | 58 | 43 | 24 | 9 | 3 |
+| first act | 0 | 0 | 1 | 1 | 1 | 5 | 1 | 5 | 4 | 14 | 10 | 8 | 7 | 8 | 9 | 2 | 3 | 2 | 0 | 0 |
 
-- Borda with tied ranks averaged (equivalent to the sum of average ranks);
+Per judge-year, the width actually used has quartiles 7 / 9 / 11. The room left above the highest score ($99-\max$) has quartiles 2 / 3 / 5, and the room below the lowest ($\min-80$) has 6 / 8 / 9.
+
+**Benchmark 1: the rank model on 20 labels.** By the recursion of §2 (equal to $V$ here by Theorem 5), $V(10,20)=308407/1814400\approx0.170$ and $V(9,20)=50447/181440\approx0.278$. The objective-A optimal first label is 8 or 13 for both $n$, that is, a score of 87 or 92 (§8.3). Under objective B (§7), the minimum expected number of tied pairs is $223033/90720\approx2.458$ for $n=10$ and $10421/6048\approx1.723$ for $n=9$, with optimal first score 89 or 90. Three of the 81 judge-years have no tie, against $\sum V(n,20)=15.28$ if each judge-year followed the objective-A optimum on all 20 labels. The observed mean number of tied pairs is 3.478 for $n=10$ and 2.643 for $n=9$, 270 in all, against 188.84 at the objective-B optimum. Of the 81 first acts, 12 received 87 or 92 and 24 received 89 or 90. These figures are placed beside the theory only. They do not show which objective, if any, a judge follows. The gap between 3 and 15.28 agrees with the observation that judges use only part of the band.
+
+**Benchmark 2: the realised range.** This is Table 11.3.
+
+**Benchmark 3: the cardinal model.** If a judge maps quality to a score by a fixed rule, independently of the other acts, the expected number of tied pairs is $\binom n2\sum p_i^2$ (Proposition 9.1(1)). The judge-year's own scores cannot estimate $p$ without circularity: with the unbiased estimator below, $\binom n2\hat\theta_U=T$ exactly, where $T$ is the observed number of tied pairs. So $\sum p_i^2$ is estimated from other scores. The plug-in $\sum_i(c_i/N)^2$ from a histogram of $N$ scores is biased upward, since its expectation under independent sampling is $\theta+(1-\theta)/N$. We use the unbiased collision estimator $\hat\theta_U=\sum_ic_i(c_i-1)/(N(N-1))$.
+
+There are two kinds of reference. The first is conditional random allocation. Within a stratum (the period, one year, or one person's judge-years in the period), keep the multiset of scores and each judge-year's number of acts, and deal the scores out at random. The expected number of tied pairs is exactly $\sum\binom n2\hat\theta_U$. The second uses only scores from outside the judge-year: the same year's other judges, or the same person's other years in the period.
+
+**Table 11.5.** Observed tied pairs against the cardinal benchmarks (unbiased estimator).
+
+| period | judge-years | observed $\sum T$ | random allocation: period | random allocation: year | random allocation: person | same year, other judges | same person, other years: judge-years, observed, benchmark |
+|---|---|---|---|---|---|---|---|
+| 2001–2007 | 49 | 125 | 83.59 | 93.73 | 114.75 | 94.52 | 44, 94, 85.46 |
+| 2008–2010 | 21 | 55 | 55.32 | 53.42 | 57.49 | 53.46 | 16, 41, 45.47 |
+| 2015–2019 | 35 | 113 | 129.35 | 131.39 | 120.27 | 130.87 | 26, 85, 88.58 |
+| 2020–2025 | 46 | 157 | 195.12 | 195.04 | 193.04 | 194.34 | 42, 147, 174.76 |
+| 2015–2025 | 81 | 270 | 316.03 | 326.43 | 318.85 | 325.21 | 71, 238, 280.78 |
+
+Per judge-year in 2015–2025, the observed mean is 3.33. The random-allocation benchmarks give 3.90, 4.03 and 3.94, and the same year's other judges give 4.01. For the 71 judge-years with another year available, the same person's other years give 3.95 against 3.35 observed. These are the figures used in §9.2. The observed total is below every benchmark in 2015–2019 (by 6–14%) and in 2020–2025 (by about 19%). It is close in 2008–2010 and above in 2001–2007. Failure of independent sampling alone is enough to produce a shortfall like the one after 2015. For example, a fixed rule gives fewer ties than independent draws whenever a year's acts are spread more evenly in quality than random draws. So the shortfall is not evidence about how judges score. Pooling judges whose distributions differ makes $\sum p_i^2$ no larger than the weighted average of their own values, so the year and period benchmarks tend to understate the ties expected from one judge. Across judge-years, $T$ correlates weakly with the outside benchmarks. The Pearson correlation is 0.15 with the same year's other judges (151 judge-years) and 0.34 with the same person's other years (137).
+
+### 11.4 Running order and the first-round outcome
+
+**Where each position falls in the judge's own scores.** For every judge cell we record three quantities:
+
+- (a′) the score's position in the judge's final range, $(s-\min)/(\max-\min)$;
+- (b′) whether the score equals the judge's score for some earlier act;
+- (c′) whether it falls outside the range used so far.
+
+For (b′), the expectation under an order independent of scores is computed exactly. It holds each judge's multiset of scores fixed.
+
+**Table 11.6.** All 151 judge-years.
+
+| position | cells | (a′) median | at judge's min | at judge's max | (b′) tied with earlier | (b′) if order independent | (c′) outside range so far |
+|---|---|---|---|---|---|---|---|
+| 1 | 151 | 0.375 | 28 | 9 | 0 | 0 | — |
+| 2 | 151 | 0.333 | 26 | 10 | 0.033 | 0.073 | 0.967 |
+| 3 | 151 | 0.400 | 21 | 7 | 0.093 | 0.140 | 0.609 |
+| 4 | 151 | 0.556 | 17 | 21 | 0.159 | 0.201 | 0.464 |
+| 5 | 151 | 0.600 | 5 | 32 | 0.311 | 0.258 | 0.391 |
+| 6 | 151 | 0.500 | 24 | 27 | 0.265 | 0.311 | 0.351 |
+| 7 | 151 | 0.500 | 19 | 28 | 0.384 | 0.361 | 0.265 |
+| 8 | 151 | 0.500 | 15 | 17 | 0.450 | 0.407 | 0.185 |
+| 9 | 151 | 0.667 | 14 | 29 | 0.457 | 0.446 | 0.179 |
+| 10 | 74 | 0.500 | 11 | 10 | 0.622 | 0.532 | 0.122 |
+
+Position 9 in 2002–2016 is the repechage act, and position 10 exists only in 2001 and 2017–2025. The first act sits low in the judge's final range: 28 of 151 first-act scores are the judge's lowest of the year. Ties with an earlier act are rarer than the order-independent expectation at positions 2–4 and more frequent at positions 5 and 7–10. In the 80–99 main set, the median room above the highest score so far shrinks from 9 before position 2 to 3 before position 8. The room below stays at 8–10. The median first-act score is 84, 88, 89 and 93 in the four periods of Table 11.2. In 2020–2025 the second act scored below the first in 36 of 46 judge-years.
+
+**The two pre-specified tests.** Both were fixed before they were computed. The null is a uniform within-contest permutation of the drawn positions. We used 20,000 permutations, seed 20261219, two-sided $p=(1+\#\{|T-\bar T|\ge|T_{\rm obs}-\bar T|\})/(N+1)$, and a Bonferroni level of $0.05/2$.
+
+- **T1**, the mean (a′) of the first acts: observed 0.4002, permutation mean 0.4860, $p=0.1247$. Not below the corrected level.
+- **T2**, $\sum$ position $\times$ [tied with an earlier act]: observed 2654, permutation mean 2555.5, $p=0.0064$. Below the corrected level.
+
+T2 says that, with each judge's scores fixed, ties fall at later positions more often than a random order would place them. In the exact enumerations of §7 the probability of being in a tie also rises with position. The directions agree. This is not a test of the model.
+
+**Passing to the final round.**
+
+**Table 11.7.** Acts passing by position, 2002–2025 (top three of 9 or 10).
+
+| position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| passed / entries | 3/20 | 3/20 | 4/20 | 8/20 | 8/20 | 8/20 | 6/20 | 6/20 | 11/20 | 3/9 |
+| without the fixed-last repechage acts | 3/20 | 3/20 | 4/20 | 8/20 | 8/20 | 8/20 | 6/20 | 6/20 | 3/9 | 3/9 |
+
+Without an order effect, each position would pass about 6.4 times, or 5.8 without the fixed-last repechage acts. Positions 1–3 passed 10 times in 60, and positions 4–6 passed 24 times in 60. The first half of the order passed 20 of 89 times, and the second half 34 of 89 (26 of 78 without the repechage acts). The first act passed once in nine contests in 2002–2010 and twice in eleven in 2015–2025. In 2001 the acts at positions 1 and 10 were the two finalists. The repechage act passed in 8 of 11 contests where it was fixed last, and in none of the 9 since 2017, where its position was drawn. Position and entry route are confounded in the earlier contests.
+
+Over all 21 contests the mean first-round rank (ties averaged) is 6.29 at position 1, 6.71 at position 2, and 4.21–5.05 at positions 4–9. The mean standardized total is −0.45 and −0.53 at positions 1 and 2, and 0.04–0.37 at positions 4–10. The mean within-contest correlation between position and rank is −0.240, against a permutation mean of −0.072 (two-sided $p=0.015$). The first act's normalized rank $(r-1)/(n-1)$ averages 0.627 against 0.514 ($p=0.105$). These two $p$-values were not pre-specified. They measure the same hypothesis as T1, carry no multiplicity adjustment, and are not an additional confirmation. With 21 contests the power to detect a moderate effect is low.
+
+Fifty-three acts reached the final in two or more years (149 appearances). After subtracting each act's own mean normalized position and rank, the correlation is −0.21 and the slope −0.19. A move from first to last position goes with a rank better by about 1.5 places in a field of nine. Without the 11 fixed-last repechage appearances the values are −0.19 and −0.18. This removes each act's level, but not changes between years or differences in the field.
+
+**What judges can see.** When a judge scores act $t$, all scores for acts $1,\dots,t-1$ have been shown on air with the running totals. In the broadcasts that were checked, each judge's score for act $t$ is final before the scores for act $t$ are announced. Only then does the judge see the other judges' scores for that act. A person viewing broadcasts confirmed this (19 December 2026). It is not tied to particular years, and we found no written source for it. Of the three conditions of §12 (no disclosure, disclosure before commitment, disclosure after commitment), the contest corresponds to disclosure after commitment.
+
+**Traces of a response to the other scores.** For judge $j$ and position $k\ge3$, let $x$ be $j$'s score for act $k-1$ minus the other judges' mean for that act. Let $y$ be $j$'s score for act $k$ minus $j$'s mean over acts $1,\dots,k-1$. Over 1,131 cells the slope of $y$ on $x$ is −0.131. Giving each judge another judge's $x$-series within the contest (2,000 random derangements) yields slopes with median 0.020 and a 2.5–97.5% range from −0.054 to 0.101. Regression to the mean produces the same sign, because $x$ and $y$ share $j$'s score for act $k-1$. The slope therefore cannot be attributed to the disclosure. With $y_2$, $j$'s score for act $k$ minus the others' mean for act $k$, the slope on $x$ is 0.509. The slope on the corresponding difference two acts earlier is 0.479 (2015–2025: 0.178 and 0.167). A judge's difference from the panel persists within a contest, and the most recent difference predicts no better than an earlier one. From 2015 on, the between-judge standard deviation on each act shows no trend with position: its mean by position is 1.80–2.25, and its mean within-contest correlation with position is −0.035.
+
+**The cut to the final.** In 96 of 151 judge-years the judge's own four highest scores contain a tie. In 36 the third and fourth are equal. On the panel's totals, the third place exceeds the fourth by a median of 6 points (quartiles 2.5 / 6 / 10.5, range 1–38). The difference is 1 point in 2006, 2024 and 2025. In 2001 the third–fourth boundary was not the cut. In the 2015–2025 main set, the act placed third received the higher score from 45 of 81 judge-years, an equal score from 11 and a lower score from 25. In 44 of 81, a judge gave one of the finalists the same score as an act that did not advance.
+
+### 11.5 Aggregation rules (summary)
+
+We treat each judge's scores as a weak order and recompute the top three and the top act under these rules:
+
+- Borda with tied ranks averaged;
 - the sum of ranks with ties given the higher rank;
-- Copeland (a pairwise tie counts as 1/2);
-- Kemeny (computed exactly by dynamic programming over subsets);
-- majority judgment (the Balinski–Laraki majority value);
+- Copeland (a pairwise tie counts 1/2);
+- exact Kemeny (dynamic programming over subsets);
+- majority judgment;
 - the sum with each act's highest and lowest scores removed;
-- the sum of per-judge z-scores (evaluated to 80 digits, with every comparison certified).
+- the sum of per-judge z-scores, evaluated to 80 digits with every comparison certified.
 
-| | years | rules under which the outcome differs from the official total |
+**Table 11.8.** Years in which the outcome under some rule differs from the official total.
+
+| | years | rules under which the outcome differs |
 |---|---|---|
 | top three differ | 2006 | Copeland, majority judgment, trimmed sum, Kemeny |
 | | 2008 | z-score sum |
@@ -469,30 +950,328 @@ A separate question is how much the first-round outcome depends on the aggregati
 | | 2010 | majority judgment, trimmed sum, z-score sum |
 | | 2023 | Borda, rank sum (ties high) |
 
-Cases where only some of several Kemeny-optimal orders differ (2002, 2017, 2020, 2024, 2025) are not counted.
+Cases where only some of several Kemeny-optimal orders differ (2002, 2017, 2020, 2024, 2025) are not counted. A Condorcet winner exists in 18 of 21 years, and it is always the act with the highest total. In 2002, 2017 and 2020 the two leading acts tie pairwise. In 2023 the Borda winner differs from the Condorcet winner.
 
-**Condorcet winner.** A Condorcet winner (an act scored higher than each other act by more judges than the reverse) exists in 18 of 21 years, and in all 18 it is the act with the highest total. In the remaining three years (2002, 2017, 2020) the two leading acts tie pairwise. In 2023 the Borda winner and the Condorcet winner differ.
+**Margin of victory.** Measure a change in the scores by $\sum_{j,a}|s'_j(a)-s_j(a)|$. The minimal change that alters the top three is $\min_{x\notin I,\,y\in I}(g_{xy}+\epsilon_{xy})$. Here $I$ is the official top three and $g_{xy}=T(y)-T(x)$. The correction $\epsilon_{xy}\in\{0,1\}$ is decided by a dynamic program over judges: whether $g_{xy}$ unit changes can equalize the totals while turning the tie-break toward $x$. The minimum is 1 point in 2006 and 2024, and the maximum 38 points in 2007. The minimal change of the top act is 1 point in 2010. Proofs are in `outputs/data/methods.md`.
 
-**Margin of victory.** Measure a change in the scores by $\sum_{j,a}|s'_j(a)-s_j(a)|$. Then the minimal change that alters the top three is
-$$\min_{x\notin I,\;y\in I}\bigl(g_{xy}+\epsilon_{xy}\bigr),$$
-where $I$ is the official top three and $g_{xy}=T(y)-T(x)\ge0$ is the gap in totals. The correction is $\epsilon_{xy}=0$ if $g_{xy}$ unit changes can equalise the totals while making the tie-break favour $x$, and $\epsilon_{xy}=1$ otherwise. Whether $\epsilon_{xy}=0$ is decided by a dynamic program over judges. The minimum is 1 point in 2006 and 2024, and the maximum is 38 points (2007). The minimal change of the top act is 1 point in 2010. Proofs and the full lists are in `../../outputs/data/methods.md` and `../../outputs/data/summary.md`.
+**Prior work on these data.** The repository cited in §11.1 estimates a first-position effect on the 2017–2025 scores with a within-year permutation test. Arai and Okazawa study running-order effects in a different televised comedy contest (*J. Econ. Behav. Organ.* 234 (2025) 107009, <https://ideas.repec.org/a/eee/jeborg/v234y2025ics0167268125001283.html>). A blog post discusses per-judge z-scores for this contest (<https://zenn.dev/konchu/articles/fd924d70464d8a>). For 2024 it reports a swap of third and fourth place on what it describes as simulated input. On the published 2024 scores, the exact z-score sum leaves the top three unchanged. Social-choice analyses of other judged competitions are discussed in §13. In the literature we searched we found no application of the rules above, of margin-of-victory computations, or of an online-labelling bound to this contest's scores.
 
-#### Related work on these data
-
-The repository <https://github.com/shinjimatsumiya/m1-order-effect> uses the 2017–2025 first-round scores to estimate a first-position effect with a within-year permutation test. Arai and Okazawa study running-order effects in a different televised comedy contest (*J. Econ. Behav. Organ.* 234 (2025) 107009, <https://ideas.repec.org/a/eee/jeborg/v234y2025ics0167268125001283.html>). A blog post discusses per-judge standardisation (z-scores) of M-1 scores (<https://zenn.dev/konchu/articles/fd924d70464d8a>). For 2024 it reports a swap of third and fourth place, describing its input as simulated data; on the published 2024 scores, the exact z-score sum leaves the top three unchanged. For other judged competitions, social-choice analyses include:
-
-- figure skating: Truchon (1998) <https://ideas.repec.org/p/fth/lavape/9814.html>; Gordon and Truchon <https://depot.erudit.org/bitstream/001133dd/1/CIRPEE06-24.pdf>; Balinski and Laraki (2007) <https://pdodds.w3.uvm.edu/research/papers/others/2007/balinski2007a.pdf>;
-- the Eurovision Song Contest: Ginsburgh and Moreno-Ternero (2022) <https://link.springer.com/10.1007/s10824-022-09456-5>;
-- trimming of extreme scores: <https://arxiv.org/pdf/2602.05542>;
-- gymnastics judging: <https://arxiv.org/abs/1807.10021>.
-
-In the literature we searched we found no application of Borda, Copeland, Kemeny, Condorcet, majority judgment, the positional family or margin-of-victory computations to M-1 scores, nor a comparison of judges' used ranges with an online-labelling bound.
-
-*Program outputs used in this section:* `out/desc_summary.md`, `out/desc_judge_year.csv`, `out/desc_position.csv` (scripts/descriptive.py); `../../outputs/data/summary.md`, `out/rules.csv`, `out/condorcet.csv`, `out/margin.csv`, `../../outputs/data/methods.md` (scripts/analyze.py, scripts/summarize.py); `../../data/sources.md`, `out/crosscheck.txt` (scripts/crosscheck.py).
+*Program outputs used in this section:* `outputs/data/empirical_summary.md`, `outputs/data/empirical_ties_benchmark.csv`, `outputs/data/empirical_hist_<period>.csv` (scripts/empirical.py); `outputs/data/band20_summary.md` (scripts/band20.py); `outputs/data/desc_summary.md`, `outputs/data/desc_position.csv` (scripts/descriptive.py); `outputs/data/order_summary.md` (scripts/order.py); `outputs/data/summary.md`, `outputs/data/rules.csv`, `outputs/data/margin.csv`, `outputs/data/methods.md` (scripts/analyze.py, scripts/summarize.py); `data/sources.md`, `data/rules.md`, `outputs/data/crosscheck.txt` (scripts/crosscheck.py). `scripts/run_all.sh` reruns the chain from the saved raw files.
 
 ---
 
-## 9. Related work
+## 12. Running order, disclosure of the other judges' scores, and revision
+
+> **Status of this section.** The results are mainly simulations of a model; **[proved]** marks proofs given here, **[computed]** exact or deterministic computations, **[simulated]** Monte Carlo with fixed seeds and stated standard errors (SE). Written by an AI system (Anthropic Claude). It was revised once after one referee report by a second AI system (OpenAI Codex, report ANS-285), which re-implemented the model; the revised version has not been refereed again, and no human has checked any proof or computation. The model is compared with the same data that were used to calibrate it (§11), so these comparisons are not independent validation. Everything below is a property of a *model*, not a claim about any real judge's behaviour or any real contest's fairness. We do not claim novelty for any statement; related literature is in §12.9 and §13.
+
+### 12.1 Questions
+
+$J$ judges score $n$ acts in random order, each giving an irrevocable integer right after each act; the three highest totals advance. Within a model calibrated to the data of §11 we ask:
+
+1. **Order.** Does an act of fixed quality advance with a probability that depends on its position $k$?
+2. **Disclosure.** How do three regimes compare: (N) judges never see each other's scores; (B) a judge sees other judges' scores *for the current act* before committing; (A) all scores of an act are shown after it has been scored and may influence later acts? The motivating contest announces scores after each act, the *timing* of (A) (confirmed by a person watching broadcasts; we know of no published document stating it). The timing says nothing about reaction strength; $\lambda=0.25$ below is illustrative.
+3. **Revision.** If each judge may revise once after the last act (all scores; each by at most $\pm K$; one act; tied acts only), does the order effect shrink?
+
+### 12.2 Model (complete specification)
+
+*Random inputs.* For each simulated contest, one generator (NumPy `default_rng(seed)`) draws, in this order: $q$ ($n$), $c$ ($n$), $e$ ($J\times n$), $b$ ($J$), $\nu$ ($J$), $\zeta$ (1), $d$ (1), all standard normal, then $u$ ($n$) and $v$ ($J\times n$) uniform on $[0,1)$; arrays are drawn for all $N$ contests at once (shape $N\times\cdots$). Every configuration in a table uses the same draws (common random numbers).
+
+*Acts and perceptions.* Position $k$ has quality $q_k$; positions are therefore exchangeable and the running order is uniform. Judge $j$ perceives $x_{jk}=q_k+\tau c_k+\delta d+\sigma e_{jk}$. "True rank" is the rank of $q_k$.
+
+*Target.* Judge $j$ has level $L_j=\mu+\zeta_{sd}\zeta+\beta b_j$ and slope $\kappa_j=\kappa e^{\omega\nu_j}$. For the act at position $k$,
+$$t_{jk}=L_j+o_{jk}+g_{jk}\kappa_j z_{jk}-p_k,\qquad z_{jk}=(x_{jk}-\hat m_{jk})/s_0,\quad s_0^2=1+\tau^2+\sigma^2+\delta^2 .$$
+The *low start* is $p_k=\eta/k$ ("$1/k$") or $p_k=\eta\,\mathbf 1[k\le3]$ ("step"). Without learning $\hat m_{jk}=0$; with learning $\hat m_{jk}=\sum_{l<k}x_{jl}/(\lambda_0+k-1)$. The disclosure terms $o,g$ are $0,1$ except under (A).
+
+*Scoring rules.* Scores are integers in $80..99$; $\mathrm{rnd}$ is round-half-to-even, $\mathrm{clip}$ clips to $80..99$.
+- **R1:** $s=\mathrm{clip}(\mathrm{rnd}(t))$.
+- **R3:** let $\ell_S$ ($\ell_W$) be the largest earlier own score among acts perceived lower by more than $\theta$ (by at most $\theta$), $u_S,u_W$ the smallest among acts perceived higher by more than (at most) $\theta$; empty sets give $79$ and $100$. The admissible interval is $[\max(\ell_S+1,\ell_W,80),\ \min(u_S-1,u_W,99)]$; if it is empty, $[\max(\ell_S,\ell_W,80),\ \min(u_S,u_W,99)]$. The score is $\mathrm{rnd}(t)$ clipped to that interval.
+- **HEAP-d / MID-d:** let $\ell$ ($u$) be the largest (smallest) earlier own score among acts perceived lower (higher), with $79,100$ if none, and $g=u-\ell-1$. If $g\ge1$: $s=\ell+1+h(g)$ with $h(g)=\max(2^{H-1}-1,\,g-2^H)$, $H=\lfloor\log_2(g+1)\rfloor$ (HEAP), or $s=\ell+1+\lfloor(g-1)/2\rfloor$ (MID). If $g\le0$: $s=u$ if $\ell=79$, or if $u\le99$ and the act is nearer in perception to the upper neighbour; else $s=\ell$. This tie rule uses perception *distances*, so these rules are **not** rank-only.
+- **HEAP-b / MID-b:** as above, but an empty gap joins the neighbouring score with fewer earlier acts (the lower one if equal; virtual ends excluded). This is the heap-low/midpoint rule of §§2–7 with the tie rule used there, and is rank-only.
+
+*Disclosure.* (N): $o=0,g=1$. (A): for $k\ge2$, $o_{jk}=-\lambda\,\frac1{k-1}\sum_{l<k}(s_{jl}-\bar s_l)$ with $\bar s_l$ the panel mean; with "spread", for $k\ge3$, $g_{jk}=(\overline{\mathrm{sd}}/\mathrm{sd}_j)^{\lambda m/(m+3)}$, $m=k-1$, where $\mathrm{sd}_j$ is the population SD of judge $j$'s earlier scores floored at 0.5 and $\overline{\mathrm{sd}}$ the mean of the floored SDs. (B), applied to the target before the scoring rule:
+- **BSIM** (hybrid, as implemented): $r_i=\mathrm{clip}(\mathrm{rnd}(t_i))$; $t'_j=(1-\lambda)t_j+\frac{\lambda}{J-1}\sum_{i\ne j}r_i$. **BSIM-int** uses $r_j$ in place of $t_j$.
+- **BSEQ:** seat 1 uses $t_1$; seat $j\ge2$ uses $(1-\lambda)t_j+\lambda\cdot$mean of seats $1..j-1$'s final scores on this act.
+- **Affine inversion (formerly "BBAYES"):** seat $j$ takes seat $j-1$'s final integer score, inverts the target map to $\hat z_{j-1}=(s_{j-1}-L_{j-1}-o_{j-1}+p_k)/(g_{j-1}\kappa_{j-1})$, sets $\hat S=\hat z_{j-1}\sqrt{(j-1)^2v+(j-1)\sigma^2}$ with $v=1+\tau^2+\delta^2$, and reports $z_j=(\hat S+x_j-\hat m_j)/\sqrt{j^2v+j\sigma^2}$. Because the score is quantised, this is a heuristic, not exact Bayesian updating.
+
+*Revision.* After the last act each judge computes $t^{\rm fin}_{jk}=L_j+o^{\rm f}_j+g^{\rm f}_j\kappa_j(x_{jk}-\hat m^{\rm f}_j)/s_0$ (no low start; $\hat m^{\rm f}_j=\sum_l x_{jl}/(\lambda_0+n)$ with learning; under (A) $o^{\rm f},g^{\rm f}$ as above from all $n$ online scores) and $r_{jk}=\mathrm{clip}(\mathrm{rnd}(t^{\rm fin}_{jk}))$. **V1:** $s\leftarrow r$. **VK1/VK2:** $s\leftarrow s+\mathrm{clip}(r-s,-K,K)$, $K=1,2$. **V2:** one act per judge, among the maximisers of $|r_{jk}-s_{jk}|$, is set to $r$: the *earliest* position (V2-e) or one chosen uniformly using $v_{jk}$ (V2-u: the maximiser with the largest $v$). **V3:** every act whose online score equals that of another act of the same judge (determined once, before any move) moves by at most 1 toward $r$. No R3 projection is applied in revision.
+
+*Outcome.* $T_k=\sum_j s_{jk}+0.5u_k$ (random tie-break); the three largest advance. $P_r(k)$ = P(the act of true rank $r$ advances | it is at $k$), $\Pi(k)$ = P(the act at $k$ advances), $D_r=P_r(10)-P_r(1)$, $D_{\rm adv}=\frac12(D_3+D_4)$, $D_{\rm acc}=\frac12(D_3-D_4)$, and the "exact top 3" rate (selected set = true top 3). $D_{\rm adv}\approx0$ does not imply that every position and rank is treated alike.
+
+### 12.3 Calibration
+
+Data: first-round scores 2017–2025 (9 contests, $n=10$, order drawn live by lot; 67 judge-years, 670 cells). Seven summaries are fitted by fixed-point iteration ($N=20{,}000$, $J=7$, seed 11; updates of $\mu,\kappa,\sigma,\beta,\zeta_{sd},\omega$ and, for R3, $\theta$; `calibrate.py`): mean score, mean within-judge-year SD, SD of judge means within a contest, mean pairwise inter-judge correlation, tied pairs per judge-year, SD of contest means, SD of log within-judge SD.
+
+**Parameter sets** (`calib_*.json`; $\tau=0$, $\alpha=0$, $\lambda_0=2$ throughout)
+
+| set | rule fitted | $\mu$ | $\kappa$ | $\sigma$ | $\beta$ | $\omega$ | $\zeta_{sd}$ | $\theta$ | $\eta$ ($1/k$) | learning, $\delta$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| base | R3 | 91.786 | 2.654 | 0.833 | 1.019 | 0.256 | 0.575 | 0.112 | 0 | no, 0 |
+| anchor | R3 | 92.541 | 2.508 | 0.814 | 1.009 | 0.281 | 0.604 | 0.002 | 1.5 | no, 0 |
+| learn | R3 | 91.787 | 2.476 | 0.818 | 1.068 | 0.263 | 0.458 | 0.052 | 0 | yes, 0.5 |
+| full | R3 | 92.565 | 2.374 | 0.805 | 1.052 | 0.272 | 0.439 | 0.000 | 1.5 | yes, 0.5 |
+
+"R1 + low start" uses the *anchor* set with R1, "R1 + learning" *learn* with R1; HEAP/MID and disclosure rows use *base* unless stated. Step variants replace $\eta$ and its shape only.
+
+**Table 12.1** [simulated, seed 1011, $N=45{,}000$]
+
+| quantity | data | base (R3) | R1 refitted |
+|---|---|---|---|
+| mean | 91.764 | 91.772 | — |
+| within-judge SD | 2.573 | 2.569 | 2.570 |
+| SD of judge means | 1.049 | 1.046 | 1.046 |
+| inter-judge correlation | 0.554 | 0.554 | 0.554 |
+| tied pairs per judge-year | 3.478 | 3.480 | **4.741** |
+| SD of contest means | 0.968 | 0.973 | 0.974 |
+| SD of log SD | 0.321 | 0.320 | 0.320 |
+
+R1 has no tie parameter; the fitted R1 gives 4.7 tied pairs against 3.5 (we have not shown that no R1 variant matches). "full" overshoots the ties (3.71) because $\theta$ reaches its floor 0.
+
+*Statistics not used in calibration (same data).* By position: headroom ($99-$ running maximum), share exceeding the judge's previous maximum, share tied with an earlier act, relative position in the judge's final range, mean score; 48 cells. These are other functions of the same observations, not held-out data (the mean of the position means *is* the calibration mean). Against the model's pointwise 95% intervals for a data set of this size, 3 cells fall outside for base and for anchor, 4 for full; the cells are dependent, so this is not a joint test. These summaries do not separate base from low start.
+
+### 12.3a Comparison with the running-order pattern (exploratory)
+
+Tabulation of §11, 2002–2025 (20 contests), acts reaching the top three by position 1–10: 3/20, 3/20, 4/20, 8/20, 8/20, 8/20, 6/20, 6/20, 11/20, 3/9. In 2002–2016 the repechage winner was always last (8 of 11 advanced); excluding it, position 9 gives 3/9. Excluding that act (still counted in the others' ranks) we recomputed, and the referee reproduced:
+
+- mean normalised rank $(r-1)/(n-1)$, midranks for ties (0 = best), by position: 0.661, 0.688, 0.577, 0.469, 0.345, 0.458, 0.454, 0.485, 0.463, 0.500;
+- early-minus-late gap $+0.194$: pooled mean over all early cells (positions 1–3) minus pooled mean over all late cells ($k\ge4$, value 0.448). The "$k\ge4$" column of Table 12.1a is the unweighted mean of the seven position means (0.454); the two weightings differ;
+- mean within-contest correlation of position with rank: $-0.226$;
+- first half $k\le\lfloor n/2\rfloor$: 20/89 advance; second half $k>\lceil n/2\rceil$: 26/78 (the middle act of odd $n$ is omitted; assigning it to the second half gives 32/89);
+- judge-standardised score (standardised over each judge's retained acts), positions 1–3 minus $k\ge4$, averaged over contests: $-0.463$;
+- reaction traces (2017–2025, $k\ge3$): (R1) slope of $s_k-\bar s_{<k}$ on the judge's deviation from the others at $k-1$, $-0.178$; (R2) slope of the deviation at $k$ on that at $k-1$, $+0.188$; (R3) within-contest correlation of position with the between-judge SD, $+0.039$.
+
+Simulated design: 11 contests with $n=9$ (last act excluded) plus 9 with $n=10$, $J=7$; 2000 replicated data sets (seed 4242); mean and 2.5–97.5% range; trace ranges from all 2000 blocks (first draft: 200). Nine-judge panels (2024–2025) and the special selection of the fixed-last act are not modelled.
+
+Penalty shape, duration, size, $\theta$ and $\lambda$ were chosen *after* seeing these summaries: this is exploration, not confirmation. For $\lambda$: the persistence trace (R2) gives $+0.136$ $[0.014,0.251]$ at $\lambda=0.25$, $+0.219$ $[0.094,0.339]$ at $\lambda=0$, and $+0.020$ $[-0.091,0.134]$ at $\lambda=1$ (level only), against $+0.188$.
+
+**Table 12.1a** [simulated] (`out_validate_order.txt`)
+
+| mechanism (regime A, $\lambda=0.25$) | rank at $k$=1 / 2 / 3 | $k\ge4$ | gap [95%] | P(gap ≥ data) | score $z$-gap | (R1) | (R2) | (R3) |
+|---|---|---|---|---|---|---|---|---|
+| data | 0.661 / 0.688 / 0.577 | 0.454 | +0.194 | — | −0.463 | −0.178 | +0.188 | +0.039 |
+| none (R1) | 0.500 / 0.500 / 0.499 | 0.500 | +0.000 [−0.098, +0.106] | <0.0015 | +0.001 | −0.175 | +0.112 | −0.030 |
+| (i) irrevocability, R3 base | 0.500 / 0.500 / 0.499 | 0.500 | +0.000 [−0.099, +0.106] | <0.0015 | +0.001 | −0.160 | +0.136 | +0.011 |
+| (i) R3 strict, $\kappa\times0.5$ | 0.501 / 0.500 / 0.500 | 0.500 | +0.000 [−0.099, +0.103] | <0.0015 | +0.001 | −0.117 | +0.346* | +0.119 |
+| (ii) low start $\eta=1.5$, $1/k$ | 0.589 / 0.518 / 0.500 | 0.483 | +0.051 [−0.045, +0.155] | 0.002 | −0.138 | −0.151 | +0.149 | +0.062 |
+| (ii) low start $\eta=3$, $1/k$ | 0.655 / 0.528 / 0.496 | 0.472 | +0.087 [−0.007, +0.187] | 0.018 | −0.227 | −0.146 | +0.147 | +0.121 |
+| (ii) low start $\eta=3$, step | 0.592 / 0.591 / 0.590 | 0.458 | +0.133 [+0.038, +0.232] | 0.118 | −0.335 | −0.131 | +0.144 | +0.221 (edge) |
+| (ii) low start $\eta=5$, step | 0.613 / 0.613 / 0.611 | 0.449 | +0.164 [+0.068, +0.263] | 0.284 | −0.395 | −0.114 | +0.134 | +0.335* |
+| (ii) low start $\eta=8$, step | 0.632 / 0.632 / 0.630 | 0.440 | +0.192 [+0.096, +0.290] | 0.499 | −0.432 | −0.098 | +0.122 | +0.400* |
+| (ii) R1 + $\eta=1$, step | 0.601 / 0.600 / 0.599 | 0.454 | +0.147 [+0.049, +0.245] | 0.183 | −0.411 | −0.175 | +0.122 | −0.044 |
+| (ii) R1 + $\eta=1.5$, step | 0.647 / 0.647 / 0.646 | 0.433 | +0.214 [+0.120, +0.308] | 0.664 | −0.602 | −0.175 | +0.122 | −0.047 |
+| (ii) R3 ($\theta=0.5$) + $\eta=2$, step | 0.593 / 0.592 / 0.592 | 0.458 | +0.135 [+0.038, +0.237] | 0.134 | −0.347 | −0.146 | +0.146 | +0.078 |
+| (iii) learning the field level | 0.500 / 0.500 / 0.499 | 0.501 | −0.001 [−0.099, +0.103] | <0.0015 | +0.002 | −0.120 | +0.178 | +0.090 |
+| (iii) learning, strong | 0.500 / 0.500 / 0.499 | 0.500 | −0.001 [−0.100, +0.104] | <0.0015 | +0.002 | −0.106 | +0.224 | +0.117 |
+| (iv) conformity, level+spread $\lambda=1$ | 0.501 / 0.500 / 0.500 | 0.500 | +0.001 [−0.097, +0.104] | <0.0015 | +0.001 | −0.169 | +0.016* | −0.021 |
+| HEAP-d | 0.532 / 0.510 / 0.496 | 0.495 | +0.018 [−0.082, +0.122] | <0.0015 | −0.028 | −0.066* | +0.298* | +0.427* |
+| HEAP-b (rule of §§2–7) | 0.526 / 0.504 / 0.489 | 0.498 | +0.009 [−0.092, +0.113] | <0.0015 | −0.002 | −0.065* | +0.299* | +0.429* |
+
+\* data value outside the model's 95% range. "Edge": range $[0.014, 0.413]$ contains $0.039$ only narrowly (with 200 blocks it was $[0.059,0.428]$ and excluded it). "<0.0015": 0 of 2000 replicates; 0.0015 is the one-sided 95% upper bound.
+
+Within the specifications examined:
+
+- **No gap of the observed size** arises from (i) irrevocability, (iii) learning, (iv) conformity, or HEAP/MID (mean 0–0.02). A flat mean-rank profile does not show absence of an order effect: if every pairwise difference $T_i-T_l$ is symmetric about 0, every position has expected rank $(n+1)/2$ while advancement probabilities can still differ (remark due to the referee; e.g. independent totals $N(0,c_k^2)$ with $c=(0.2,\dots,4)$: equal mean ranks, top-2 probabilities 0.318–0.478, `theory_checks.py`).
+- **Conditions under which the model could reproduce the pattern:** a low start lasting for the first few acts (the data show three low positions). Under R3 most of the penalty is passed on to later acts. Matching the gap then needs $\eta\approx5$–8, which makes the between-judge SD rise with position beyond the data's range. With $\eta=3$ the gap is two thirds of the observed one and that trace is at the edge. With R1 or weak consistency ($\theta=0.5$) a low start of 1–2 points reproduces the rank gap, the score gap, the half split (R1, $\eta=1.5$: 20.8/89, 30.2/78) and the traces. But R1 misses the tie calibration, and all these choices were informed by the same data. This describes conditions that *could* produce the pattern within the model; it is not evidence for a low start, and the summaries do not reliably determine its size across the specifications tried.
+- **Not modelled:** non-random order elements and stage-side influences. A separate data summary reports about 1.5 places' improvement for the same act moved from first to last, and a permutation p-value of 0.015 for the correlation (not pre-specified); we quote both unverified. A judge-only model cannot identify the cause even if it fits.
+
+### 12.4 Sources of the order effect
+
+**Theorem 12.1 (exchangeability) [proved].** Write $X_i=(x_{i1},\dots,x_{iJ})$. Suppose the final scores satisfy $s_{ij}=F_j(X_i;\{X_1,\dots,X_n\},\xi)$, where $\{\cdot\}$ is the multiset and $\xi$ is randomness independent of the order, and the tie-break is exchangeable. Then the joint law of (qualities, totals, selection) is invariant under permutations of positions; $P_r(k)$ and $W_1(k)$ do not depend on $k$, and $\Pi(k)=3/n$.
+
+*Proof.* Inputs are i.i.d. across positions and the map to totals commutes with permutations, so the joint law is permutation invariant; condition on "rank $r$ at $k$". $\square$
+
+Covered: R1 under (N); R1 with BSIM or BSIM-int (the current act's scores depend on all judges' perceptions of that act, hence the vector form); V1 when $t^{\rm fin}$ uses only perceptions and order-free parameters.
+
+**Proposition 12.2 [proved].** If targets are position-independent and nondecreasing in perception ($\eta=0$, no learning, (N)), R3 with $\theta=\infty$ (weak order only) equals R1. *Proof.* $\mathrm{clip}\circ\mathrm{rnd}$ is monotone; inductively, earlier R3 scores equal R1 scores, and the R1 score lies in the weak interval. $\square$ The weak form is essential: targets 90.1, 90.2 for increasing perceptions give $90,90$ under R1 and $90,91$ under strict R3.
+
+**Exact small cases [computed].** One judge, no noise, $m$ equiprobable quantile bins as the yardstick; all bin vectors and orders enumerated in rational arithmetic (`exact_small.py`). R1 is flat; R3 favours early acts. For $n=6$, $m=8$, top 3 advance:
+
+| | $k=1$ | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| R1 $P_3(k)$ | 0.8471 | 0.8471 | 0.8471 | 0.8471 | 0.8471 | 0.8471 |
+| R3 $P_3(k)$ | 0.9434 | 0.9438 | 0.9373 | 0.9248 | 0.9085 | 0.8904 |
+| R3 $P(\text{best uniquely top})$ | 0.8782 | 0.8540 | 0.8360 | 0.8199 | 0.8030 | 0.7836 |
+
+($P_3(1)=9892177/10485760$, $P_3(6)=84031217/94371840$.) A late act often finds no free integer and is tied. Same direction in all eight cases computed ($n=4..6$, $m=n..2n$).
+
+**Table 12.2** [simulated, $N=10^6$, $J=7$, seed 31415, common random numbers; SE of $P_r(k)$ ≈ 0.0015, of $D_{\rm adv}$ ≈ 0.0015] (`out_exp_check285.txt`)
+
+| configuration | $\Pi(1)$ | $\Pi(10)$ | $P_3(1)$ | $P_3(10)$ | $P_4(1)$ | $P_4(10)$ | $D_{\rm adv}$ | $D_{\rm acc}$ | exact top 3 |
+|---|---|---|---|---|---|---|---|---|---|
+| R1 (base set) | 0.300 | 0.300 | 0.655 | 0.652 | 0.298 | 0.298 | −0.002 | −0.002 | 0.528 |
+| R3, $\theta$ fitted (base) | 0.297 | 0.303 | 0.645 | 0.660 | 0.289 | 0.307 | +0.017 | −0.002 | 0.527 |
+| R3, $\theta=0$ | 0.294 | 0.305 | 0.637 | 0.662 | 0.285 | 0.312 | +0.026 | −0.001 | 0.523 |
+| R1 + low start (anchor set) | 0.149 | 0.347 | 0.191 | 0.759 | 0.030 | 0.430 | +0.484 | +0.084 | 0.480 |
+| R3 + low start (anchor) | 0.197 | 0.334 | 0.333 | 0.731 | 0.084 | 0.393 | +0.353 | +0.044 | 0.502 |
+| R1 + learning (learn set) | 0.313 | 0.292 | 0.623 | 0.601 | 0.356 | 0.295 | −0.042 | +0.019 | 0.472 |
+| R3 + learning (learn) | 0.303 | 0.301 | 0.638 | 0.645 | 0.319 | 0.304 | −0.004 | +0.011 | 0.511 |
+| full | 0.211 | 0.324 | 0.379 | 0.703 | 0.124 | 0.368 | +0.284 | +0.040 | 0.499 |
+| HEAP-d | 0.210 | 0.319 | 0.383 | 0.674 | 0.141 | 0.363 | +0.257 | +0.035 | 0.462 |
+| MID-d | 0.275 | 0.304 | 0.558 | 0.639 | 0.258 | 0.323 | +0.073 | +0.008 | 0.475 |
+| HEAP-b (rule of §§2–7) | 0.217 | 0.312 | 0.402 | 0.656 | 0.153 | 0.344 | +0.222 | +0.032 | 0.465 |
+| MID-b | 0.281 | 0.297 | 0.574 | 0.619 | 0.271 | 0.305 | +0.040 | +0.006 | 0.475 |
+
+**Table 12.2b. Endpoints that differed by 2–3 combined SE between the first draft and the referee's re-implementation** [simulated; each value has SE ≈ 0.0015; draft values rounded to 3 decimals]
+
+| quantity | first draft (seed 20261219) | referee (seed 2852027) | this revision (seed 31415) |
+|---|---|---|---|
+| R3 + low start, $P_3(10)$ | 0.732 | 0.7273 | 0.731 |
+| R3 + learning, $P_3(1)$ | 0.634 | 0.6384 | 0.638 |
+| R1 + learning, $P_3(1)$ | 0.622 | 0.6253 | 0.623 |
+| HEAP-d, $P_3(1)$ / $P_3(10)$ | 0.381 / 0.677 | 0.3829 / 0.6711 | 0.383 / 0.674 |
+| MID-d, $P_3(1)$ / $P_3(10)$ | 0.552 / 0.644 | 0.5574 / 0.6378 | 0.558 / 0.639 |
+| HEAP-b, $P_3(1)$ / $P_3(10)$ | — | 0.4019 / 0.6516 | 0.402 / 0.656 |
+| MID-b, $P_3(1)$ / $P_3(10)$ | — | 0.5715 / 0.6188 | 0.574 / 0.619 |
+| full V2-e, exact top 3 | 0.516 | 0.5138 | 0.514 |
+
+The third run lies within about 2 SE of the referee's in every cell, including the independently implemented HEAP-b/MID-b; under common random numbers one unusual draw shifts many endpoints together. All three runs agree on every sign and qualitative comparison.
+
+Findings (within this model):
+
+- **(i) Irrevocability with an absolute yardstick is a small effect:** base $D_{\rm adv}=+0.017$; paired with R1, $D_3$ rises by $0.0180$ (SE 0.0010). A cap of 100 or scale 50..100 changes nothing (first-draft run), so headroom is not the driver. The sign is model-dependent: with $\sigma=0$ the late act is classified *less* accurately, and halving $\kappa$ raises $D_3$ to $+0.075$ (`out_mechanism_probe.txt`).
+- **(ii) A low start is a large effect, increasing in $\eta$.** With $\eta=1.5$ ($1/k$) the true 3rd advances with probability 0.191 when first and 0.759 when last (R1); R3 damps this (0.333 vs 0.731).
+- **(iii) Learning** has small, mixed effects on $D_{\rm adv}$ but lowers accuracy (0.472 vs 0.528 under R1; that set also differs in $\kappa$, $\delta$).
+- **HEAP/MID** produce first-position effects, as with several judges in §10; the tie rule matters (HEAP: $D_{\rm adv}=+0.257$ with distance ties, $+0.222$ with the paper's rule).
+
+### 12.5 Disclosure of the other judges' scores
+
+**Proposition 12.3 [proved].** Assume no clipping or consistency projection. (a) *Ideal simultaneous pooling* $t'_j=(1-\lambda)t_j+\frac{\lambda}{J-1}\sum_{i\ne j}t_i$ preserves $\sum_j t_j$ (the pooling matrix is doubly stochastic; cf. DeGroot 1974). A single final rounding moves each total by at most $J/2$, so acts whose unrounded totals differ by more than $J$ keep their order. (b) Under (A) with level correction only and a common $\lambda$, $\sum_j o_{jk}=0$, so every total is unchanged. $\square$
+
+*Implemented BSIM is not covered by this bound:* its total is $\sum_j t'_j=(1-\lambda)\sum t+\lambda\sum r$, within $\lambda J/2$ of $\sum t$; after the final rounding the bound is $(1+\lambda)J/2$. The referee's example ($J=7$, $\lambda=0.6$, $t=(93.44,92.40,89.97,86.97,93.46,89.44,90.04)$) moves the total from 635.72 to 632, by $3.72>J/2$; we reproduced it (`theory_checks.py`). BSIM-int preserves $\sum r$ exactly before the final rounding. In simulation the two differ little (exact top 3: 0.514 vs 0.513, Table 12.2 run).
+
+**Theorem 12.4 (effective panel size) [proved].** One act with $x_j=q+\sigma e_j$, $e_j$ i.i.d. $N(0,1)$ independent across acts, no rounding. Suppose the total is $T=\sum_j w_jx_j$ with fixed weights *common to the acts compared* and $W=\sum_jw_j>0$. Then $T/W=q+\sigma\epsilon\sqrt{\sum w_j^2}/W$, $\epsilon\sim N(0,1)$: in distribution the ranking is that of an independent panel of size
+$$J_{\rm eff}=W^2\Big/\sum_jw_j^2\le J,$$
+equality iff all weights are equal; e.g. two acts with gap $\Delta$ are ordered correctly with probability $\Phi(\Delta\sqrt{J_{\rm eff}}/(\sigma\sqrt2))$. ($J_{\rm eff}$ need not be an integer.) The condition $W>0$ is needed: $w=(-1,-1)$ gives $J_{\rm eff}=2$ but reverses the ranking. With random weights the statement holds conditionally on a common realised weight vector.
+(a) *Naive sequential (BSEQ, unrounded), $0<\lambda<1$:* $w_1=\Gamma(J+\lambda)/(\Gamma(J)\Gamma(1+\lambda))$, $w_i=(1-\lambda)\frac{\Gamma(i)}{\Gamma(i+\lambda)}\frac{\Gamma(J+\lambda)}{\Gamma(J)}$ ($i\ge2$), $\sum w_i=J$; $w_1\ge1>1-\lambda=w_J$, so $J_{\rm eff}<J$. As $J\to\infty$: $J_{\rm eff}/J\to(1-2\lambda)/(1-\lambda)^2$ for $\lambda<\frac12$, $J_{\rm eff}\sim4J/\log J$ at $\lambda=\frac12$, $J_{\rm eff}\asymp J^{2-2\lambda}$ for $\frac12<\lambda<1$; $\lambda=1$ gives $J_{\rm eff}=1$.
+(b) *Exact sequential standardised reports* $r_j=S_j/\sqrt{j^2v+j\sigma^2}$, $S_j=\sum_{i\le j}x_i$, with prior variance $v>0$ of the common part: $w_i=\sum_{j\ge i}(j^2v+j\sigma^2)^{-1/2}=v^{-1/2}\log(J/i)+O(1/i)$, and $J_{\rm eff}/J\to1/2$. The same limit holds for unstandardised posterior means.
+
+*Proof.* The display and Cauchy–Schwarz give the bound. (a) With $M_j$ the running mean of reports, $M_j=\frac{j-1+\lambda}{j}M_{j-1}+\frac{1-\lambda}{j}x_j$; unrolling gives the weights of $T=JM_J$, and the asymptotics follow from $\Gamma(i)/\Gamma(i+\lambda)\sim i^{-\lambda}$ and the sums of $i^{-\lambda}$, $i^{-2\lambda}$. (b) $b_j=(j^2v+j\sigma^2)^{-1/2}=v^{-1/2}j^{-1}+O(j^{-2})$, so $\sum_iw_i=\sum_jjb_j=J/\sqrt v+O(\log J)$. With $h_i=\sum_{j=i}^Jj^{-1}$, $\sum_ih_i^2=2J-H_J$, so $\sum_iw_i^2=2J/v+O(\log^2J)$, and the ratio tends to $1/2$; $v$ cancels. $\square$ (Numerically, $v=0.5,2$, $J=10^4$: 0.501, 0.5005.)
+
+**Table 12.3** [computed: exact rationals for (a), floating point for (b) with $v=1$, $\sigma^2=0.6938$] (`out_herding.txt`)
+
+| | $\lambda=0.1$ | 0.3 | 0.5 | 0.6 | 0.8 | 1 | (b) |
+|---|---|---|---|---|---|---|---|
+| $J_{\rm eff}$, $J=7$ | 6.904 | 5.989 | 4.255 | 3.341 | 1.878 | 1 | 4.476 |
+| $J_{\rm eff}$, $J=9$ | 8.876 | 7.645 | 5.241 | 3.985 | 2.062 | 1 | 5.566 |
+
+($J=7$, $\lambda=0.6$: $J_{\rm eff}=299072265625/89522480587$.) For the mean gap between the true 3rd and 4th of ten $N(0,1)$ qualities (0.2798), pairwise ordering accuracy is 0.735 with 7 independent judges, 0.668 under (a) with $\lambda=0.6$ and 0.692 under (b). Each report in (b) is better informed, but the sum counts early signals repeatedly. This is a model-specific example related to work on correlated votes (Ladha 1992), social influence on estimates (Lorenz et al. 2011) and information cascades (Bikhchandani–Hirshleifer–Welch 1992; Banerjee 1992); it does not itself exhibit a cascade.
+
+The simulated affine inversion works on quantised scores, so (b) describes it only approximately; Theorem 12.4 says nothing about BSIM.
+
+**Table 12.4a. (A) timing with illustrative $\lambda=0.25$ as reference** [simulated, $N=10^6$, seed 20261219; d(exact) paired against the first row, SE in parentheses] (`out_exp_regimes.txt`, `out_exp_regimes2.txt`)
+
+| regime | $\Pi(1)$ | $\Pi(10)$ | $D_{\rm adv}$ | exact top 3 | d(exact) |
+|---|---|---|---|---|---|
+| **A, $\lambda=0.25$, base** | 0.295 | 0.304 | +0.022 | 0.527 | — |
+| N, base | 0.296 | 0.304 | +0.019 | 0.528 | +0.0009 (0.0002) |
+| A, $\lambda=1$ level+spread, base | 0.282 | 0.304 | +0.056 | 0.515 | −0.0113 (0.0003) |
+| BSIM $\lambda=0.6$, base | 0.304 | 0.305 | −0.001 | 0.514 | −0.0128 (0.0003) |
+| BSEQ $\lambda=0.6$, base | 0.302 | 0.305 | +0.008 | 0.496 | −0.0305 (0.0004) |
+| affine inversion, base | 0.302 | 0.304 | +0.004 | 0.493 | −0.0336 (0.0004) |
+| **A, $\lambda=0.25$, R3 $\theta=0.5$ + $\eta=2$ step** | 0.191 | 0.349 | +0.399 | 0.451 | −0.0758 (0.0005) |
+| N, same | 0.191 | 0.350 | +0.402 | 0.450 | −0.0763 (0.0005) |
+| BSEQ $\lambda=0.6$, same | 0.247 | 0.330 | +0.213 | 0.480 | −0.0464 (0.0004) |
+| affine inversion, same | 0.267 | 0.319 | +0.131 | 0.492 | −0.0345 (0.0004) |
+| **A, $\lambda=0.25$, R3 + $\eta=3$ step** | 0.181 | 0.359 | +0.438 | 0.429 | −0.0978 (0.0005) |
+| N, same | 0.181 | 0.360 | +0.442 | 0.428 | −0.0981 (0.0005) |
+| BSEQ, same | 0.229 | 0.345 | +0.289 | 0.459 | −0.0672 (0.0005) |
+| affine inversion, same | 0.254 | 0.329 | +0.190 | 0.477 | −0.0499 (0.0004) |
+| **A, $\lambda=0.25$, R1 + $\eta=1.5$ step** | 0.145 | 0.368 | +0.533 | 0.391 | −0.1352 (0.0005) |
+| BSIM $\lambda=0.6$, same | 0.145 | 0.368 | +0.532 | 0.390 | −0.1361 (0.0005) |
+| BSEQ $\lambda=0.6$, same | 0.150 | 0.365 | +0.456 | 0.321 | −0.2054 (0.0006) |
+
+Within the model:
+
+- (A) with $\lambda=0.25$ is practically equivalent to (N) (differences ≤ 0.004; Proposition 12.3(b) up to rounding and consistency). These are differences between model runs, not estimates of the effect of a real rule change.
+- Without a low start, (B) lowers the exact-top-3 rate by 0.013–0.034.
+- With a low start, sequential (B) reduces the order effect under R3 in both variants. A penalty common to all judges is preserved by linear pooling, so this is not a simple averaging-out. Under R1 the reduction is small ($+0.533\to+0.456$) and accuracy falls, consistent with the larger aggregate noise of Theorem 12.4; BSIM leaves it unchanged, as linearity predicts. Under R3 the reduction is larger ($+0.399\to+0.213$) and accuracy rises, through an interaction of herding with each judge's consistency interval that we have not isolated. Whether (B) beats (A) thus depends on rule and mechanism.
+
+**Checks** [simulated, $N=10^6$]. Under R1, BSEQ ($\lambda=0.6$) lowers the exact-top-3 rate by $0.127$ (paired, $-0.1268$, SE 0.0005, seed 31415; first draft run: 0.5293 → 0.4023), in line with Theorem 12.4; under R3 the loss is 0.031. Strong conformity under (A) costs 0.011 and raises $D_{\rm adv}$ to $+0.056$; its history-dependent adjustments need not be independent across judges, so we do not claim it is free of an aggregation loss.
+
+### 12.6 Revision after the last act
+
+**Corollary 12.5 [proved].** If $t^{\rm fin}$ uses only perceptions and order-free parameters, V1 satisfies Theorem 12.1, so the order effect vanishes whatever happened online. It need not vanish when the revision uses quantities learned online in an order-dependent way: in "full, (A) level+spread, V1" the final spread factors come from the online scores, and $\Pi(1)=0.308$, $D_{\rm adv}=-0.029$ [simulated]. The same caution applies to V1 rows under (A), whose final level corrections are estimated from online scores.
+
+**Proposition 12.6 (bounded revision; proposed by the referee, proof checked here) [proved].** With $r$ as in §12.2 and $s^{(K)}=s+\mathrm{clip}(r-s,-K,K)$: $s^{(K)}-r=\mathrm{sgn}(s-r)(|s-r|-K)_+$. With $R_i=\sum_jr_{ij}$ and $E_i(K)=\sum_j(|s_{ij}-r_{ij}|-K)_+$, $|S^{(K)}_i-R_i|\le E_i(K)$. Hence if $R_i-R_l>E_i(K)+E_l(K)$ for every pair across the full-information top-3 boundary, VK selects that top 3. *Proof.* Three cases $|r-s|\le K$, $r-s>K$, $r-s<-K$ give the identity; summing gives the bound; $S_i^{(K)}-S_l^{(K)}\ge R_i-R_l-E_i-E_l$. $\square$ (Identity checked on $2\times10^5$ random cases, `theory_checks.py`.) It does not imply monotone improvement in $K$.
+
+**Table 12.5** [simulated, $N=10^6$. Seed 20261219: base and full (`out_exp_revision.txt`), $\theta=0.5$ column (`out_exp_regimes2.txt`), $\eta=3$ column (`out_exp_regimes.txt`). Seed 31415 (`out_exp_check285.txt`): the V2-u entries of the base, full and $\eta=3$ columns]
+
+| revision | base: $D_{\rm adv}$ / exact | full: $D_{\rm adv}$ / exact | (A) R3 $\theta=0.5$ + $\eta=2$ step | (A) R3 + $\eta=3$ step |
+|---|---|---|---|---|
+| none | +0.019 / 0.528 | +0.286 / 0.500 | +0.399 / 0.451 | +0.438 / 0.429 |
+| VK1 | +0.003 / 0.529 | +0.169 / 0.521 | +0.279 / 0.498 | +0.370 / 0.465 |
+| VK2 | +0.001 / 0.529 | +0.051 / 0.533 | +0.035 / 0.534 | +0.239 / 0.506 |
+| V2-e (earliest) | +0.014 / 0.528 | −0.017 / 0.516 | −0.153 / 0.481 | +0.000 / 0.459 |
+| V2-u (uniform) | +0.007 / 0.527 | +0.191 / 0.506 | +0.240 / 0.487 | +0.330 / 0.444 |
+| V3 | +0.017 / 0.528 | +0.265 / 0.502 | +0.360 / 0.469 | +0.467 / 0.429 |
+| V1 | +0.001 / 0.529 | +0.001 / 0.537 | −0.001 / 0.535 | +0.001 / 0.535 |
+
+(Base V2-u is from seed 31415, where V2-e gives +0.012 / 0.527. HEAP-d V0: +0.259 / 0.463; HEAP V1: +0.001 / 0.529.)
+
+- **V1** removes the order effect and has the highest (or tied) accuracy in every column.
+- **VK** removes a share that grows with $K$, but the share depends on the scenario: about 40% (VK1) and 80% (VK2) in "full"; 30% and 91% in the $\theta=0.5$ variant; 15% and 45% in the $\eta=3$ variant.
+- **V2 depends strongly on the choice among tied maximisers.** The earliest choice mainly repairs the first act and can overshoot ($-0.153$); a uniform choice leaves most of the effect ($+0.191$, $+0.240$, $+0.330$) with lower accuracy, as in the referee's paired run. We make no claim that one free change removes the order effect.
+- **V3** does little and can increase $D_{\rm adv}$ ($+0.438\to+0.467$): an anchored first act is usually not tied.
+- For HEAP/MID judges V1 means switching to the absolute yardstick; V3 is not reported there.
+
+### 12.7 Robustness
+
+One parameter varied at a time ($N=2\times10^5$ per cell, seed 99; SE of $D_{\rm adv}$ ≈ 0.003; `out_robust.txt`). $D_{\rm adv}$:
+
+| variation | base N | anchor | full | HEAP-b | BSEQ .6 | affine inv. | A lev+spr 1 | full V1 | full VK1 | full V2-e | full V2-u |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| calibrated | +0.022 | +0.355 | +0.283 | +0.223 | +0.011 | +0.003 | +0.055 | +0.002 | +0.167 | −0.015 | +0.190 |
+| $\sigma\times0.7$ | +0.023 | +0.355 | +0.280 | +0.194 | +0.018 | +0.014 | +0.050 | +0.003 | +0.169 | −0.029 | +0.184 |
+| $\sigma\times1.3$ | +0.019 | +0.347 | +0.281 | +0.237 | +0.001 | −0.008 | +0.057 | +0.001 | +0.160 | −0.007 | +0.193 |
+| $\tau=0.5$ | +0.012 | +0.255 | +0.206 | +0.162 | +0.007 | +0.003 | +0.042 | +0.001 | +0.116 | −0.014 | +0.140 |
+| $J=9$ | +0.016 | +0.377 | +0.299 | +0.256 | +0.004 | +0.002 | +0.061 | −0.001 | +0.176 | −0.020 | +0.203 |
+| $\theta=0$ | +0.031 | +0.354 | +0.283 | +0.223 | +0.023 | +0.012 | +0.060 | +0.002 | +0.167 | −0.015 | +0.190 |
+| $\kappa\times0.8$ | +0.033 | +0.398 | +0.335 | +0.223 | +0.031 | +0.027 | +0.066 | +0.001 | +0.188 | −0.006 | +0.243 |
+| $\kappa\times1.2$ | +0.010 | +0.313 | +0.243 | +0.223 | −0.010 | −0.014 | +0.047 | +0.004 | +0.154 | −0.018 | +0.156 |
+| $\mu+1.5$ | +0.015 | +0.347 | +0.278 | +0.223 | +0.003 | −0.012 | +0.049 | +0.003 | +0.166 | −0.021 | +0.189 |
+| $\eta=0.75$ | +0.022 | +0.217 | +0.155 | +0.223 | +0.011 | +0.003 | +0.055 | +0.002 | +0.064 | +0.018 | +0.117 |
+| $\eta=3$ | +0.022 | +0.504 | +0.451 | +0.223 | +0.011 | +0.003 | +0.055 | +0.002 | +0.395 | −0.161 | +0.193 |
+| $\lambda_0=1,\delta=1$ | +0.022 | +0.355 | +0.247 | +0.223 | +0.011 | +0.003 | +0.055 | +0.003 | +0.182 | −0.034 | +0.153 |
+
+Paired change in exact-top-3 rate vs base N over the 12 variations: BSEQ $-0.009$ to $-0.033$; affine inversion $-0.010$ to $-0.037$; (A) level+spread $-0.003$ to $-0.013$; full V1 $+0.004$ to $+0.014$; full V2-e $-0.003$ to $-0.032$; full V2-u $-0.007$ to $-0.034$. HEAP-b gives $D_{\rm adv}$ from $+0.162$ to $+0.256$.
+
+*Stable here:* no order effect under R1 and V1 (theorem); a small positive base effect ($+0.010$ to $+0.033$); the largest effect from a low start, increasing less than proportionally in $\eta$; lower accuracy under sequential disclosure. *Model-dependent:* the base sign outside these ranges ($\sigma=0$ reverses it), the BSEQ sign, the sign and size of V2's residual (V2-e: $-0.161$ to $+0.018$; V2-u: $+0.117$ to $+0.243$), and above all the size of the order effect, governed by $\eta$.
+
+### 12.8 What this section does not show
+
+- It does not estimate a causal order effect in the real contest; the descriptive position associations of §12.3a are not attributed to any mechanism.
+- $\tau$ is not identified separately from quality; we report $\tau=0$ and $0.5$.
+- Affine inversion assumes strong knowledge; strategic behaviour is not modelled.
+- §12.3a applies the 2017–2025 calibration to 2002–2016, when the scale was wider. Every simulated judge has the same $\eta$; $J=7$ throughout.
+- Advancement counts by position are quoted from §11; the other statistics of §12.3a were recomputed by us and by the referee.
+- The official tie-break (pairwise majority) is replaced by a random one.
+
+### 12.9 Related work
+
+Order effects in sequentially judged competitions are documented empirically: higher evaluations for later performers in the Eurovision Song Contest and figure skating (Bruine de Bruin, *Acta Psychologica* 118 (2005) 245–260; 123 (2006) 299–311, which also addresses randomisation assumptions), in the Queen Elisabeth music competition (Glejser and Heyndels, *J. Cultural Economics* 25 (2001) 109–129; Flôres and Ginsburgh, *The Statistician* 45 (1996) 97–104, an early-position disadvantage rather than a monotone trend), and serial-position effects including primacy and recency in the Idol series (Page and Page, *JEBO* 73 (2010) 186–198). Arai and Okazawa (*JEBO* 234 (2025) 107009) study the running order of a televised comedy contest. Assimilation and contrast between consecutive performances: Damisch, Mussweiler and Plessner (*J. Exp. Psychol.: Applied* 12 (2006) 166–178). The calibration account, in which judges avoid *both* extreme categories early, is Unkelbach, Ostheimer, Fasold and Memmert (*OBHDP* 119 (2012) 103–113) and Unkelbach and Memmert (*Curr. Dir. Psychol. Sci.* 23 (2014) 195–200). Our one-sided low start is not that prediction, only a crude parametric stand-in. Adjustment toward a targeted level of agreement among figure-skating judges: Lee (*J. Sports Economics* 9 (2008) 141–159). Linear opinion pooling: DeGroot (*JASA* 69 (1974) 118–121). Information cascades and herding: Bikhchandani, Hirshleifer and Welch (*JPE* 100 (1992) 992–1026); Banerjee (*QJE* 107 (1992) 797–817). Correlated votes and the jury theorem: Ladha (*Am. J. Political Science* 36 (1992) 617–634). Social influence and estimate diversity: Lorenz, Rauhut, Schweitzer and Helbing (*PNAS* 108 (2011) 9020–9025). The effective size $(\sum w)^2/\sum w^2$ of a weighted sum of independent equal-variance errors is standard; Theorem 12.4 only evaluates it for two disclosure rules. Bibliographic data were checked through publisher or index records (Unkelbach–Memmert pages corrected via Crossref); statements about findings come from abstracts only.
+
+### 12.10 Reproduction
+
+All scripts are in `M1ORDER/` (Python 3, NumPy 2.0.2, single-threaded).
+
+| command | output | seed | time |
+|---|---|---|---|
+| `python3 data_targets.py` | `out_data_targets.txt` | — | <1 s |
+| `python3 calibrate.py base` (also `anchor`, `learn`, `full`, `r1`) | `out_calib_*.txt`, `calib_*.json` | fit 11, check 1011 | 3 s each |
+| `python3 experiments.py sources 1000000` (also `disclosure`, `disclosure_full`, `revision`, `regimes`, `regimes2`) | `out_exp_*.txt` | 20261219 | 34–120 s |
+| `python3 experiments.py check285 1000000 31415` | `out_exp_check285.txt` | 31415 | 141 s |
+| `python3 summ.py out_exp_X.txt` | summary rows | — | <1 s |
+| `python3 mechanism_probe.py` | `out_mechanism_probe.txt` | 7 | 46 s |
+| `python3 exact_small.py` | `out_exact_small.txt` | exact | 116 s |
+| `python3 herding.py` | `out_herding.txt` | exact; MC gap seed 1 | <5 s |
+| `python3 theory_checks.py` | `out_theory_checks.txt` | 2851, 44 | <5 s |
+| `python3 robust.py 200000` | `out_robust.txt` | 99 | 192 s |
+| `python3 validate_order.py 2000` | `out_validate_order.txt` | 4242 | 137 s |
+
+Data: `../M1DATA/data/` (`m1_scores.csv`; `m1_acts.csv` for the repechage flag). The draws $v$ come last, leaving earlier outputs unchanged.
+
+---
+
+## 13. Related work
 
 - **Secretary ranking (closest prior work).** Assadi, Balkanski and Paes Leme, "Secretary Ranking with Minimal Inversions" (NeurIPS 2019, arXiv:1811.06444) [ABP]. Elements arrive in random order and are irrevocably assigned one of $m$ positions, using only comparisons with earlier arrivals. This is our model, with "zero inversions" in place of "strict order". We read their introduction and §4 (arXiv HTML rendering).
   - For $m=n$ they prove $\Theta(n^{3/2})$ expected inversions.
@@ -504,9 +1283,10 @@ In the literature we searched we found no application of Borda, Copeland, Kemeny
   - Our results are finite and exact, and the portion we read contains none of them:
     - the exact optimum $V(n,m)$ over all adaptive strategies, via the reduction "strategy = tree" and the bound $V\le L$;
     - the exact worst-case threshold $2^n-1$ (Theorem 1, which we regard as essentially known);
-    - closed forms and the complete sets of optimal first labels for $n\le h+3$ (Theorems 3, 4, 4′);
-    - the heap tree as the simultaneous optimiser (Conjecture A, proved for $n\le h+3$ and for $m=n$);
-    - the tie-minimising objective and the multi-judge model.
+    - closed forms and the complete sets of optimal first labels for $n\le h+4$ (Theorems 3, 4, 4′, 4″) and for $n=m-1$ (Theorem 6.2);
+    - the heap tree as the simultaneous optimiser (Conjecture A, proved for $n\le h+4$, $n=m-1$ and $m=n$);
+    - the tie-minimising objective and the multi-judge model;
+    - top-$K$ selection with irrevocable rank-only labels: the threshold $\binom nK+1$ (Theorem 8.3) and the clamping theorem (Theorem 8.2).
 - **Online list labelling / order maintenance.** Itai–Konheim–Rodeh; Dietz; Dietz–Sleator; Bulánek–Koucký–Saks (lower bounds, arXiv:1112.5636); Bender et al., "Online List Labeling: Breaking the $\log^2 n$ Barrier" (arXiv:2203.02763). These works minimise relabelling cost, not the probability of order with zero relabelling.
 - **Online sorting.** Aamand–Abrahamsen–Beretta–Kleist, "Online Sorting and Translational Packing of Convex Polygons" (arXiv:2112.03791). Abrahamsen et al., "Online sorting and online TSP: randomized, stochastic, and high-dimensional" (arXiv:2406.19257). Hu, "Nearly Optimal Bounds for Stochastic Online Sorting" (arXiv:2508.07823). Numbers are placed into array cells, the cost is the sum of differences between adjacent cells, and the results are asymptotic competitive bounds. The objective is different.
 - **Sequential evaluation bias.** Wang–Pananjady (EC 2023, arXiv:2205.01607). The evaluator scores each candidate irrevocably as a function of its rank among those seen so far, parametrically $r_t/(t+1)$. The statistician then estimates the true ranking; they give a near-linear online estimator with matching information-theoretic lower bounds. In contrast, we optimise the evaluator's own choices on a finite integer scale, with exact optimal values.
@@ -516,27 +1296,39 @@ In the literature we searched we found no application of Borda, Copeland, Kemeny
   - The case $m=n$ is the question of the most probable BST shape, i.e. minimising $\prod_v|T_v|$. It is solved by Dobrow and Fill, "Multiway Trees of Maximum and Minimum Probability under the Random Permutation Model", Combinatorics, Probability and Computing 5 (1996) 351–371, Theorem 3: the complete, left-packed tree is optimal, uniquely up to child exchanges. This was read by the referee in the authors' full text; we have only bibliographic confirmation. See also Fill, Random Structures Algorithms 8 (1996) 1–25.
   - So $m=n$ is their problem, and our $m>n$ is a generalisation: maximise the probability that $\mathrm{BST}_n$ *embeds* in a tree of $m$ nodes, simultaneously for all $n$.
   - Mahmoud and Pittel, SIAM J. Algebraic Discrete Methods 5 (1984) 69–81, has a similar title. According to its publisher abstract (as reported by the referee), it concerns asymptotics of insertion depth, and we do not cite it for the finite extremal result.
+- **Top-$K$ selection and coarse grading.** These works give the background for §§8–9. They study different models: none of them has a rank-only judge with irrevocable labels.
+  - Dubey and Geanakoplos, "Grading exams: 100, 99, 98, … or A, B, C?" (Games and Economic Behavior, 2010; SSRN 2009), and Moldovanu, Sela and Shi, "Contests for status" (J. Political Economy 115, 2007), study coarse grading as an incentive device.
+  - Harbaugh and Rasmusen, "Coarse grades: informing the public by withholding information" (AEJ: Microeconomics 10, 2018), study coarse grades as disclosure.
+  - Misra, Goyal and Varshney (arXiv:0811.3617) study the optimal design of a quantiser before a function, such as a maximum, is computed. Our Proposition 9.5 is a small exact case of that kind of question.
+  - We checked these titles against bibliographic records; we have not read the papers in full.
+- **Birthday problem with unequal probabilities.** Proposition 9.1 is classical: Joag-Dev and Proschan, Amer. Math. Monthly 99 (1992); Clevenson and Watkins, Math. Magazine 64 (1991); Marshall, Olkin and Arnold, *Inequalities: Theory of Majorization and Its Applications*, §3.F.
 - **Psychology.** Calibration accounts of serial-position effects: Unkelbach et al., OBHDP 119 (2012) 103–113; Unkelbach–Memmert, Curr. Dir. Psychol. Sci. 23 (2014) 195–201. Their "avoid extremes early" matches the central first score of objective B. Objective A predicts something different: a power-of-two position.
 
 Searches covered arXiv cs.DS/math.CO/math.PR and general web search, and the referee made further targeted searches. Within them we found no prior treatment of:
 
 - optimal strategies for general $m$ with exact success probabilities;
 - the heap split as the strategy that is optimal for every $n$ at once;
-- Theorems 3, 4 and 4′;
-- the multi-judge observation of Proposition 5.
+- Theorems 3, 4, 4′, 4″ and 6.2;
+- the multi-judge observation of Proposition 5;
+- Theorems 8.2, 8.3 and 9.2(b) in the form stated (the rate in 9.2(b) is known from Dobrow and Fill).
 
 This does not establish novelty.
 
 ---
 
-## 10. Open problems
+## 14. Open problems
 
 1. Prove Conjecture A (coefficientwise dominance of heap polynomials), or at least $V=L$.
-2. Prove (C1)/(C2) of Proposition 6 for all $n\le 2h$, and control the unbalanced splits in general.
-3. Find exact values at $n=h+k$ for $k\ge4$, and the asymptotics of $V(n,m)$ when $m$ is polynomial in $n$.
-4. Find the joint optimum of objectives A and B, and the lexicographic optimum "full order first, then identify the winner".
-5. Extend the multi-judge model: optimal randomised first scores, and the trade-off between order preservation and fairness to the first act.
-6. Formalise Theorems 3–4 and the reduction $V\le L$ in Lean.
+2. Prove (D1)/(D2) of Proposition 6 for all $n\le 2h$, and control the unbalanced splits in general.
+3. Prove optimality at $n=h+k$ for $k\ge5$. Theorem 6.3 gives the heap formula; what is missing is the sign of the residue polynomials and the control of unbalanced splits. Extend Theorem 6.2 to $n=m-2$, where a history can have two completions. Determine the exact rate of $V(n,\lfloor cn\rfloor)$ for $c>1$.
+4. Find a proof of Conjecture A that is not a monotone one-node exchange (the remark in §6.3), for example block exchanges along dyadic blocks or an injection between vertex sequences.
+5. Find the joint optimum of objectives A and B, and the lexicographic optimum "full order first, then identify the winner".
+6. Extend the multi-judge model: optimal randomised first scores, and the trade-off between order preservation and fairness to the first act.
+7. Formalise Theorems 3–4 and the reduction $V\le L$ in Lean.
+8. Prove Conjecture 9.3 ($V(n,m)\ge n!\binom mn/m^n$). A heap lower bound that beats $n!\binom mn/m^n$ for all $m\ge n$ would suffice.
+9. Find the exact random-order optimum for C1 in closed form, at least for $K=1$, and the exact optimal $K=3$ quantiser of §9.5.
+10. Find a panel-aware notion of optimality. In §10.1, policies that are optimal for one judge differ sharply in a panel depending on the tie-breaking convention.
+11. Decide for which $(n,m)$ beyond $n\le10$ the cardinal judge has fewer expected ties than the rank-only judge (§9.3).
 
 ## Verification: who checked what
 
@@ -544,13 +1336,17 @@ This does not establish novelty.
 |---|---|---|
 | Theorems 1–4 | the referee (OpenAI Codex) | Formulas correct. Five proof repairs adopted: the oracle and supermartingale proof of $V\le L$; zero gaps in Theorem 2; Lemma 2.2 and the equality cases of Theorem 3; the sibling-pair parameter in Theorem 4; the restriction on min-plus use in Lemma X. One exception adopted: $(n,m)=(4,3)$ in Theorem 4. We checked each point ourselves and agree. |
 | Theorem 4′ ($n=h+3$) | statement and proof by the referee | We reviewed it line by line and found no error. We also recomputed it: formula and complete optimal-split sets for $m\le254$; the auxiliary formulas for $h\le7$; the coefficient identities, including the polynomial inequalities, for $4\le h\le199$, which as polynomial or exponential-polynomial identities of bounded degree then hold for all $h$. |
+| Theorem 4″ ($n=h+4$), Theorems 6.2–6.5, the remark on one-node exchanges | statements and proofs by the referee | We reviewed them line by line and found no error. Recomputed: the formula, heap attainment and complete optimal-label sets of Theorem 4″ for $3\le h\le8$ (504 cases); all 26 bases with their margins; the residue table; the identities used; the Newton coefficients of the three certificate polynomials; Theorem 6.2 for $m\le90$; the scores $20,48,45,80$; the layer scheme for $k\le5$. The asymptotic theorems rely on published height results for random BSTs. |
+| §8: Lemma 8.1, Theorems 8.2–8.3, the $m=20$ tables | the referee; Theorem 8.2 and the C1 half of 8.3 are the referee's proofs | We reviewed the proofs line by line. Exhaustive full-state search agrees with the reduced DP for $n,m\le6$, $K\le3$ (0 mismatches). The referee recomputed all exact values of §8.3 and corrected two rounded entries. |
+| §9: Proposition 9.1, Theorem 9.2, Proposition 9.5, Tables 9.1–9.2 | the referee; Prop. 9.5 and the remainder in 9.2(b) are the referee's | We reviewed the proofs line by line. The remainder claim was checked numerically for $n\le2\cdot10^5$, and $V(n,n)>n!/n^n$ exactly for $3\le n\le63$. The data summaries match the referee's independent audit, which also corrected the collision estimator. The $K=3$ optimum has a certified enclosure by the referee; we did not check its Hessian bound. |
+| §10.1 panel simulation | the referee | The main table was reproduced independently. The clamped rows are the referee's only. |
 | Lean | the coordinating agent | Theorems 1 and 2 recompiled; only the standard axioms are used. |
 | Independent recomputations | the coordinating agent; the referee | The coordinating agent's adaptive DP, $m\le40$, including Theorem 4′ for $3\le m\le40$. The referee's adaptive DP, $m\le32$, $n\le m+1$, 560 cases. The referee's comparison of $L$ with the heap value for $0\le n,m\le200$. Our heap-versus-$L$ check for $n\le m\le150$. |
 | Position effects for one judge | the referee | The noise-free heap-low enumeration reproduced exactly. The other single-judge tables, objective B, the quantile rule and the noisy simulations were not reproduced independently. |
 
 ## Reproducibility
 
-The computations of §§2–8.4 use the Python scripts in `../../scripts/theory/`; those of §8.5 use `../../scripts/data/` on the files in `../../data/` (outputs in `../../outputs/`). Rational arithmetic is exact, except in the noisy simulations of §8, which use floating-point random numbers.
+The scripts for §§2–10 are in `scripts/theory/` of the repository (outputs in `outputs/theory/` and beside the scripts in the subfolders), those for §11 in `scripts/data/` (outputs in `outputs/data/`), and those for §12 in `scripts/order/` (outputs beside the scripts). The referee reports are in `reviews/`. Derived tables that list individual judges or acts are not distributed; they can be regenerated from the public score table with the scripts. Rational arithmetic is exact, except in the simulations of §§9.4 and 10, which use floating-point random numbers, and the numerical quantiser optimisation of §9.5 (floating point; certified bounds by the referee). The data summaries of §9.2 are computed from the public score table.
 
 | Script | Computes |
 |---|---|
@@ -563,7 +1359,14 @@ The computations of §§2–8.4 use the Python scripts in `../../scripts/theory/
 | `multijudge.py` | the multi-judge simulation |
 | `quantile_rule.py` | the rounded $r/(t+1)$ rule |
 | `mn_case.py` | the case $m=n$ |
-| `dyadic_test.py` | the inequalities (C1)/(C2) |
+| `dyadic_test.py` | the inequalities (D1)/(D2) |
 | `audit_codex_h3.py` | our audit of Theorem 4′ and of the referee's counterexample |
+| `review283/audit_283.py`, `review283/check_bases.py` | our audit of Theorem 4″, Theorem 6.2, the exchange remark and the layer scheme |
+| `band20/objAB.py`, `band20/objC.py`, `band20/brute_check_C.py` | §8.3 objectives A, B, C (exact) and the brute-force check of Lemma 8.1 |
+| `band20/objC_forward.py`, `band20/worstC.py` | policies, cross-evaluation and position effects; the worst-case threshold |
+| `band20/multijudgeC.py` | the panel simulation of §10.1 |
+| `empirical/data_summary.py` | the data summaries of §9.2, from the public score table |
+| `empirical/two_poles.py`, `empirical/mn_asymptotic.py`, `empirical/check_ans286.py` | Table 9.1 and the windows; the diagonal rate; checks of Prop. 9.5 and Theorem 9.2(b) |
+| `empirical/intermediate.py`, `empirical/topk_quant.py` | §9.4 simulations; §9.5 quantisers |
 
-Lean files are in `../../lean/`. The referee's report is `../../reviews/ANS-282-codex-sequential-scoring.md`.
+Lean files are in `lean/`.

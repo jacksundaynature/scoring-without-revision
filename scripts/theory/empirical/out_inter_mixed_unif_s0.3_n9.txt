@@ -1,0 +1,6 @@
+# rule=mixed p=unif sigma=0.3 n=9 N=20000 seed=2026
+tied pairs: mean 1.285 median 1.0  dist(0..6,7+) 0.314 0.393 0.133 0.092 0.038 0.003 0.018 0.009
+distinct: mean 7.925 median 8.0  P(all distinct) 0.3141(0.0033)
+P(no inversion) 1.0000(0.0000)  P(strict order) 0.3141(0.0033)  P(top3 separated) 0.8517(0.0025)
+per-position tie share: 0.181 0.176 0.181 0.190 0.202 0.229 0.242 0.273 0.297
+first act: mean label 10.524 (score 89.52), quartiles (scores) [85.0, 90.0, 95.0]

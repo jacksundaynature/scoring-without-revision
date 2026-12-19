@@ -1,0 +1,24 @@
+Thm 1 (n=m-1): C(m-1,m)=C(m,m), heap attains, same optimal labels, m<=12: PASS
+   optimal labels = heap labels: PASS
+Prop 2 root numerators (0,6),(1,5),(2,4),(3,3): [20, 48, 45, 80]
+Thm 3 value formula and heap attainment: 504 cases, 0 mismatches
+Thm 3 optimal-label sets (2.14) / heap labels at h=3: PASS
+check C(10,101)/10! = 332299/362880
+h=2 cases n=6: {3: (0, 'impossible: all labels'), 4: (0, 'impossible: all labels'), 5: (0, 'impossible: all labels'), 6: (20, [3, 4])}  n=5,m=1,2 C: [0, 0]
+(2.16) endpoint: True
+(2.18): True
+(2.21) matrix: [[108, 92, 240, 80, 188, 172, 320], [92, 224, 212, 160, 252, 384, 212], [240, 212, 308, 240, 480, 292, 228], [80, 160, 240, 320, 240, 160, 80], [188, 252, 480, 240, 268, 172, 240], [172, 384, 292, 160, 172, 224, 132], [320, 212, 228, 80, 240, 132, 148]]  all positive: True
+superadditivity of floor(r/2), psi, theta on residues (min over x,y<16): [0, 0, 0]
+(2.32): 8!A_9(7) = 156160  D_5(0) = 139072
+(2.24) at u=0 equals Z: False
+(2.23) lam-M3>0 h=4..300: True  (2.28) R>M h=5..300: True  (2.31) R>2eta h=6..300: True  R_5 vs 2eta_5: 7032 8692
+Newton lam-M3 @4: [Fraction(590, 1), Fraction(1648, 1), Fraction(1934, 1), Fraction(1344, 1), Fraction(574, 1), Fraction(140, 1), Fraction(15, 1), Fraction(0, 1)]
+Newton R-M @5: [Fraction(3227, 1), Fraction(13110, 1), Fraction(20403, 1), Fraction(19164, 1), Fraction(11681, 1), Fraction(4550, 1), Fraction(1035, 1), Fraction(105, 1), Fraction(0, 1)]
+Newton R-2eta @6: [Fraction(6257, 1), Fraction(24413, 1), Fraction(33597, 1), Fraction(28053, 1), Fraction(15347, 1), Fraction(5415, 1), Fraction(1125, 1), Fraction(105, 1), Fraction(0, 1)]
+Thm 4 scheme k=1: affine+periodic(mod 1) on 261 values: True
+Thm 4 scheme k=2: affine+periodic(mod 2) on 258 values: True
+Thm 4 scheme k=3: affine+periodic(mod 4) on 253 values: True
+Thm 4 scheme k=4: affine+periodic(mod 8) on 244 values: True
+Thm 4 scheme k=5: affine+periodic(mod 16) on 227 values: True
+Thm 1 (n=m-1): C(m-1,m)=C(m,m), heap attains, same optimal labels, m<=90: PASS
+   optimal labels = heap labels: PASS

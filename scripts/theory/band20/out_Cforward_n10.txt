@@ -1,0 +1,21 @@
+C1-opt   C1=81521/86400 (0.943530)  C2=119743/172800 (0.692957)
+   P(pass | true top-3 act appears k-th), k=1..10: 0.9896 0.9860 0.9815 0.9699 0.9742 0.9623 0.9443 0.9825 0.9721 0.9236
+   first moves of the C1-optimal policy (labels; score = 79 + label):
+   act 1: optimal [7]
+   act 2 above act 1: optimal [13]
+      act 3 at slot 0 (0 = new best) given labels (13, 7): optimal [17]
+      act 3 at slot 1 (0 = new best) given labels (13, 7): optimal [9]
+      act 3 at slot 2 (0 = new best) given labels (13, 7): optimal [2]
+   act 2 below act 1: optimal [2]
+      act 3 at slot 0 (0 = new best) given labels (7, 2): optimal [14]
+      act 3 at slot 1 (0 = new best) given labels (7, 2): optimal [4]
+      act 3 at slot 2 (0 = new best) given labels (7, 2): optimal [1]
+C2-opt   C1=3329093/3628800 (0.917409)  C2=3329093/3628800 (0.917409)
+   P(pass | true top-3 act appears k-th), k=1..10: 0.9989 0.9927 0.9819 0.9685 0.9624 0.9493 0.9249 0.9699 0.9638 0.8950
+Alow     C1=597521/725760 (0.823304)  C2=2924017/3628800 (0.805781)
+   P(pass | true top-3 act appears k-th), k=1..10: 0.9807 0.9796 0.9609 0.9585 0.9491 0.9337 0.9163 0.8996 0.8848 0.8720
+Ahigh    C1=1339501/1814400 (0.738261)  C2=32489/48384 (0.671482)
+   P(pass | true top-3 act appears k-th), k=1..10: 0.9807 0.9807 0.9560 0.9520 0.9021 0.8617 0.8341 0.8168 0.8070 0.8024
+B        C1=34551/44800 (0.771228)  C2=526597/725760 (0.725580)
+   P(pass | true top-3 act appears k-th), k=1..10: 0.9317 0.9081 0.9362 0.9503 0.9434 0.9326 0.9124 0.8873 0.8417 0.8257
+python3 objC_forward.py 10  284.19s user 2.22s system 99% cpu 4:46.57 total

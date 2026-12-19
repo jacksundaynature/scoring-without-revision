@@ -1,0 +1,11 @@
+n=10  -log V(n,n)/n = 0.69847   -log card/n = 0.79214   log(V/card) = 0.937
+n=20  -log V(n,n)/n = 0.79232   -log card/n = 0.87895   log(V/card) = 1.733
+n=50  -log V(n,n)/n = 0.86706   -log card/n = 0.94247   log(V/card) = 3.771
+n=100  -log V(n,n)/n = 0.90018   -log card/n = 0.96778   log(V/card) = 6.760
+n=1000  -log V(n,n)/n = 0.93890   -log card/n = 0.99563   log(V/card) = 56.730
+n=10000  -log V(n,n)/n = 0.94486   -log card/n = 0.99945   log(V/card) = 545.863
+n=100000  -log V(n,n)/n = 0.94564   -log card/n = 0.99993   log(V/card) = 5428.902
+n=1000000  -log V(n,n)/n = 0.94574   -log card/n = 0.99999   log(V/card) = 54250.295
+n=1048575  -log V(n,n)/n = 0.94574   -log card/n = 0.99999   log(V/card) = 56886.087
+n=1572864  -log V(n,n)/n = 0.94575   -log card/n = 0.99999   log(V/card) = 85325.774
+perfect-tree limit constant 2 log 2 + sum 2^-j log(1-2^-j) = 0.945755 (cardinal: 1)

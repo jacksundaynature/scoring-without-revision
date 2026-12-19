@@ -1,0 +1,6 @@
+# rule=quant p=emp sigma=0.6 n=10 N=20000 seed=2026
+tied pairs: mean 4.106 median 4.0  dist(0..6,7+) 0.005 0.054 0.174 0.204 0.211 0.146 0.070 0.135
+distinct: mean 6.840 median 7.0  P(all distinct) 0.0055(0.0005)
+P(no inversion) 0.0125(0.0008)  P(strict order) 0.0000(0.0000)  P(top3 separated) 0.2217(0.0029)
+per-position tie share: 0.551 0.556 0.553 0.555 0.551 0.559 0.547 0.559 0.549 0.557
+first act: mean label 12.479 (score 91.48), quartiles (scores) [89.0, 92.0, 94.0]

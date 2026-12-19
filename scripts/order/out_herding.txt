@@ -1,0 +1,32 @@
+J_eff under naive sequential disclosure (exact rational, printed as decimal) and closed form check
+| J | lam=0 | 0.1 | 0.3 | 0.5 | 0.6 | 0.8 | 1 |
+|---|---|---|---|---|---|---|---|
+| 7 | 7.000 | 6.904 | 5.989 | 4.255 | 3.341 | 1.878 | 1.000 |
+| 9 | 9.000 | 8.876 | 7.645 | 5.241 | 3.985 | 2.062 | 1.000 |
+
+example J=7, lam=3/5: J_eff = 299072265625/89522480587 (exact) ; weights x_1..x_7 = 276276/78125, 69069/78125, 10626/15625, 1771/3125, 308/625, 11/25, 2/5
+
+large J (closed form), J_eff / J:
+| J | lam=0.3 | 0.5 | 0.6 | 0.8 | limit for lam<1/2: (1-2lam)/(1-lam)^2 at 0.3 |
+|---|---|---|---|---|---|
+| 10 | 0.8472 | 0.5724 | 0.4295 | 0.2145 | 0.8163 |
+| 100 | 0.8248 | 0.4246 | 0.2364 | 0.0526 | 0.8163 |
+| 1000 | 0.8193 | 0.3407 | 0.1392 | 0.0132 | 0.8163 |
+| 10000 | 0.8175 | 0.2848 | 0.0843 | 0.0033 | 0.8163 |
+| 100000 | 0.8168 | 0.2446 | 0.0519 | 0.0008 | 0.8163 |
+
+Bayesian sequential reports (v = 1, sigma^2 = 0.6938):
+| J | J_eff standardised | J_eff / J | J_eff unstandardised | J_eff / J |
+|---|---|---|---|---|
+| 7 | 4.476 | 0.6394 | 4.640 | 0.6628 |
+| 9 | 5.566 | 0.6184 | 5.770 | 0.6411 |
+| 100 | 52.442 | 0.5244 | 53.407 | 0.5341 |
+| 1000 | 504.766 | 0.5048 | 507.332 | 0.5073 |
+| 10000 | 5008.091 | 0.5008 | 5013.251 | 0.5013 |
+
+Pairwise ordering accuracy for two acts with quality gap D (tau = 0): Phi(D * sqrt(J_eff/(2 sigma^2))).
+Example D = mean gap between the true 3rd and 4th of 10 i.i.d. N(0,1) qualities = 0.2798 (Monte Carlo, 200000 draws, seed 1):
+  N (J=7)                    J_eff=7.000  P(correct order) = 0.7351
+  BSEQ lam=0.6               J_eff=3.341  P(correct order) = 0.6679
+  BBAYES                     J_eff=4.476  P(correct order) = 0.6923
+  lam=1 (copy first judge)   J_eff=1.000  P(correct order) = 0.5939

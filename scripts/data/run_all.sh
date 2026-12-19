@@ -12,3 +12,6 @@ python3 -I scripts/summarize.py out > /dev/null
 python3 -I scripts/verify_mov.py data
 python3 -I scripts/verify_independent.py data   # needs numpy/scipy in the user site
 python3 -I scripts/descriptive.py data out 20000 > /dev/null
+python3 -I scripts/band20.py data out > /dev/null
+python3 -I scripts/empirical.py data out > /dev/null
+python3 -I scripts/order.py data out 20000 > /dev/null

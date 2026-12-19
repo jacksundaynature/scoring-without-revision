@@ -1,0 +1,6 @@
+# rule=heap p=emp sigma=0 n=10 N=20000 seed=2026
+tied pairs: mean 2.554 median 2.0  dist(0..6,7+) 0.168 0.268 0.179 0.122 0.104 0.037 0.044 0.078
+distinct: mean 8.093 median 8.0  P(all distinct) 0.1684(0.0026)
+P(no inversion) 1.0000(0.0000)  P(strict order) 0.1684(0.0026)  P(top3 separated) 0.8253(0.0027)
+per-position tie share: 0.118 0.114 0.227 0.295 0.340 0.383 0.420 0.446 0.477 0.507
+first act: mean label 8.000 (score 87.00), quartiles (scores) [87.0, 87.0, 87.0]
