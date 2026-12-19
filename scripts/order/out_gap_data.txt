@@ -1,0 +1,25 @@
+data 2017-2025: per-judge 3rd-4th gap, n=9: sorted [0.111, 0.111, 0.286, 0.429, 0.714, 0.714, 0.857, 1.286, 1.429]; median 0.714; share <= 1/7 point per judge: 0.222; share <= 3/7: 0.333
+
+## Model: gap distribution and the quality difference behind it (N = 200000 , seed 2851102 )
+| mechanism | median gap/judge | P(gap<=1 pt) | P(gap<=3 pt) | P(Delta<0) all | E[Delta] all | E[Delta] gap<=1 | P(Delta<0) gap<=1 | E[Delta] gap 2-4 | E[Delta] gap 5-9 | E[Delta] gap>=10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R1, regime N | 0.429 | 0.273 | 0.536 | 0.303 | 0.266 | 0.041 | 0.463 | 0.181 | 0.404 | 0.797 |
+| R3 base, regime N | 0.429 | 0.267 | 0.526 | 0.304 | 0.265 | 0.039 | 0.464 | 0.175 | 0.397 | 0.786 |
+| R1, no low start | 0.429 | 0.273 | 0.537 | 0.303 | 0.265 | 0.039 | 0.465 | 0.178 | 0.407 | 0.794 |
+| R3 base | 0.429 | 0.261 | 0.521 | 0.303 | 0.266 | 0.043 | 0.461 | 0.170 | 0.394 | 0.779 |
+| R3 theta=0.5 + step eta=2 (not rejected) | 0.571 | 0.250 | 0.496 | 0.334 | 0.257 | 0.033 | 0.477 | 0.159 | 0.359 | 0.702 |
+| R1 + step eta=1.5 (gap-matched) | 0.429 | 0.275 | 0.535 | 0.344 | 0.255 | 0.041 | 0.472 | 0.168 | 0.393 | 0.766 |
+| HEAP-b | 0.857 | 0.177 | 0.354 | 0.329 | 0.261 | 0.036 | 0.473 | 0.111 | 0.250 | 0.546 |
+
+## Model counterfactual at a boundary with total gap <= 1 point: swap the running positions of the 3rd and 4th
+| mechanism | contests with gap<=1 | P(former 4th advances after swap) (SE) | P(former 3rd drops) | share with one of them at k<=3 | P(change) if one at k<=3 | P(change) otherwise |
+|---|---|---|---|---|---|---|
+| R1, regime N | 54610 | 0.000 (0.000) | 0.000 | 0.534 | 0.000 | 0.000 |
+| R3 base, regime N | 53310 | 0.231 (0.002) | 0.237 | 0.538 | 0.249 | 0.209 |
+| R1, no low start | 54661 | 0.255 (0.002) | 0.260 | 0.534 | 0.289 | 0.216 |
+| R3 base | 52242 | 0.287 (0.002) | 0.295 | 0.537 | 0.318 | 0.251 |
+| R3 theta=0.5 + step eta=2 (not rejected) | 49946 | 0.321 (0.002) | 0.323 | 0.469 | 0.484 | 0.178 |
+| R1 + step eta=1.5 (gap-matched) | 54920 | 0.318 (0.002) | 0.320 | 0.383 | 0.492 | 0.211 |
+| HEAP-b | 35302 | 0.377 (0.003) | 0.389 | 0.566 | 0.400 | 0.348 |
+
+elapsed 10s

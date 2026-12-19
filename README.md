@@ -2,7 +2,9 @@
 
 A judge sees *n* performances one at a time, in random order, and must give each an integer score from a scale of *m* values right away; a score can never be changed. How should the judge score so that the final scores reproduce the true order, with no ties and no inversions? This repository contains a research report on that question, with machine-checked proofs of two of its theorems, the programs behind every number, and descriptive statistics of the scores of a real contest (the first round of the finals of the M-1 Grand Prix, 2001–2025).
 
-**Read the paper:** [papers/sequential-scoring/paper.md](papers/sequential-scoring/paper.md) (version 2, 2026-12-19; GitHub-flavoured Markdown with MathJax).
+**Read the paper:** [papers/sequential-scoring/paper.md](papers/sequential-scoring/paper.md) (version 3, 2026-12-19; GitHub-flavoured Markdown with MathJax).
+
+**Version 3 (2026-12-19)** adds §11.6–11.7 (close margins at the cut; the sequence of style types; descriptive, no clear pattern, low power) and §12.11–12.14 (a closed formula for how the effect of swapping two running positions depends on the quality gap; mechanisms by which the sequence of style types can or cannot create an order effect). Referee report: `reviews/ANS-288-codex-gap-style.md`. The per-act style labels are not published; the rule is `data/styles_rules.md`.
 
 **Second paper (2026-12-19, published before the event):** [papers/forecast-2026/paper.md](papers/forecast-2026/paper.md) — *How predictable is a comedy contest? A pre-registered probabilistic forecast of a ten-act final from twenty-one past editions*. A probabilistic forecast of the 2026 final from past records and the running order, with its validation (the winner is not predicted better than by the uniform forecast; reaching the final three is, modestly) and a scoring rule fixed in advance. The frozen forecast is `scripts/forecast/out/frozen_f1.json`. AI-written, refereed once (`reviews/ANS-287-codex-forecast.md`), not verified by a human. It names the nine announced entrants of 2026 because a forecast must; it assesses no performer or judge.
 
@@ -44,7 +46,7 @@ The data files name acts and judges, as the sources do. In the derived tables th
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *Scoring without revision: order-preserving integer labels for items arriving in random order*, version 2, 2026-12-19, repository `jacksundaynature/scoring-without-revision`, file `papers/sequential-scoring/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *Scoring without revision: order-preserving integer labels for items arriving in random order*, version 3, 2026-12-19, repository `jacksundaynature/scoring-without-revision`, file `papers/sequential-scoring/paper.md`, with the commit hash of the version you read.
 
 ## Licence
 

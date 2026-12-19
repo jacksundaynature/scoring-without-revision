@@ -1,0 +1,79 @@
+suite B3, N=2000, seed 2851103
+
+
+### B3 power: 21 contests x 10 acts, J=7, rule R3 (base set), regime A lam=0.25; 2000 simulated data sets per cell, seed 2851103
+
+scheme broad: mean known pairs per data set: same 38.8, different 76.6; null statistic mean -0.008, 2.5-97.5% [-0.312, +0.301]; undefined (no same or no different pair) in 0/2000 null data sets: dropped for the critical values, counted as non-rejection for power
+| mechanism | effect (points per judge) | mean statistic | power |
+|---|---|---|---|
+| fatigue dF | 0.5 | -0.097 | 0.085 |
+| fatigue dF | 1.0 | -0.156 | 0.158 |
+| fatigue dF | 1.5 | -0.198 | 0.228 |
+| fatigue dF | 2.0 | -0.229 | 0.293 |
+| fatigue dF | 3.0 | -0.269 | 0.394 |
+| fatigue dF | 4.0 | -0.294 | 0.459 |
+| fatigue dF | 6.0 | -0.319 | 0.519 |
+| novelty dV | 0.5 | -0.079 | 0.072 |
+| novelty dV | 1.0 | -0.135 | 0.122 |
+| novelty dV | 1.5 | -0.179 | 0.197 |
+| novelty dV | 2.0 | -0.213 | 0.259 |
+| novelty dV | 3.0 | -0.258 | 0.358 |
+| novelty dV | 4.0 | -0.284 | 0.423 |
+| novelty dV | 6.0 | -0.311 | 0.498 |
+
+scheme main: mean known pairs per data set: same 4.8, different 4.2; null statistic mean +0.005, 2.5-97.5% [-1.181, +1.173]; undefined (no same or no different pair) in 42/2000 null data sets: dropped for the critical values, counted as non-rejection for power
+| mechanism | effect (points per judge) | mean statistic | power |
+|---|---|---|---|
+| fatigue dF | 0.5 | -0.091 | 0.052 |
+| fatigue dF | 1.0 | -0.154 | 0.059 |
+| fatigue dF | 1.5 | -0.197 | 0.059 |
+| fatigue dF | 2.0 | -0.229 | 0.061 |
+| fatigue dF | 3.0 | -0.269 | 0.067 |
+| fatigue dF | 4.0 | -0.293 | 0.070 |
+| fatigue dF | 6.0 | -0.319 | 0.069 |
+| novelty dV | 0.5 | -0.067 | 0.055 |
+| novelty dV | 1.0 | -0.125 | 0.059 |
+| novelty dV | 1.5 | -0.170 | 0.062 |
+| novelty dV | 2.0 | -0.204 | 0.065 |
+| novelty dV | 3.0 | -0.251 | 0.068 |
+| novelty dV | 4.0 | -0.277 | 0.068 |
+| novelty dV | 6.0 | -0.303 | 0.068 |
+
+### B3 power: 21 contests x 10 acts, J=7, rule R1 (base set), regime A lam=0.25; 2000 simulated data sets per cell, seed 2851103
+
+scheme broad: mean known pairs per data set: same 38.8, different 76.6; null statistic mean -0.008, 2.5-97.5% [-0.312, +0.300]; undefined (no same or no different pair) in 0/2000 null data sets: dropped for the critical values, counted as non-rejection for power
+| mechanism | effect (points per judge) | mean statistic | power |
+|---|---|---|---|
+| fatigue dF | 0.5 | -0.258 | 0.360 |
+| fatigue dF | 1.0 | -0.483 | 0.875 |
+| fatigue dF | 1.5 | -0.677 | 0.990 |
+| fatigue dF | 2.0 | -0.839 | 1.000 |
+| fatigue dF | 3.0 | -1.092 | 1.000 |
+| fatigue dF | 4.0 | -1.276 | 1.000 |
+| fatigue dF | 6.0 | -1.518 | 1.000 |
+| novelty dV | 0.5 | -0.182 | 0.200 |
+| novelty dV | 1.0 | -0.351 | 0.608 |
+| novelty dV | 1.5 | -0.511 | 0.907 |
+| novelty dV | 2.0 | -0.659 | 0.993 |
+| novelty dV | 3.0 | -0.918 | 1.000 |
+| novelty dV | 4.0 | -1.127 | 1.000 |
+| novelty dV | 6.0 | -1.421 | 1.000 |
+
+scheme main: mean known pairs per data set: same 4.8, different 4.2; null statistic mean +0.005, 2.5-97.5% [-1.174, +1.188]; undefined (no same or no different pair) in 42/2000 null data sets: dropped for the critical values, counted as non-rejection for power
+| mechanism | effect (points per judge) | mean statistic | power |
+|---|---|---|---|
+| fatigue dF | 0.5 | -0.274 | 0.073 |
+| fatigue dF | 1.0 | -0.521 | 0.129 |
+| fatigue dF | 1.5 | -0.723 | 0.207 |
+| fatigue dF | 2.0 | -0.886 | 0.297 |
+| fatigue dF | 3.0 | -1.125 | 0.462 |
+| fatigue dF | 4.0 | -1.289 | 0.598 |
+| fatigue dF | 6.0 | -1.504 | 0.783 |
+| novelty dV | 0.5 | -0.173 | 0.066 |
+| novelty dV | 1.0 | -0.344 | 0.081 |
+| novelty dV | 1.5 | -0.509 | 0.116 |
+| novelty dV | 2.0 | -0.660 | 0.166 |
+| novelty dV | 3.0 | -0.922 | 0.308 |
+| novelty dV | 4.0 | -1.130 | 0.474 |
+| novelty dV | 6.0 | -1.411 | 0.726 |
+elapsed 17s

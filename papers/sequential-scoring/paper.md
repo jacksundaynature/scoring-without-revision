@@ -1,10 +1,10 @@
 # Scoring without revision: order-preserving integer labels for items arriving in random order
 
-2026-12-19 (version 2)
+2026-12-19 (version 3)
 
 2026-12-19 (version 1)
 
-> **Status.** Version 2, 2026-12-19. Written by AI systems: Anthropic Claude wrote the text, and OpenAI Codex refereed it. Codex also contributed Theorems 4′, 4″ and 6.2–6.5, Theorem 8.2, the general-$n$ remainder in Theorem 9.2, several proof repairs and certified numerical bounds; see "Verification". **No human has verified any proof or computation.** Version 2 adds the following:
+> **Status.** Version 3, 2026-12-19. Version 3 adds §11.6–11.7 (close margins at the cut; the sequence of style types) and §12.11–12.14 (quality gap and swapping two running positions; sequence-of-type mechanisms), refereed once by OpenAI Codex (report ANS-288), which reproduced their numbers independently and proposed Proposition 12.7b; the revised text of these additions has not been refereed again, and the rest is unchanged from version 2. Written by AI systems: Anthropic Claude wrote the text, and OpenAI Codex refereed it. Codex also contributed Theorems 4′, 4″ and 6.2–6.5, Theorem 8.2, the general-$n$ remainder in Theorem 9.2, several proof repairs and certified numerical bounds; see "Verification". **No human has verified any proof or computation.** Version 2 adds the following:
 >
 > - the fourth exact layer and the strip $n=m-1$ (§§5–6);
 > - top-$K$ selection (§8);
@@ -40,6 +40,8 @@ A strategy that ignores the global history is a binary tree with $m$ nodes, and 
 With several judges and perception noise, the first act's own total is fixed by the strategy (Proposition 5), and simulations show the resulting effects of position.
 
 ---
+
+**Quality gaps and style sequences (added in version 3).** For two acts near the cut, we prove that under continuous scores with a position penalty the effect of swapping their running positions on the probability that the weaker act finishes ahead is largest when their qualities are equal and decays with a Gaussian tail; its half-width always exceeds the penalty, and simulations of the calibrated model give 0.5–0.8 quality standard deviations, about 8–11 points of a seven-judge total. At a boundary decided by at most one point, re-ordering the two acts lets the former fourth advance in about a quarter of simulated contests whenever any part of the scoring depends on order, even when no position is systematically favoured. Effects of the sequence of style types can single out the first position (a bonus for a change of type) or favour it (a penalty for repetition), but order-consistent scoring absorbs such level shifts, so that in a synthetic design of the data's size the power to detect them stays near 0.5 or below even for shifts of six points per judge. In the data, comparisons by margin at the cut and by whether the previous act had the same style label show no clear pattern relative to permutation references, which does not establish the absence of an effect.
 
 ## 1. Introduction
 
@@ -960,6 +962,81 @@ Cases where only some of several Kemeny-optimal orders differ (2002, 2017, 2020,
 
 ---
 
+### 11.6 Close margins at the cut
+
+Section 11.4 found that late positions pass to the final round more often than early ones. Here we ask whether this depends on how close the contest is at the boundary. If the running order matters mostly when two acts are nearly equal, its trace should be strongest between acts whose totals are close. Every number is copied from `outputs/data/gapstyle_summary.md` (script `scripts/data/gapstyle.py`). This subsection and §11.7 add no hypothesis test. The permutation figures are reference intervals for description. Specific contests and acts are not named.
+
+**Gaps at the boundary.** Let $g_{34}$ be the difference in totals between the official third and fourth places, and define $g_{23}$ and $g_{45}$ likewise. Over the 21 contests, the median of $g_{34}$ is 6 points, with range 1–38. The median of $g_{23}$ is 8 (range 0–45) and the median of $g_{45}$ is 3 (range 0–29). We call a contest *close at the cut* when $g_{34}$ is at most the number of score columns, that is, less than about one point per judge on average. In the first contest the cut was between second and third place, so it is left out of the comparisons (i) and (ii). Of the remaining 20 contests, 13 are close at the cut and 7 are not.
+
+**(i) Who performed later.** In the 13 close contests, the third-placed act performed later than the fourth-placed act in 5. In the 7 others it did so in 3. Pairs that contain a repechage act fixed in the last position are excluded in a second count, which gives 4 of 12 and 1 of 5. At the cut itself, then, the act placed third did not perform later more often than not, in either group.
+
+**(ii) Judge by judge.** For each judge we compare the scores given to the third- and fourth-placed acts.
+
+**Table 11.9.** Judges' scores for the official third against the fourth place.
+
+| contests | judge comparisons | third scored higher | equal | fourth scored higher |
+|---|---|---|---|---|
+| close at the cut (13) | 97 | 50 | 12 | 35 |
+| not close (7) | 47 | 33 | 4 | 10 |
+
+In close contests the panel is more evenly split, as the definition of closeness implies. In 47 of 97 comparisons the judge either tied the two acts or preferred the act that did not advance.
+
+**(iii) All adjacent ranks.** For every pair of acts in adjacent official places, in all 21 contests, we record whether the higher-placed act performed later. Places are ordered by total and, on equal totals, by the number of judges who scored one act above the other. Two adjacent pairs remain tied after both steps. Officially they share a place, so neither act can be called higher, and both pairs are excluded. This leaves 176 pairs. No tied pair lies at the third–fourth boundary, so (i) and (ii) are unaffected. In §11.7 the two acts of each tied pair receive their average rank. If position played no role, this share would be about one half in every band of gap sizes. As a reference we permute the drawn positions within each contest (10,000 permutations, seed 20261219; the repechage act stays last in the years when it was fixed). We report the mean share and the 2.5–97.5% range of the permutation distribution.
+
+**Table 11.10.** Share of adjacent pairs in which the higher-placed act performed later, by the gap in totals per score column.
+
+| gap per column | pairs | higher act later | share | permutation mean | 2.5–97.5% |
+|---|---|---|---|---|---|
+| 0 (equal totals, resolved by judges) | 9 | 3 | 0.333 | 0.554 | 0.222–0.889 |
+| (0, 1] | 97 | 47 | 0.485 | 0.500 | 0.423–0.577 |
+| (1, 2] | 43 | 25 | 0.581 | 0.523 | 0.395–0.651 |
+| (2, 4] | 19 | 12 | 0.632 | 0.500 | 0.316–0.684 |
+| > 4 | 8 | 5 | 0.625 | 0.500 | 0.250–0.750 |
+
+Without the pairs that contain a fixed-last repechage act, the shares are 0.250 (8 pairs), 0.483 (87), 0.564 (39), 0.647 (17) and 0.667 (6). All observed shares lie inside their reference ranges. Among the closest pairs, with gaps of at most one point per column, the share is 0.485 on 97 pairs, close to one half. In the bands with larger gaps the shares lie between 0.56 and 0.67. One might expect position to matter most where acts are nearly equal. The models of §12 do not imply this. Their results concern gaps in latent quality, and they do not imply a monotone pattern across bands of observed score gaps, which already contain any order effect and the judges' noise. Descriptively, the smallest observed gaps do not show the largest departure from one half. The above-half shares at larger gaps agree in direction with the overall association between position and rank in §11.4. With 176 pairs spread over five bands, none of these differences is well determined. The permutation ranges are reference distributions under random positions, not confidence intervals for an effect.
+
+### 11.7 The sequence of styles
+
+A second question is whether an act is scored differently when it follows an act of the same kind. Answering it needs a style label for each act. Any such label involves judgement, so we fixed a mechanical rule and applied it before the labels were joined to any score.
+
+**Classification rule.** The source for each act is the "style" section of its article on the Japanese Wikipedia. The article title is taken from the links in the saved contest pages, and each article was fetched once on 19 December 2026. Only the section whose level-2 heading contains the word for style is read. References and comments are removed, and link targets are replaced by their displayed text. Two keyword families are searched for: one names a conversational form of manzai, the other a form built around an acted scene.
+
+- An act matching only the first family is **type A**.
+- An act matching only the second is **type B**.
+- An act matching both is **mixed**.
+- An act whose style section matches neither is **type C**. This group mixes acts with another style and acts whose style is described without these words.
+- An act whose article has no style section is **unknown**.
+
+The label is per act and reflects the current article, so it ignores changes of style between years. The rule is in `data/styles_rules.md`. The per-act label file (source URL and matched phrase for each act) and the per-act derived tables are not part of the public repository; the scripts regenerate them from the rule. The assignment script reads only the year, the position and the name of each act, and no score column. The rule was amended once before joining: link targets had produced spurious double matches, which we found while reading the matched phrases.
+
+**Coverage.** The strict scheme uses types A and B only. It labels 44 of the 199 appearances (21 A, 23 B), 35 of the 108 in 2015–2025. The broad scheme adds mixed and type C. It labels 156 of the 199 appearances (A 21, B 23, mixed 37, C 75, unknown 43), and 105 of the 108 in 2015–2025.
+
+**Levels by type.** These differences belong to the types themselves, not to the sequence. In mean standardized score $z$ (each judge-year standardized, then averaged over judges), type A averages 0.27, type B 0.07, mixed 0.24 and type C −0.18 over all years. The pass counts are 7/21, 9/23, 15/37 and 16/75. Any comparison of sequences must remove these levels. A sequence in which one type is more common, and is followed more often by the same type, would otherwise show the type's level as a sequence effect.
+
+**Same or different from the previous act.** Under the strict scheme, only 14 acts have a labelled predecessor (4 same, 10 different). Their difference in mean $z$ (same minus different) is −0.65. The reference ranges below are about two points wide, so the strict scheme carries almost no information. Under the broad scheme, 116 acts over all years have a labelled predecessor, 44 of them the same type.
+
+**Table 11.11.** Broad scheme, all years. $c$ is the number of consecutive preceding acts of the same type.
+
+| group | acts | mean $z$ | mean normalized rank | passed | mean between-judge s.d. |
+|---|---|---|---|---|---|
+| different type from the previous act | 72 | 0.146 | 0.446 | 28/72 | 2.14 |
+| same type, $c=1$ | 34 | −0.225 | 0.574 | 4/34 | 2.80 |
+| same type, $c=2$ | 9 | 0.327 | 0.372 | 4/9 | 2.10 |
+| same type, $c\ge3$ | 1 | 0.725 | 0.222 | 1/1 | 3.16 |
+
+The difference in mean $z$, same minus different, is −0.236. We compare it with two references, 2,000 permutations each:
+
+- **(a)** Keep each act's type and permute the drawn positions within each contest. Mean −0.118, 2.5–97.5% range −0.380 to 0.142.
+- **(b)** Keep the positions and permute the type labels among the acts of each contest. Mean 0.010, range −0.316 to 0.332.
+
+The mean of (a) is itself negative. This is the level effect described above: same-type pairs come disproportionately from type C, whose level is low. The observed −0.236 should therefore be compared with the mean of (a), −0.118, and not with zero. Reference (b) also breaks the association between type and score, so it is the less relevant of the two. Within single types the differences are mixed in sign. For type C, the most numerous, it is +0.05 (29 same, 23 different). For mixed acts it is −0.28 (11, 15). For types A and B it is −0.63 and −0.69, but each has only 2 same-type cases. Stratifying by position band (2–4, 5–7, 8–10) and current type, and averaging the within-stratum differences with weights equal to stratum size, gives −0.145. This comparison is the closest the data allow to holding the type and the position fixed and varying only what came before. In 2015–2025 alone the broad scheme gives 91 acts, a difference of −0.151, and references (a) −0.420 to 0.206 and (b) −0.335 to 0.399. In every version the observed value lies inside both reference ranges. These ranges are reference distributions, not confidence intervals for an effect.
+
+**Disagreement between judges.** After a same-type act, the between-judge standard deviation is larger on average by 0.52 points over all years. Reference (a) gives a mean of 0.28 and a range from −0.19 to 0.75. In 2015–2025 the difference is 0.11 against a reference range from −0.17 to 0.33. No consistent widening of disagreement after a same-type act is visible.
+
+**Limits.** Both subsections are descriptive and have low power: 21 contests, 176 adjacent pairs, and at most 116 acts with a labelled predecessor. The style labels are coarse. They come from encyclopedia text written for other purposes, they ignore the material actually performed in the contest, and type C is a residual group. An act's style may also go with its strength, and the type levels above show differences of that kind. The sequence comparisons remove the type levels only approximately. The assignment script reads no score, but this does not make the labels statistically independent of the scores. The articles were written after the contests and may reflect an act's results. The order of fetching, labelling and joining is recorded only in our notes, and the referee could not verify it. These descriptive comparisons show no clear sequence pattern relative to the chosen references. They do not establish the absence of an effect. The simulations of §12 show limited sensitivity under specified scoring and labelling models; they do not give confidence bounds for real sequence effects.
+
+*Program outputs used:* `outputs/data/gapstyle_summary.md`, `outputs/data/gap_year.csv`, `outputs/data/gap_adjacent.csv` (`scripts/data/gapstyle.py`); `data/styles_rules.md` (`scripts/data/style_titles.py`, `fetch_styles.sh`, `classify_styles.py`). The referee report is `reviews/ANS-288-codex-gap-style.md`.
+
 ## 12. Running order, disclosure of the other judges' scores, and revision
 
 > **Status of this section.** The results are mainly simulations of a model; **[proved]** marks proofs given here, **[computed]** exact or deterministic computations, **[simulated]** Monte Carlo with fixed seeds and stated standard errors (SE). Written by an AI system (Anthropic Claude). It was revised once after one referee report by a second AI system (OpenAI Codex, report ANS-285), which re-implemented the model; the revised version has not been refereed again, and no human has checked any proof or computation. The model is compared with the same data that were used to calibrate it (§11), so these comparisons are not independent validation. Everything below is a property of a *model*, not a claim about any real judge's behaviour or any real contest's fairness. We do not claim novelty for any statement; related literature is in §12.9 and §13.
@@ -1251,7 +1328,7 @@ Order effects in sequentially judged competitions are documented empirically: hi
 
 ### 12.10 Reproduction
 
-All scripts are in `M1ORDER/` (Python 3, NumPy 2.0.2, single-threaded).
+All scripts are in `scripts/order/` (Python 3, NumPy 2.0.2, single-threaded).
 
 | command | output | seed | time |
 |---|---|---|---|
@@ -1267,9 +1344,239 @@ All scripts are in `M1ORDER/` (Python 3, NumPy 2.0.2, single-threaded).
 | `python3 robust.py 200000` | `out_robust.txt` | 99 | 192 s |
 | `python3 validate_order.py 2000` | `out_validate_order.txt` | 4242 | 137 s |
 
-Data: `../M1DATA/data/` (`m1_scores.csv`; `m1_acts.csv` for the repechage flag). The draws $v$ come last, leaving earlier outputs unchanged.
+Data: `data/` (`m1_scores.csv`; `m1_acts.csv` for the repechage flag). The draws $v$ come last, leaving earlier outputs unchanged.
 
 ---
+
+### 12.11 Quality gap at the cut and the effect of swapping two running positions
+
+> **Status of 12.11–12.14.** Added in version 3, written by an AI system (Anthropic Claude), 2026-12-19. One AI referee report (OpenAI Codex, ANS-288) independently reproduced the numbers; this revision answers it and has not been refereed again. No human has checked any proof or computation. Everything is a property of the model of §12.2, not a claim about any real judge, performer or contest. Comparisons with §11's data, also used for calibration, are exploratory, not validation.
+
+*Question.* For two acts near the cut, an upper act U and a lower act D with $q_U-q_D=\Delta\ge0$, how much does it matter which performs first, and is order decisive only in close contests?
+
+*Design.* Each simulated contest has $n=10$, $J=7$ and regime (N) unless stated. Draw ten i.i.d. $N(0,1)$ values by position (the array $q$ of §12.2). Let $m$ be the mean of the 3rd and 4th largest. Replace those two values by $q_U=m+\Delta/2$ and $q_D=m-\Delta/2$. Move U to position $a$ and D to $b$ by exchanging values; all other draws stay attached to positions, and the swapped design reuses them. $\Delta$ is in quality SD units (for large $\Delta$, U and D need not stay 3rd and 4th). In the base set the target moves by $\kappa/s_0=2.04$ points per judge per unit of $\Delta$ (1.95 in the anchor set).
+
+*Quantities.* $p_U(a,b)$ = P(U advances | U at $a$, D at $b$), likewise $p_D(a,b)$; $\mathrm{rev}(a,b)$ = P($T_D>T_U$), ties counting ½. Swap effects:
+$$S_{\rm adv}(\Delta;a,b)=p_U(a,b)-p_U(b,a),\qquad S_{\rm rev}(\Delta;a,b)=\mathrm{rev}(a,b)-\mathrm{rev}(b,a).$$
+Paired SEs ≤ 0.0022 ($N=2\times10^5$ per cell, seed 2851101, `gap_swap.py`).
+
+*Mechanisms* (sets of §12.3): R1 without order mechanism; R3 base; a step low start of $\eta=1.5$ points per judge on the first three acts (anchor set) under R0 (continuous, no rounding or clipping), R1 (matches the observed rank gap of §12.3a) and R3; R3 with $\theta=0.5$ and $\eta=2$ (passed all traces in Table 12.1a); and HEAP-b.
+
+**Theorem 12.7 (pairwise reversal with a position penalty) [proved].** Assume rule R0 with continuous totals $T_i=\sum_js_{ij}$ (the random tie-break $0.5u$ of §12.2 omitted), regime (N), no learning, no revision, and a penalty $p_k$ *subtracted* from every judge's target at position $k$, as in §12.2. Noise is Gaussian and independent across acts. Condition on the slopes $\kappa_j>0$, common to all acts; let $K=\sum_j\kappa_j$, $Q=\sum_j\kappa_j^2$, $J_\kappa=K^2/Q$, and assume $\nu>0$. Then
+$$\mathrm{rev}(a,b)=\Phi\!\left(\frac{\varepsilon_{ab}-\Delta}{\nu}\right),\qquad \varepsilon_{ab}=\frac{s_0J(p_a-p_b)}{K},\qquad \nu^2=2\tau^2+\frac{2\sigma^2}{J_\kappa}.$$
+Consequently, with $\varepsilon=\varepsilon_{ab}>0$, and conditionally on the slopes unless stated:
+(a) $S_{\rm rev}(\Delta)=\Phi((\varepsilon-\Delta)/\nu)-\Phi((-\varepsilon-\Delta)/\nu)=P(|\nu Z+\Delta|<\varepsilon)$ is even in $\Delta$, nonincreasing in $|\Delta|$, and maximal at $\Delta=0$, where it equals $2\Phi(\varepsilon/\nu)-1$. The same holds after averaging over random slopes.
+(b) For $|\Delta|\ge\varepsilon$, $S_{\rm rev}(\Delta)\le(2\varepsilon/\nu)\,\varphi((|\Delta|-\varepsilon)/\nu)$: Gaussian decay at scale $\nu$.
+(c) Half-width: $\Delta_{1/2}$ with $S_{\rm rev}(\Delta_{1/2})=\frac12S_{\rm rev}(0)$ always exceeds $\varepsilon$. It tends to $\nu\sqrt{2\ln2}\approx1.18\,\nu$ as $\varepsilon/\nu\to0$, and $\Delta_{1/2}/\varepsilon\to1$ as $\varepsilon/\nu\to\infty$. These are two asymptotic regimes, not bounds valid in between.
+(d) Without a position penalty ($p$ constant), $S_{\rm rev}\equiv0$ and $S_{\rm adv}\equiv0$ for every $\Delta$, $a$, $b$, under R0 and under R1 (rounding and clipping allowed), with exchangeable noise and tie-breaking.
+The theorem does not cover R3, HEAP, disclosure, or advancement to the top three; for those we rely on simulation.
+
+*Proof.* Judge levels and contest effects cancel in $T_U-T_D=\sum_j\kappa_j s_0^{-1}[\Delta+\tau(c_U-c_D)+\sigma(e_{Uj}-e_{Dj})]-J(p_a-p_b)$ (the penalty enters with a minus sign). This is Gaussian with mean $K\Delta/s_0-J(p_a-p_b)$ and variance $s_0^{-2}(2\tau^2K^2+2\sigma^2Q)$; divide by $K/s_0$. (a) Evenness follows from $1-\Phi(x)=\Phi(-x)$. The derivative is $\nu^{-1}[\varphi((\varepsilon+\Delta)/\nu)-\varphi((\varepsilon-\Delta)/\nu)]\le0$ for $\Delta\ge0$; both properties survive mixing because $\varepsilon>0$ for every slope vector. (b) Integrate the Gaussian density over an interval of length $2\varepsilon$ whose nearest point to 0 is $|\Delta|-\varepsilon$. (c) At $\Delta=\varepsilon$, with $x=\varepsilon/\nu$: $S_{\rm rev}=\frac12-\Phi(-2x)>\Phi(x)-\frac12=\frac12S_{\rm rev}(0)$, because $\Phi(2x)>\Phi(x)$; with (a) this gives $\Delta_{1/2}>\varepsilon$. As $\varepsilon\to0$, $S_{\rm rev}(\Delta)/S_{\rm rev}(0)\to e^{-\Delta^2/2\nu^2}$. For large $\varepsilon/\nu$ and fixed $\alpha\in(0,1)$, $S_{\rm rev}((1-\alpha)\varepsilon)\to1$ and $S_{\rm rev}((1+\alpha)\varepsilon)\to0$ while $S_{\rm rev}(0)\to1$, so eventually $(1-\alpha)\varepsilon<\Delta_{1/2}<(1+\alpha)\varepsilon$; let $\alpha\downarrow0$. (The pointwise limit at $|\Delta|=\varepsilon$ itself is $\frac12$.) (d) Each act's scores then depend only on its own perceptions; the other acts are exchangeable, so the law of the outcome does not depend on where U and D stand. $\square$
+
+$J_\kappa$ is the effective panel size of Theorem 12.4 with weights $\kappa_j$. For the anchor set, $\nu=0.450$ (root mean square over slopes) and $\eta=1.5$ gives $\varepsilon=0.750$; table values average over slopes and are computed, not covered by (b)–(c).
+
+**Proposition 12.7b (exact top-3 probability; proposed by the referee, proof checked here) [proved].** Under the assumptions of Theorem 12.7, condition also on all qualities. Then $Y_i=(T_i-\text{common part})\,s_0/K$ are independent $N(\mu_i,v)$ with $\mu_i=q_i-s_0Jp_i/K$ and $v=\tau^2+\sigma^2Q/K^2$. With $F_\ell,f_\ell$ their distribution and density functions,
+$$P(i\text{ in top 3})=\int f_i(t)\sum_{r=0}^{2}[z^r]\prod_{\ell\ne i}\bigl(F_\ell(t)+(1-F_\ell(t))z\bigr)\,dt .$$
+*Proof.* Levels, contest and field effects are common to all acts. Given $Y_i=t$, the events $Y_\ell>t$ are independent, and the product is the generating function of their count; at most two must occur. There are no ties. $\square$ For one fixed quality vector with step penalty 1.5 and common slopes, the formula and $4\times10^5$ simulated contests agree within 2 SE at every position (`top3_exact.py`, seed 2884).
+
+**Table 12.11a. Theorem 12.7 against simulation** [computed: the Gaussian part exactly, slopes averaged over $10^5$ draws, seed 7; simulated: R0 + step 1.5] (`out_gap_theory.txt`)
+
+| $\Delta$ | rev(1,10) formula | simulated | rev(10,1) formula | simulated | rev(5,6) formula | simulated |
+|---|---|---|---|---|---|---|
+| 0 | 0.9496 | 0.9490 | 0.0504 | 0.0510 | 0.5000 | 0.5020 |
+| 0.25 | 0.8631 | 0.8638 | 0.0144 | 0.0147 | 0.2890 | 0.2891 |
+| 0.5 | 0.7079 | 0.7080 | 0.0032 | 0.0033 | 0.1330 | 0.1326 |
+| 1.0 | 0.2919 | 0.2904 | 0.0001 | 0.0001 | 0.0131 | 0.0132 |
+| 1.5 | 0.0502 | 0.0499 | 0.0000 | 0.0000 | 0.0004 | 0.0005 |
+
+**Table 12.11b. Pairwise swap effect $S_{\rm rev}(\Delta;1,10)$** [simulated] (`out_gap_tables.txt`)
+
+| mechanism | 0 | 0.1 | 0.25 | 0.5 | 0.75 | 1.0 | 1.5 | 2.0 |
+|---|---|---|---|---|---|---|---|---|
+| R1, no low start | +0.001 | −0.001 | −0.001 | +0.001 | −0.001 | −0.000 | −0.000 | +0.000 |
+| R3 base | +0.034 | +0.033 | +0.028 | +0.018 | +0.008 | +0.003 | +0.000 | +0.000 |
+| R0 + step 1.5 | +0.898 | +0.890 | +0.849 | +0.705 | +0.499 | +0.290 | +0.050 | +0.003 |
+| R1 + step 1.5 | +0.894 | +0.887 | +0.845 | +0.703 | +0.500 | +0.295 | +0.053 | +0.004 |
+| R3 + step 1.5 | +0.585 | +0.574 | +0.521 | +0.369 | +0.207 | +0.092 | +0.009 | +0.000 |
+| R3 θ=0.5 + step 2 | +0.719 | +0.709 | +0.654 | +0.488 | +0.295 | +0.144 | +0.017 | +0.001 |
+| HEAP-b | +0.403 | +0.397 | +0.366 | +0.278 | +0.176 | +0.094 | +0.016 | +0.002 |
+
+**Table 12.11c. Advancement swap effect $S_{\rm adv}(\Delta;a,b)$** [simulated]. Negative values mean that U does better when it performs later.
+
+| mechanism, $(a,b)$ | 0 | 0.1 | 0.25 | 0.5 | 0.75 | 1.0 | 1.5 | 2.0 |
+|---|---|---|---|---|---|---|---|---|
+| R1, no low start, (1,10) | +0.000 | +0.001 | −0.000 | −0.001 | +0.001 | −0.000 | +0.000 | −0.000 |
+| R3 base, (1,10) | −0.031 | −0.030 | −0.027 | −0.019 | −0.009 | −0.005 | −0.001 | −0.000 |
+| R3 base, (5,6) | −0.005 | −0.006 | −0.006 | −0.005 | −0.002 | −0.002 | −0.000 | +0.000 |
+| R1 + step 1.5, (1,10) | −0.727 | −0.743 | −0.747 | −0.696 | −0.588 | −0.452 | −0.216 | −0.087 |
+| R1 + step 1.5, (3,4) | −0.726 | −0.741 | −0.744 | −0.697 | −0.589 | −0.454 | −0.218 | −0.087 |
+| R1 + step 1.5, (5,6) | −0.003 | −0.002 | −0.002 | −0.000 | +0.000 | −0.000 | +0.000 | +0.000 |
+| R3 + step 1.5, (1,10) | −0.497 | −0.499 | −0.474 | −0.380 | −0.265 | −0.165 | −0.055 | −0.016 |
+| R3 + step 1.5, (5,6) | −0.016 | −0.016 | −0.015 | −0.012 | −0.008 | −0.004 | −0.001 | −0.000 |
+| R3 θ=0.5 + step 2, (1,10) | −0.597 | −0.604 | −0.590 | −0.505 | −0.379 | −0.260 | −0.101 | −0.034 |
+| HEAP-b, (1,10) | −0.340 | −0.346 | −0.340 | −0.303 | −0.243 | −0.183 | −0.094 | −0.044 |
+| HEAP-b, (3,4) | −0.027 | −0.031 | −0.032 | −0.031 | −0.024 | −0.019 | −0.008 | −0.003 |
+
+**Table 12.11d. Advancement probabilities behind Table 12.11c, pair (1,10)** [simulated]
+
+| mechanism | quantity | 0 | 0.25 | 0.5 | 1.0 | 1.5 |
+|---|---|---|---|---|---|---|
+| R1, no low start | P(U adv), U first | 0.473 | 0.651 | 0.795 | 0.945 | 0.987 |
+| R1, no low start | P(D adv), U first | 0.473 | 0.298 | 0.163 | 0.035 | 0.006 |
+| R1 + step 1.5 | P(U adv), U first | 0.052 | 0.113 | 0.219 | 0.522 | 0.778 |
+| R1 + step 1.5 | P(D adv), U first | 0.779 | 0.667 | 0.521 | 0.216 | 0.051 |
+| R1 + step 1.5 | P(U adv), U last | 0.779 | 0.860 | 0.915 | 0.973 | 0.994 |
+| R3 θ=0.5 + step 2 | P(U adv), U first | 0.125 | 0.238 | 0.393 | 0.709 | 0.892 |
+| R3 θ=0.5 + step 2 | P(D adv), U first | 0.722 | 0.578 | 0.411 | 0.135 | 0.027 |
+| R3 θ=0.5 + step 2 | P(U adv), U last | 0.722 | 0.828 | 0.898 | 0.969 | 0.992 |
+| HEAP-b | P(U adv), U first | 0.238 | 0.368 | 0.509 | 0.749 | 0.885 |
+| HEAP-b | P(U adv), U last | 0.578 | 0.708 | 0.812 | 0.932 | 0.979 |
+
+**Table 12.11e. How fast the swap effect fades: half-widths** (pair (1,10); formula = Theorem 12.7 [computed]; simulations interpolated linearly on the $\Delta$ grid [simulated]) (`out_gap_theory.txt`)
+
+| setting | $\nu$ | $\varepsilon/\nu$ | $\Delta_{1/2}$ of $S_{\rm rev}$, formula (R0) | $\Delta_{1/2}$ of $S_{\rm rev}$, simulated | $\Delta$ where $\lvert S_{\rm adv}\rvert$ halves, simulated |
+|---|---|---|---|---|---|
+| step 0.25, anchor set | 0.450 | 0.28 | 0.536 (1.19 $\nu$) | — | — |
+| step 0.5 | 0.450 | 0.56 | 0.558 | — | — |
+| step 1.0 | 0.450 | 1.11 | 0.649 | — | — |
+| step 1.5 (R0 / R1) | 0.450 | 1.67 | 0.808 | 0.81 / 0.81 | 1.15 / 1.17 |
+| step 1.5 (R3) | — | — | — | 0.62 | 0.79 |
+| R3 θ=0.5 + step 2 | — | — | — | 0.67 | 0.91 |
+| HEAP-b | — | — | — | 0.69 | 1.06 |
+| R3 base | — | — | — | 0.54 | 0.59 |
+| step 1.5, σ×0.7 (R1) | 0.315 | 2.12 | 0.685 | 0.69 | 0.89 |
+| step 1.5, σ×1.3 (R1) | 0.585 | 1.45 | 0.959 | 0.96 | 1.47 |
+| step 1.5, τ=0.5 (R1) | 0.838 | 0.96 | 1.151 | 1.17 | 1.89 |
+
+Findings (within the model):
+
+- **Without an order mechanism, swapping does nothing** (Theorem 12.7(d); R1 rows within 0.002 of 0).
+- **Order matters most in close contests, and "close" has a definite scale.** Under R0/R1 with a step penalty, $S_{\rm rev}$ is largest at $\Delta=0$ and decreases monotonically, as Theorem 12.7 states. The R3 and HEAP-b simulations, not covered by the theorem, show the same shape. The half-width always exceeds $\varepsilon$; it approaches $1.18\nu$ for small penalties and $\varepsilon$ for large ones. For the calibrated noise ($\nu=0.45$) it is 0.5–0.8 quality SD, about 1.1–1.6 points per judge, or 8–11 points in a 7-judge total. $S_{\rm adv}$ peaks slightly above $\Delta=0$ (at 0.1–0.25) and fades more slowly, since advancing also requires beating the other eight acts. More noise (σ×1.3, $\tau=0.5$) widens the range and lowers the peak.
+- **Only positions with different treatment matter, but R3 spreads the treatment.** Under R0/R1 with a step low start, the pairs (1,10) and (3,4) give the same effect and (5,6) none. Under R3 they differ (−0.497 against −0.388 at $\Delta=0$, step 1.5), and the effect reaches later positions ((5,6): −0.016). HEAP-b concentrates its effect on the first position.
+- **What each ingredient contributes**, at $\Delta=0$, pair (1,10), step 1.5: continuous scores (R0) +0.898; rounding and clipping (R1) +0.894, a small change (the referee's paired estimate is −0.0043, SE 0.0005); order consistency (R3, same parameters) +0.585, which removes about a third, as in §12.4. Consistency passes part of an early penalty on to later acts (Table 12.11b).
+- **The size of the effect is set by the low start, not by the gap.** At the gap-matched setting (R1, step 1.5), a pair one full quality SD apart still reverses with probability 0.295 when the better act is first, against 0.0001 when it is last. At the setting that passed the traces the two probabilities are 0.145 and 0.0007. In the base model they are 0.017 and 0.014, so swapping changes the reversal probability by only 0.003 (Table 12.11b).
+
+#### 12.11.1 Scale: observed 3rd–4th gaps and the quality difference behind them
+
+From §11 (`outputs/data/empirical_top.csv`), the gap between 3rd and 4th totals per judge in the nine calibration contests has median 0.714 points; 2 of 9 are at most 1/7 point per judge. In the model ((A), $\lambda=0.25$, $N=2\times10^5$, seed 2851102, `gap_data.py`) the median is 0.43 (R3 base) to 0.86 (HEAP-b), and $P(\text{total gap}\le1)$ is 0.18–0.28. With nine data points this says only that the orders of magnitude agree.
+
+**Table 12.11f. Quality difference between the acts finishing 3rd and 4th, by their score gap** [simulated] (`out_gap_data.txt`)
+
+| mechanism | $P(\text{gap}\le1)$ | $E[\Delta]$, gap ≤ 1 | $P(\Delta<0)$, gap ≤ 1 | $E[\Delta]$, gap 2–4 | gap 5–9 | gap ≥ 10 | $P(\Delta<0)$, all |
+|---|---|---|---|---|---|---|---|
+| R1, regime N | 0.273 | 0.041 | 0.463 | 0.181 | 0.404 | 0.797 | 0.303 |
+| R3 base | 0.261 | 0.043 | 0.461 | 0.170 | 0.394 | 0.779 | 0.303 |
+| R3 θ=0.5 + step 2 | 0.250 | 0.033 | 0.477 | 0.159 | 0.359 | 0.702 | 0.334 |
+| R1 + step 1.5 | 0.275 | 0.041 | 0.472 | 0.168 | 0.393 | 0.766 | 0.344 |
+| HEAP-b | 0.177 | 0.036 | 0.473 | 0.111 | 0.250 | 0.546 | 0.329 |
+
+(Gaps in points of the 7-judge total. $\Delta<0$: the act placed 3rd is the lower in quality.)
+
+A margin $g\le1$ says almost nothing about which act is better ($P(\Delta<0)\approx0.46$–0.48). Total gaps of 5–9 points correspond on average to $\Delta\approx0.25$–0.40. These are conditional means of a latent difference. Theorem 12.7 concerns the latent gap, not the observed margin, which already contains noise and any order effect. So we do not infer from them how many contests fall inside a half-width.
+
+**Table 12.11g. Model counterfactual at a boundary with total gap $g\le1$ point (ties included)** [simulated]. Exchange all act-level draws ($q,c,e,u$) of the acts placed 3rd and 4th between their positions, score the whole contest again, and record whether the act that was 4th now advances. All columns are this quantity (overall, or split by whether one act was at $k\le3$). A change of the selected set is a different quantity: the referee's matched run gives, for example, 0.313 against 0.288 for R3 base under (A). A generic model value, not about any particular contest.
+
+| mechanism | contests with $g\le1$ | P(former 4th advances) (SE) | same, if one of them was at $k\le3$ | same, otherwise |
+|---|---|---|---|---|
+| R1, regime N | 54,610 | 0.000 (0.000) | 0.000 | 0.000 |
+| R3 base, regime N | 53,310 | 0.231 (0.002) | 0.249 | 0.209 |
+| R1, regime A $\lambda=0.25$ | 54,661 | 0.255 (0.002) | 0.289 | 0.216 |
+| R3 base, A | 52,242 | 0.287 (0.002) | 0.318 | 0.251 |
+| R3 θ=0.5 + step 2, A | 49,946 | 0.321 (0.002) | 0.484 | 0.178 |
+| R1 + step 1.5, A | 54,920 | 0.318 (0.002) | 0.492 | 0.211 |
+| HEAP-b, A | 35,302 | 0.377 (0.003) | 0.400 | 0.348 |
+
+These numbers measure *sensitivity* to the order, not a systematic advantage. When anything in the scoring depends on order (consistency, reaction to disclosed scores), re-ordering moves some integer scores by a point. At $g\le1$ the former 4th then advances in about a quarter of cases, even when, as in R3 base, the systematic difference between positions is small ($S_{\rm adv}$ of a few hundredths). The systematic part is what Tables 12.11b–c measure; a low start adds it mainly when one of the two acts is among the first three (0.48–0.49 against 0.18–0.21).
+
+### 12.12 Style types and the sequence of types
+
+*Types.* Each act has a type $g\in\{1,\dots,m\}$ (for example dialogue-centred or situation-centred comedy; we use neutral labels), i.i.d. and independent of quality. Four hypothetical sequence mechanisms, studied one at a time, apply to all judges alike:
+
+- **(P) precision:** inside a run of equal types the judge's noise is an AR(1) chain, $e'_k=\rho e'_{k-1}+\sqrt{1-\rho^2}\,e_k$ if $g_k=g_{k-1}$, otherwise $e'_k=e_k$ ($e'_1=e_1$). Marginal noise is unchanged, but consecutive acts of the same type are compared more precisely.
+- **(C) contrast:** $x'_k=x_k+\gamma(x_k-x_{\rm prev})$, where $x_{\rm prev}$ is the judge's raw perception of the most recent earlier act of the same type (no change if there is none).
+- **(F) fatigue:** target shift $-\delta_F r_k$, where $r_k$ is the number of immediately preceding acts of the same type.
+- **(V) novelty:** target shift $+\delta_V$ if $k\ge2$ and $g_k\ne g_{k-1}$.
+
+Perceptions and shifts are built from the §12.2 draws (`style.py`).
+
+**Proposition 12.8 [proved].** (a) If the pairs $(q_i,g_i)$ are i.i.d. across positions and each score depends only on the act's own perceptions, its own type and the multiset of all (perception, type) pairs, then Theorem 12.1 holds. A type-specific level or slope, including a preference for one style, creates no order effect. An order effect needs some violation of this permutation equivariance: dependence on neighbours' types, but also any position-specific term or dependence on non-local history.
+(b) With $m$ equiprobable i.i.d. types, $P(r_k\ge j)=m^{-j}$ for $1\le j\le k-1$, so $E r_k=\sum_{j=1}^{k-1}m^{-j}$ (for $m=2$: 0, 0.5, 0.75, 0.875, …). The switch indicators $\mathbf 1[g_k\ne g_{k-1}]$, $k\ge2$, are i.i.d. Bernoulli$(1-1/m)$, and there is no switch at $k=1$.
+(c) Under R0 and regime (N) with no other order dependence, take two acts of equal quality at positions 1 and $k\ge2$. Under (F) the act at 1 has the higher total with probability at least ½ (strictly more if $\delta_F>0$). Under (V) it has the higher total with probability at most ½. Under (V), positions $2,\dots,n$ are exchangeable. Novelty therefore singles out the first position. It is *not* equivalent to a low start on the first act alone, because the random bonuses also add variance to differences among later acts ($\mathrm{Var}(T_2-T_3)$ grows by $2J^2\delta_V^2p(1-p)$, $p=1-1/m$; referee's remark). Under (F) the expected shift $-\delta_F E r_k$ settles within three or four positions ($E r_k=0,0.5,0.75,0.875,\dots$ for $m=2$); this concerns shifts, not advancement.
+*Proof.* (a) As for Theorem 12.1. (b) Given the past, $g_k$ is uniform, so it equals $g_{k-1}$ with probability $1/m$ independently of the past; runs are truncated at position 1. (c) $T_1-T_k$ is a symmetric noise term independent of the types (nonnegative $\delta_F,\delta_V$; strictness needs $P(r_k>0)>0$), plus $J\delta_Fr_k\ge0$ under (F) or minus $J\delta_V\mathbf 1[\text{switch at }k]\le0$ under (V). Under (V) the shifts at $k\ge2$ are i.i.d. by (b) and independent of qualities and noise. $\square$
+
+(P) and (C) link neighbours' perceptions; we simulate them.
+
+**Table 12.12a. Position effects with two equiprobable i.i.d. types** [simulated, $N=2\times10^5$, seed 2851103; SE of $\Pi(k)$ ≈ 0.001, of $D_{\rm adv}$ ≈ 0.0034] (`out_style_B2.txt`)
+
+| mechanism | rule | $\Pi(1)$ | $\Pi(2)$ | $\Pi(10)$ | $D_{\rm adv}$ | exact top 3 |
+|---|---|---|---|---|---|---|
+| none | R1 | 0.299 | 0.303 | 0.299 | +0.000 | 0.529 |
+| none | R3 | 0.295 | 0.299 | 0.302 | +0.021 | 0.528 |
+| precision $\rho=0.9$ | R1 | 0.300 | 0.302 | 0.300 | +0.003 | 0.568 |
+| precision $\rho=0.9$ | R3 | 0.296 | 0.299 | 0.303 | +0.022 | 0.567 |
+| contrast $\gamma=0.25$ | R1 | 0.264 | 0.290 | 0.305 | +0.106 | 0.475 |
+| contrast $\gamma=0.25$ | R3 | 0.262 | 0.289 | 0.306 | +0.112 | 0.474 |
+| fatigue $\delta_F=0.5$ | R1 | 0.361 | 0.323 | 0.287 | −0.176 | 0.455 |
+| fatigue $\delta_F=0.5$ | R3 | 0.332 | 0.308 | 0.297 | −0.088 | 0.514 |
+| novelty $\delta_V=0.5$ | R1 | 0.263 | 0.306 | 0.303 | +0.105 | 0.507 |
+| novelty $\delta_V=0.5$ | R3 | 0.270 | 0.302 | 0.307 | +0.095 | 0.522 |
+
+**Table 12.12b. Same act, same position (k=7, quality 0.52), preceded by c acts of its own type versus a mixed sequence (c=0)** [simulated, $N=2\times10^5$, seed 2851103; differences from c=0 with paired SE ≤ 0.0017 (score), ≤ 0.0011 (advance), ≤ 0.0007 (tie)] (`out_style_B1.txt`)
+
+| mechanism | rule | c | Δ mean score / judge | Δ P(advance) | Δ P(tied with an earlier own score) |
+|---|---|---|---|---|---|
+| fatigue $\delta_F=0.25$ | R1 | 1 / 2 / 3 | −0.248 / −0.497 / −0.747 | −0.087 / −0.160 / −0.219 | +0.014 / +0.023 / +0.027 |
+| fatigue $\delta_F=0.25$ | R3 | 1 / 2 / 3 | −0.098 / −0.191 / −0.280 | −0.032 / −0.058 / −0.078 | −0.001 / −0.009 / −0.014 |
+| novelty $\delta_V=0.25$ | R1 | 1 / 2 / 3 | −0.249 / −0.249 / −0.249 | −0.090 / −0.085 / −0.080 | +0.012 / +0.011 / +0.010 |
+| novelty $\delta_V=0.25$ | R3 | 1 / 2 / 3 | −0.105 / −0.109 / −0.114 | −0.035 / −0.034 / −0.034 | +0.001 / +0.002 / +0.003 |
+| precision $\rho=0.6$ | R1 | 1 / 2 / 3 | −0.001 / +0.000 / −0.000 | −0.001 / −0.001 / −0.001 | +0.016 / +0.023 / +0.026 |
+| precision $\rho=0.6$ | R3 | 1 / 2 / 3 | +0.003 / +0.005 / +0.005 | +0.001 / +0.001 / +0.002 | +0.016 / +0.025 / +0.028 |
+| precision $\rho=0.9$ | R3 | 1 / 2 / 3 | +0.005 / +0.012 / +0.017 | +0.001 / +0.002 / +0.004 | +0.028 / +0.052 / +0.071 |
+| contrast $\gamma=0.25$ | R3 | 1 / 2 / 3 | +0.010 / +0.010 / +0.010 | +0.004 / +0.003 / +0.004 | −0.000 / +0.000 / −0.000 |
+
+Findings:
+
+- **Type alone is harmless for order; sequence is not.** With no sequence mechanism, positions are flat apart from the R3 effect of §12.4 (Proposition 12.8(a)). Novelty creates a first-position disadvantage (Π(1) 0.263 against about 0.30), singling out the first position (Proposition 12.8(c)). Fatigue creates a first-position *advantage* (Π(1) 0.361). Contrast favours later acts ($D_{\rm adv}=+0.11$ at $\gamma=0.25$), whose perceptions spread more. Precision leaves positions flat and *raises* accuracy (0.529 → 0.568 at $\rho=0.9$).
+- **Fatigue and novelty move mean scores almost in proportion under R1** (−0.248, −0.497, −0.747 for $\delta_F=0.25$, $c=1,2,3$). This is a numerical finding: each score moves by an integer, and rounding acts independently of clipping (a target of 90.49 lowered by 0.25 keeps its score, 90.51 loses a point). Under R3 the move is 37–46% of that, because the score is constrained by the judge's own earlier scores. As with the low start (§12.4), order consistency absorbs a level shift.
+- **Interaction with integer, irrevocable scoring.** Precision increases ties with the judge's earlier scores (+0.016 to +0.071 for c = 1–3). Consecutive same-type acts are perceived closer together, so integer scores coincide more often although the comparison is more precise. Under R1, fatigue and novelty also raise ties, by +0.01 to +0.03, because a lowered score moves into the crowded part of the scale. Under R3 ties change little.
+
+#### 12.12.1 Could the data detect a sequence effect?
+
+*Statistic* (as in the data summary of §11): the mean of $z$ over acts whose predecessor has the same known type, minus the mean over acts whose predecessor has a different known type. $z$ is the score standardised within judge and contest and averaged over judges. Simulated data sets: 21 contests × 10 acts, $J=7$, regime (A), $\lambda=0.25$; i.i.d. types with the shares of the data's broad scheme (four categories, 21.6% unknown, unknown pairs dropped; about 39 same and 77 different pairs, against 44 and 72 in the data) or of its two-type scheme (about 9 pairs). Two-sided 5% test, critical values from 2000 no-effect data sets ([−0.312, +0.301], broad). Seed 2851103 (`out_style_B3.txt`).
+
+**Table 12.12c. Power to detect fatigue or novelty** [simulated, 2000 data sets per cell]
+
+| effect (points per judge) | 0.5 | 1.0 | 1.5 | 2.0 | 3.0 | 4.0 | 6.0 |
+|---|---|---|---|---|---|---|---|
+| fatigue, R1, broad scheme | 0.360 | 0.875 | 0.990 | 1.000 | 1.000 | 1.000 | 1.000 |
+| novelty, R1, broad scheme | 0.200 | 0.608 | 0.907 | 0.993 | 1.000 | 1.000 | 1.000 |
+| fatigue, R3, broad scheme | 0.085 | 0.158 | 0.228 | 0.293 | 0.394 | 0.459 | 0.519 |
+| novelty, R3, broad scheme | 0.072 | 0.122 | 0.197 | 0.259 | 0.358 | 0.423 | 0.498 |
+| fatigue, R1, two-type scheme | 0.073 | 0.129 | 0.207 | 0.297 | 0.462 | 0.598 | 0.783 |
+| fatigue, R3, two-type scheme | 0.052 | 0.059 | 0.059 | 0.061 | 0.067 | 0.070 | 0.069 |
+
+These are powers for a synthetic design (equal contest sizes, seven judges, types independent of quality), not for the actual data. In the two-type scheme 42 of 2000 no-effect data sets lack a same-type or a different-type pair; the statistic is then undefined, dropped for the critical values and counted as non-rejection. The scoring rule matters more than the number of acts. Under R1, fatigue of about 1 point per judge or novelty of about 1.3 is detected with 80% probability (broad scheme). Under R3, the calibrated base, the statistic saturates (mean −0.32, power about 0.5 even at 6 points), because consistency hides level shifts. The two-type scheme is too sparse: power stays below 0.07 under R3 and reaches 0.78 under R1 only at 6 points per judge, the largest effect studied.
+
+*Exploratory comparison with §11.* The data summary reports −0.236 for the broad scheme, 2001–2025, from 116 pairs. Its permutation reference that keeps types attached to acts and permutes positions has mean −0.118, range [−0.380, 0.142] (the referee: −0.121). It keeps type-level score differences, which our type-free model lacks, so −0.236 should be read against −0.118, not 0. Permuting types within years gives mean 0.010, range [−0.316, 0.332]. The two-type scheme gives −0.647 from 14 pairs. Reference ranges are not confidence intervals for an effect. Relative to them the data show no clear sequence pattern, which does not establish that there is none; the simulations show limited sensitivity under the stated models and give no bounds on real effects. The labels are coarse, from current descriptions, assigned without reading scores per the data summary (timing not verified by us or the referee).
+
+### 12.13 Related work for 12.11–12.12
+
+Damisch, Mussweiler and Plessner (2006, cited in §12.9) find both assimilation and contrast between consecutive performances, depending on whether similarity or difference is in focus; our same-type contrast (C) is an analogy, not their prediction. Comparison processes in social judgment: Mussweiler (*Psychological Review* 110 (2003) 472–489). Contrast effects outside contests: speed dating (Bhargava and Fisman, *Review of Economics and Statistics* 96 (2014) 444–457), financial markets (Hartzmark and Shue, *Journal of Finance* 73 (2018) 1567–1613). Simonsohn and Gino (*Psychological Science* 24 (2013) 219–224) study narrow bracketing in sequential admission-interview ratings, which they distinguish from contrast. Negatively autocorrelated sequential decisions, stronger after streaks and for similar cases, are reported by Chen, Moskowitz and Shue (*Quarterly Journal of Economics* 131 (2016) 1181–1242); their streaks are of outcomes, not of style labels. The calibration account (§12.9) predicts avoidance of both extremes early, not specifically a low start. Our mechanisms (P), (C), (F), (V) are crude parametric stand-ins inspired by these ideas, not tests of them. Records checked via Crossref; content statements follow titles and abstracts only.
+
+### 12.14 Reproduction (12.11–12.13)
+
+| command | output | seed | time |
+|---|---|---|---|
+| `python3 gap_swap.py 200000` | `out_gap_swap.txt`, `out_gap_swap.json` | 2851101 | 466 s |
+| `python3 gap_theory.py` | `out_gap_theory.txt` | 7 (slopes) | 2 s |
+| `python3 gap_tables.py` | `out_gap_tables.txt` | — | <1 s |
+| `python3 gap_data.py 200000` | `out_gap_data.txt` | 2851102 | 10 s |
+| `python3 style.py B1 200000` | `out_style_B1.txt` | 2851103 | 100 s |
+| `python3 style.py B2 200000` | `out_style_B2.txt` | 2851103 | 28 s |
+| `python3 style.py B3 2000` | `out_style_B3.txt` | 2851103 | 17 s |
+| `python3 top3_exact.py` | `out_top3_exact.txt` | 2884 | 30 s |
+
+The engine `m1order.py` gained rule R0 and two input hooks; re-running the §12 tables with the same seeds reproduced the published outputs line for line (`regress/`). Data read: `outputs/data/empirical_top.csv` and the style summary of §11 (`outputs/data/gapstyle_summary.md`; the per-act sequence table it is computed from is regenerated by `scripts/data/gapstyle.py` and is not published). Scripts and outputs are in `scripts/order/`; the referee report is `reviews/ANS-288-codex-gap-style.md`.
 
 ## 13. Related work
 

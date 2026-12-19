@@ -26,6 +26,8 @@ Scoring rules:
   HEAP rank-only heap-low rule of the paper on Lo..Hi (perceptions used only through ranks;
        an act falling into an empty gap is tied with the neighbour nearer in perception)
   MID  rank-only midpoint rule.
+  R0   continuous: s = t (no rounding or clipping; used to separate the effect of rounding).
+  Callers may supply R["X"] (perceptions) and R["tadd"] (additive target shifts by position).
 
 Disclosure of the other judges' scores:
   N     none.
@@ -130,6 +132,8 @@ def simulate(p, R):
     s0 = np.sqrt(1 + p["tau"] ** 2 + p["sigma"] ** 2 + p["delta"] ** 2)
     common = R["q"] + p["tau"] * R["c"] + p["delta"] * R["d"][:, None]          # (N,n)
     X = common[:, None, :] + p["sigma"] * R["e"]                                   # (N,J,n)
+    if "X" in R:                       # perceptions supplied by the caller (style-sequence models)
+        X = R["X"]
     lev = p["mu"] + p["zeta_sd"] * R["zeta"][:, None] + p["beta"] * R["b"]       # (N,J)
     kap = p["kappa"] * np.exp(p["omega"] * R["nu"])                               # (N,J)
     S = np.zeros((N, J, n))
@@ -150,12 +154,16 @@ def simulate(p, R):
         w = 1 - p["alpha"] / kk
         pen = p["eta"] / kk if p.get("eta_shape", "inv") == "inv" else (p["eta"] if kk <= p.get("eta_len", 3) else 0.0)
         t = lev + off + g * kap * w * z - pen
+        if "tadd" in R:                    # additive target shift supplied by the caller (N,J,n)
+            t = t + R["tadd"][:, :, k]
         if rule == "R3":
             lo_b, hi_b = _interval(X[:, :, :k], S[:, :, :k], x, p["theta"], Lo, Hi)
         else:
             lower, upper, xlo, xup = _bounds(X[:, :, :k], S[:, :, :k], x, Lo, Hi)
 
         def score(tj, sl):
+            if rule == "R0":                   # continuous scores: no rounding, no clipping
+                return tj
             if rule == "R1":
                 return np.clip(np.rint(tj), Lo, Hi)
             if rule == "R3":
