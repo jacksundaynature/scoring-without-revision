@@ -1,0 +1,69 @@
+== 2001: wiki judges ['きよし', '青島', '小朝', '石井', '鴻上', '松本', '紳助']
+   official/2nd-source judges ['西川きよし', '青島幸男', '春風亭小朝', '鴻上尚史', 'ラサ｜ル石井', '松本人志', '島田紳助']
+   column check: wiki '石井' vector equals official columns ['鴻上尚史'] (name-matched column: ラサ｜ル石井)
+   column check: wiki '鴻上' vector equals official columns ['ラサ｜ル石井'] (name-matched column: 鴻上尚史)
+   final votes agree (7 votes)
+== 2002: wiki judges ['談志', 'カウス', '洋七', '石井', '大竹', '松本', '紳助']
+   official/2nd-source judges ['島田紳助', '松本人志', '大竹まこと', 'ラサ｜ル石井', '島田洋七', '中田カウス', '立川談志']
+   final votes agree (7 votes)
+== 2003: wiki judges ['カウス', '大竹', '石井', '洋七', '南原', '松本', '紳助']
+   official/2nd-source judges ['島田紳助', '松本人志', '南原清隆', '島田洋七', 'ラサ｜ル石井', '大竹まこと', '中田カウス']
+   final votes agree (7 votes)
+== 2004: wiki judges ['カウス', '石井', '小朝', '洋七', '大竹', '南原', 'きよし']
+   official/2nd-source judges ['西川きよし', '南原清隆', '大竹まこと', '島田洋七', '春風亭小朝', 'ラサ｜ル石井', '中田カウス']
+   final votes agree (7 votes)
+== 2005: wiki judges ['カウス', '石井', '洋七', '大竹', '渡辺', '松本', '紳助']
+   official/2nd-source judges ['島田紳助', '松本人志', '渡辺正行', '大竹まこと', '島田洋七', 'ラサ｜ル石井', '中田カウス']
+   final votes agree (7 votes)
+== 2006: wiki judges ['カウス', '大竹', '洋七', '渡辺', '南原', '松本', '紳助']
+   official/2nd-source judges ['島田紳助', '松本人志', '南原清隆', '渡辺正行', '大竹まこと', '島田洋七', '中田カウス']
+   column check: wiki '大竹' vector equals official columns ['島田洋七'] (name-matched column: 大竹まこと)
+   column check: wiki '洋七' vector equals official columns ['大竹まこと'] (name-matched column: 島田洋七)
+   final votes agree (7 votes)
+== 2007: wiki judges ['カウス', '大竹', '巨人', '石井', '上沼', '松本', '紳助']
+   official/2nd-source judges ['島田紳助', '松本人志', '上沼恵美子', 'ラサ｜ル石井', 'オ｜ル巨人', '大竹まこと', '中田カウス']
+   final votes agree (7 votes)
+== 2008: wiki judges ['カウス', '大竹', '巨人', '渡辺', '上沼', '松本', '紳助']
+   official/2nd-source judges ['島田紳助', '松本人志', '上沼恵美子', '渡辺正行', 'オ｜ル巨人', '大竹まこと', '中田カウス']
+   final votes agree (7 votes)
+== 2009: wiki judges ['カウス', '渡辺', '巨人', '東国原', '上沼', '松本', '紳助']
+   official/2nd-source judges ['島田紳助', '松本人志', '上沼恵美子', '東国原英夫', 'オ｜ル巨人', '渡辺正行', '中田カウス']
+   final votes agree (7 votes)
+== 2010: wiki judges ['カウス', '宮迫', '渡辺', '大竹', '南原', '松本', '紳助']
+   official/2nd-source judges ['島田紳助', '松本人志', '南原清隆', '大竹一樹', '渡辺正行', '宮迫博之', '中田カウス']
+   final votes agree (7 votes)
+== 2015: wiki judges ['哲夫', '佐藤', '石田', '富澤', '徳井', '吉田', '岩尾', '増田', '礼二']
+   official/2nd-source judges ['中川家礼二', 'ますだおかだ増田', 'フットボールアワー岩尾', 'ブラックマヨネーズ吉田', 'チュートリアル徳井', 'サンドウィッチマン富澤', 'NONSTYLE石田', 'パンクブーブー佐藤', '笑い飯哲夫']
+   final votes agree (9 votes)
+== 2016: wiki judges ['巨人', '礼二', '大吉', '松本', '上沼']
+   official/2nd-source judges ['オール巨人', '中川家・礼二', '博多大吉', '松本人志', '上沼恵美子']
+   final votes agree (5 votes)
+== 2017: wiki judges ['巨人', '渡辺', '礼二', '小朝', '大吉', '松本', '上沼']
+   official/2nd-source judges ['オール巨人', '渡辺正行', '中川家・礼二', '春風亭小朝', '博多大吉', '松本人志', '上沼恵美子']
+   final votes agree (7 votes)
+== 2018: wiki judges ['巨人', '礼二', '塙', '志らく', '富澤', '松本', '上沼']
+   official/2nd-source judges ['オール巨人', '中川家・礼二', 'ナイツ・塙宣之', '立川志らく', 'サンドウィッチマン・富澤たけし', '松本人志', '上沼恵美子']
+   final votes agree (7 votes)
+== 2019: wiki judges ['巨人', '塙', '志らく', '富澤', '礼二', '松本', '上沼']
+   official/2nd-source judges ['オール巨人', 'ナイツ・塙宣之', '立川志らく', 'サンドウィッチマン・富澤たけし', '中川家・礼二', '松本人志', '上沼恵美子']
+   final votes agree (7 votes)
+== 2020: wiki judges ['巨人', '富澤', '塙', '志らく', '礼二', '松本', '上沼']
+   official/2nd-source judges ['オール巨人', 'サンドウィッチマン・富澤たけし', 'ナイツ・塙宣之', '立川志らく', '中川家・礼二', '松本人志', '上沼恵美子']
+   final votes agree (7 votes)
+== 2021: wiki judges ['巨人', '富澤', '塙', '志らく', '礼二', '松本', '上沼']
+   official/2nd-source judges ['上沼恵美子', '松本人志', '中川家・礼二', '立川志らく', '塙宣之', '富澤たけし', 'オール巨人']
+== 2022: wiki judges ['邦子', '大吉', '塙', '富澤', '志らく', '礼二', '松本']
+   official/2nd-source judges ['山田邦子', '博多大吉', '塙宣之', '富澤たけし', '立川志らく', '中川家・礼二', '松本人志']
+   final votes agree (7 votes)
+== 2023: wiki judges ['邦子', '大吉', '富澤', '塙', 'ともこ', '礼二', '松本']
+   official/2nd-source judges ['山田邦子', '博多大吉', '富澤たけし', '塙宣之', '海原ともこ', '中川家・礼二', '松本人志']
+   final votes agree (7 votes)
+== 2024: wiki judges ['大吉', '塙', '哲夫', '若林', '石田', '山内', '柴田', 'ともこ', '礼二']
+   official/2nd-source judges ['博多大吉', '塙宣之', '哲夫', '若林正恭', '石田明', '山内健司', '柴田英嗣', '海原ともこ', '中川家・礼二']
+   final votes agree (9 votes)
+== 2025: wiki judges ['大吉', '駒場', '塙', '山内', '後藤', '哲夫', '柴田', 'ともこ', '礼二']
+   official/2nd-source judges ['博多大吉', '駒場孝', '塙宣之', '山内健司', '後藤輝基', '哲夫', '柴田英嗣', '海原ともこ', '中川家・礼二']
+   final votes agree (9 votes)
+
+SCORE CELLS COMPARED: 1443; DISAGREEING: 36
+REPO (not independent) cells compared 670, differing 0

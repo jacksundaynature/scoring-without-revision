@@ -1,0 +1,461 @@
+
+==================== 2001  acts=10 voters=10 K=2
+voters: 一般:札幌, 一般:大阪, 一般:福岡, きよし, 青島, 小朝, 石井, 鴻上, 松本, 紳助
+official top-K: {ハリガネロック, 中川家} | 1st: {中川家} | actual finalists: {ハリガネロック, 中川家}
+Condorcet winner: ['中川家'] | weak CW: ['中川家'] | Condorcet loser: ['おぎやはぎ'] | Smith set: {中川家}
+Kemeny: min disagreement 80, #optimal orders 1, one optimal order: 中川家 > ハリガネロック > アメリカザリガニ > ますだおかだ > 麒麟 > キングコング > フットボールアワー > DonDokoDon > チュートリアル > おぎやはぎ
+  Kemeny top-K sets among optimal orders: ['{ハリガネロック, 中川家}']; winners: ['{中川家}']
+  sum(公式,同点は審査員の対戦数)           top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  sum(同点処理なし)                  top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  Borda(同点は平均順位)               top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  順位和(同点は上の順位)                 top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  Copeland(引分け1/2)             top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  最高最低除外の合計                    top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  z得点の合計                       top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  Kemeny                       top-K {ハリガネロック, 中川家} [同じ] 1位 {中川家}
+Positional family: possible (co-)winners ['中川家', 'フットボールアワー', 'アメリカザリガニ', 'ますだおかだ', 'ハリガネロック']; possible unique winners ['中川家']; possible top-K members (ties allowed) ['中川家', 'フットボールアワー', 'アメリカザリガニ', 'ますだおかだ', 'ハリガネロック']; strictly ['中川家', 'アメリカザリガニ', 'ますだおかだ', 'ハリガネロック']
+leave-one-out (top-K changes for): [一般:大阪] | 1st changes for: []
+single-judge manipulation within used range: 9/10 voters can change top-K; within 0-100: 10/10
+margin of victory: top-K 13 points (アメリカザリガニ>ハリガネロック); 1st 20 points (ハリガネロック>中川家)
+final: votes {'中川家': 6, 'ハリガネロック': 1}; first-round-implied votes {'ハリガネロック': '3', '中川家': '4'}; judges whose vote = their unique first-round favourite among finalists: 4, tied favourites: 2
+
+==================== 2002  acts=9 voters=7 K=3
+voters: 談志, カウス, 洋七, 石井, 大竹, 松本, 紳助
+official top-K: {ますだおかだ, フットボールアワー, 笑い飯} | 1st: {フットボールアワー} | actual finalists: {ますだおかだ, フットボールアワー, 笑い飯}
+Condorcet winner: なし | weak CW: ['ますだおかだ', 'フットボールアワー'] | Condorcet loser: ['アメリカザリガニ'] | Smith set: {ますだおかだ, フットボールアワー}
+Kemeny: min disagreement 46, #optimal orders 12, one optimal order: ますだおかだ > フットボールアワー > ハリガネロック > 笑い飯 > スピードワゴン > おぎやはぎ > ダイノジ > テツandトモ > アメリカザリガニ
+  Kemeny top-K sets among optimal orders: ['{ますだおかだ, ハリガネロック, フットボールアワー}', '{ますだおかだ, フットボールアワー, 笑い飯}']; winners: ['{ますだおかだ}', '{フットボールアワー}']
+  sum(公式,同点は審査員の対戦数)           top-K {ますだおかだ, フットボールアワー, 笑い飯}                                     [同じ]  1位 {フットボールアワー} [同じ]
+  sum(同点処理なし)                  top-K {ますだおかだ, フットボールアワー, 笑い飯}                                     [同じ]  1位 {フットボールアワー} [同じ]
+  Borda(同点は平均順位)               top-K {ますだおかだ, フットボールアワー, 笑い飯}                                     [同じ]  1位 候補{ますだおかだ, フットボールアワー} [同点(実際の1位を含む)]
+  順位和(同点は上の順位)                 top-K {ますだおかだ, フットボールアワー, 笑い飯}                                     [同じ]  1位 {フットボールアワー} [同じ]
+  Copeland(引分け1/2)             top-K {ますだおかだ, フットボールアワー, 笑い飯}                                     [同じ]  1位 候補{ますだおかだ, フットボールアワー} [同点(実際の1位を含む)]
+  中央値(MJ, Balinski-Laraki)     top-K {ますだおかだ, フットボールアワー, 笑い飯}                                     [同じ]  1位 {フットボールアワー} [同じ]
+  最高最低除外の合計                    top-K {ますだおかだ, フットボールアワー, 笑い飯}                                     [同じ]  1位 {フットボールアワー} [同じ]
+  z得点の合計                       top-K {ますだおかだ, フットボールアワー, 笑い飯}                                     [同じ]  1位 {フットボールアワー} [同じ]
+  Kemeny                       top-K {ますだおかだ, ハリガネロック, フットボールアワー} / {ますだおかだ, フットボールアワー, 笑い飯} [最適順位により異なる] 1位 {ますだおかだ} / {フットボールアワー}
+Positional family: possible (co-)winners ['ハリガネロック', 'ますだおかだ', 'フットボールアワー', '笑い飯']; possible unique winners ['ますだおかだ', 'フットボールアワー']; possible top-K members (ties allowed) ['ハリガネロック', 'ますだおかだ', 'フットボールアワー', '笑い飯', 'おぎやはぎ', 'スピードワゴン']; strictly ['ハリガネロック', 'ますだおかだ', 'フットボールアワー', '笑い飯', 'おぎやはぎ', 'スピードワゴン']
+leave-one-out (top-K changes for): [J2] | 1st changes for: [J7]
+single-judge manipulation within used range: 7/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 6 points (おぎやはぎ>笑い飯); 1st 9 points (ますだおかだ>フットボールアワー)
+final: votes {'フットボールアワー': 2, 'ますだおかだ': 5}; first-round-implied votes {'ますだおかだ': '7/2', 'フットボールアワー': '7/2'}; judges whose vote = their unique first-round favourite among finalists: 3, tied favourites: 1
+
+==================== 2003  acts=9 voters=7 K=3
+voters: カウス, 大竹, 石井, 洋七, 南原, 松本, 紳助
+official top-K: {アンタッチャブル, フットボールアワー, 笑い飯} | 1st: {フットボールアワー} | actual finalists: {アンタッチャブル, フットボールアワー, 笑い飯}
+Condorcet winner: ['フットボールアワー'] | weak CW: ['フットボールアワー'] | Condorcet loser: なし | Smith set: {フットボールアワー}
+Kemeny: min disagreement 27, #optimal orders 1, one optimal order: フットボールアワー > 笑い飯 > アンタッチャブル > 2丁拳銃 > りあるキッズ > スピードワゴン > アメリカザリガニ > 麒麟 > 千鳥
+  Kemeny top-K sets among optimal orders: ['{アンタッチャブル, フットボールアワー, 笑い飯}']; winners: ['{フットボールアワー}']
+  sum(公式,同点は審査員の対戦数)           top-K {アンタッチャブル, フットボールアワー, 笑い飯}                                   [同じ]  1位 {フットボールアワー} [同じ]
+  sum(同点処理なし)                  top-K {アンタッチャブル, フットボールアワー, 笑い飯}                                   [同じ]  1位 {フットボールアワー} [同じ]
+  Borda(同点は平均順位)               top-K {アンタッチャブル, フットボールアワー, 笑い飯}                                   [同じ]  1位 {フットボールアワー} [同じ]
+  順位和(同点は上の順位)                 top-K {アンタッチャブル, フットボールアワー, 笑い飯}                                   [同じ]  1位 {フットボールアワー} [同じ]
+  Copeland(引分け1/2)             top-K {アンタッチャブル, フットボールアワー, 笑い飯}                                   [同じ]  1位 {フットボールアワー} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {アンタッチャブル, フットボールアワー, 笑い飯}                                   [同じ]  1位 {フットボールアワー} [同じ]
+  最高最低除外の合計                    top-K {アンタッチャブル, フットボールアワー, 笑い飯}                                   [同じ]  1位 {フットボールアワー} [同じ]
+  z得点の合計                       top-K {アンタッチャブル, フットボールアワー, 笑い飯}                                   [同じ]  1位 {フットボールアワー} [同じ]
+  Kemeny                       top-K {アンタッチャブル, フットボールアワー, 笑い飯} [同じ] 1位 {フットボールアワー}
+Positional family: possible (co-)winners ['笑い飯', '2丁拳銃', 'フットボールアワー', 'りあるキッズ', 'アンタッチャブル']; possible unique winners ['フットボールアワー']; possible top-K members (ties allowed) ['千鳥', '麒麟', 'スピードワゴン', '笑い飯', '2丁拳銃', 'アメリカザリガニ', 'フットボールアワー', 'りあるキッズ', 'アンタッチャブル']; strictly ['笑い飯', '2丁拳銃', 'フットボールアワー', 'アンタッチャブル']
+leave-one-out (top-K changes for): [] | 1st changes for: []
+single-judge manipulation within used range: 7/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 8 points (2丁拳銃>アンタッチャブル); 1st 7 points (笑い飯>フットボールアワー)
+final: votes {'笑い飯': 3, 'フットボールアワー': 4}; first-round-implied votes {'フットボールアワー': '4', '笑い飯': '3'}; judges whose vote = their unique first-round favourite among finalists: 5, tied favourites: 0
+
+==================== 2004  acts=9 voters=7 K=3
+voters: カウス, 石井, 小朝, 洋七, 大竹, 南原, きよし
+official top-K: {アンタッチャブル, 南海キャンディーズ, 麒麟} | 1st: {アンタッチャブル} | actual finalists: {アンタッチャブル, 南海キャンディーズ, 麒麟}
+Condorcet winner: ['アンタッチャブル'] | weak CW: ['アンタッチャブル'] | Condorcet loser: ['東京ダイナマイト'] | Smith set: {アンタッチャブル}
+Kemeny: min disagreement 26, #optimal orders 2, one optimal order: アンタッチャブル > 南海キャンディーズ > 麒麟 > タカアンドトシ > POISON GIRL BAND > 笑い飯 > トータルテンボス > 千鳥 > 東京ダイナマイト
+  Kemeny top-K sets among optimal orders: ['{アンタッチャブル, 南海キャンディーズ, 麒麟}']; winners: ['{アンタッチャブル}']
+  sum(公式,同点は審査員の対戦数)           top-K {アンタッチャブル, 南海キャンディーズ, 麒麟}                                    [同じ]  1位 {アンタッチャブル} [同じ]
+  sum(同点処理なし)                  top-K {アンタッチャブル, 南海キャンディーズ, 麒麟}                                    [同じ]  1位 {アンタッチャブル} [同じ]
+  Borda(同点は平均順位)               top-K {アンタッチャブル, 南海キャンディーズ, 麒麟}                                    [同じ]  1位 {アンタッチャブル} [同じ]
+  順位和(同点は上の順位)                 top-K {アンタッチャブル, 南海キャンディーズ, 麒麟}                                    [同じ]  1位 {アンタッチャブル} [同じ]
+  Copeland(引分け1/2)             top-K {アンタッチャブル, 南海キャンディーズ, 麒麟}                                    [同じ]  1位 {アンタッチャブル} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {アンタッチャブル, 南海キャンディーズ, 麒麟}                                    [同じ]  1位 {アンタッチャブル} [同じ]
+  最高最低除外の合計                    top-K {アンタッチャブル, 南海キャンディーズ, 麒麟}                                    [同じ]  1位 {アンタッチャブル} [同じ]
+  z得点の合計                       top-K {アンタッチャブル, 南海キャンディーズ, 麒麟}                                    [同じ]  1位 {アンタッチャブル} [同じ]
+  Kemeny                       top-K {アンタッチャブル, 南海キャンディーズ, 麒麟} [同じ] 1位 {アンタッチャブル}
+Positional family: possible (co-)winners ['タカアンドトシ', '南海キャンディーズ', 'POISON GIRL BAND', '笑い飯', 'アンタッチャブル', '麒麟']; possible unique winners ['アンタッチャブル']; possible top-K members (ties allowed) ['千鳥', 'タカアンドトシ', '東京ダイナマイト', 'トータルテンボス', '南海キャンディーズ', 'POISON GIRL BAND', '笑い飯', 'アンタッチャブル', '麒麟']; strictly ['南海キャンディーズ', 'アンタッチャブル', '麒麟']
+leave-one-out (top-K changes for): [] | 1st changes for: []
+single-judge manipulation within used range: 3/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 19 points (タカアンドトシ>麒麟; 笑い飯>麒麟); 1st 34 points (南海キャンディーズ>アンタッチャブル)
+final: votes {'アンタッチャブル': 6, '南海キャンディーズ': 1}; first-round-implied votes {'アンタッチャブル': '7'}; judges whose vote = their unique first-round favourite among finalists: 6, tied favourites: 0
+
+==================== 2005  acts=9 voters=7 K=3
+voters: カウス, 石井, 洋七, 大竹, 渡辺, 松本, 紳助
+official top-K: {ブラックマヨネーズ, 笑い飯, 麒麟} | 1st: {ブラックマヨネーズ} | actual finalists: {ブラックマヨネーズ, 笑い飯, 麒麟}
+Condorcet winner: ['ブラックマヨネーズ'] | weak CW: ['ブラックマヨネーズ'] | Condorcet loser: ['南海キャンディーズ'] | Smith set: {ブラックマヨネーズ}
+Kemeny: min disagreement 21, #optimal orders 3, one optimal order: ブラックマヨネーズ > 麒麟 > 笑い飯 > チュートリアル > 品川庄司 > 千鳥 > タイムマシーン3号 > アジアン > 南海キャンディーズ
+  Kemeny top-K sets among optimal orders: ['{ブラックマヨネーズ, 笑い飯, 麒麟}']; winners: ['{ブラックマヨネーズ}']
+  sum(公式,同点は審査員の対戦数)           top-K {ブラックマヨネーズ, 笑い飯, 麒麟}                                         [同じ]  1位 {ブラックマヨネーズ} [同じ]
+  sum(同点処理なし)                  top-K {ブラックマヨネーズ, 笑い飯, 麒麟}                                         [同じ]  1位 {ブラックマヨネーズ} [同じ]
+  Borda(同点は平均順位)               top-K {ブラックマヨネーズ, 笑い飯, 麒麟}                                         [同じ]  1位 {ブラックマヨネーズ} [同じ]
+  順位和(同点は上の順位)                 top-K {ブラックマヨネーズ, 笑い飯, 麒麟}                                         [同じ]  1位 {ブラックマヨネーズ} [同じ]
+  Copeland(引分け1/2)             top-K {ブラックマヨネーズ, 笑い飯, 麒麟}                                         [同じ]  1位 {ブラックマヨネーズ} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {ブラックマヨネーズ, 笑い飯, 麒麟}                                         [同じ]  1位 {ブラックマヨネーズ} [同じ]
+  最高最低除外の合計                    top-K {ブラックマヨネーズ, 笑い飯, 麒麟}                                         [同じ]  1位 {ブラックマヨネーズ} [同じ]
+  z得点の合計                       top-K {ブラックマヨネーズ, 笑い飯, 麒麟}                                         [同じ]  1位 {ブラックマヨネーズ} [同じ]
+  Kemeny                       top-K {ブラックマヨネーズ, 笑い飯, 麒麟} [同じ] 1位 {ブラックマヨネーズ}
+Positional family: possible (co-)winners ['笑い飯', 'チュートリアル', 'ブラックマヨネーズ', '品川庄司', '麒麟', '千鳥']; possible unique winners ['ブラックマヨネーズ']; possible top-K members (ties allowed) ['笑い飯', 'チュートリアル', 'ブラックマヨネーズ', '品川庄司', '麒麟', '千鳥']; strictly ['笑い飯', 'チュートリアル', 'ブラックマヨネーズ', '麒麟']
+leave-one-out (top-K changes for): [] | 1st changes for: []
+single-judge manipulation within used range: 7/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 7 points (品川庄司>笑い飯); 1st 13 points (麒麟>ブラックマヨネーズ)
+final: votes {'笑い飯': 3, 'ブラックマヨネーズ': 4}; first-round-implied votes {'麒麟': '5/2', 'ブラックマヨネーズ': '4', '笑い飯': '1/2'}; judges whose vote = their unique first-round favourite among finalists: 2, tied favourites: 2
+
+==================== 2006  acts=9 voters=7 K=3
+voters: カウス, 大竹, 洋七, 渡辺, 南原, 松本, 紳助
+official top-K: {チュートリアル, フットボールアワー, 麒麟} | 1st: {チュートリアル} | actual finalists: {チュートリアル, フットボールアワー, 麒麟}
+Condorcet winner: ['チュートリアル'] | weak CW: ['チュートリアル'] | Condorcet loser: ['POISON GIRL BAND'] | Smith set: {チュートリアル}
+Kemeny: min disagreement 19, #optimal orders 1, one optimal order: チュートリアル > フットボールアワー > 笑い飯 > 麒麟 > トータルテンボス > ライセンス > ザ・プラン9 > 変ホ長調 > POISON GIRL BAND
+  Kemeny top-K sets among optimal orders: ['{チュートリアル, フットボールアワー, 笑い飯}']; winners: ['{チュートリアル}']
+  sum(公式,同点は審査員の対戦数)           top-K {チュートリアル, フットボールアワー, 麒麟}                                     [同じ]  1位 {チュートリアル} [同じ]
+  sum(同点処理なし)                  top-K {チュートリアル, フットボールアワー, 麒麟}                                     [同じ]  1位 {チュートリアル} [同じ]
+  Borda(同点は平均順位)               top-K {チュートリアル, フットボールアワー, 麒麟}                                     [同じ]  1位 {チュートリアル} [同じ]
+  順位和(同点は上の順位)                 top-K {チュートリアル, フットボールアワー, 麒麟}                                     [同じ]  1位 {チュートリアル} [同じ]
+  Copeland(引分け1/2)             top-K {チュートリアル, フットボールアワー, 笑い飯}                                    [異なる]  1位 {チュートリアル} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {チュートリアル, フットボールアワー, 笑い飯}                                    [異なる]  1位 {チュートリアル} [同じ]
+  最高最低除外の合計                    top-K {チュートリアル, フットボールアワー, 笑い飯}                                    [異なる]  1位 {チュートリアル} [同じ]
+  z得点の合計                       top-K {チュートリアル, フットボールアワー, 麒麟}                                     [同じ]  1位 {チュートリアル} [同じ]
+  Kemeny                       top-K {チュートリアル, フットボールアワー, 笑い飯} [異なる] 1位 {チュートリアル}
+Positional family: possible (co-)winners ['フットボールアワー', '麒麟', 'トータルテンボス', 'チュートリアル', '笑い飯', 'ライセンス']; possible unique winners ['チュートリアル']; possible top-K members (ties allowed) ['POISON GIRL BAND', 'フットボールアワー', 'ザ・プラン9', '麒麟', 'トータルテンボス', 'チュートリアル', '変ホ長調', '笑い飯', 'ライセンス']; strictly ['フットボールアワー', '麒麟', 'チュートリアル']
+leave-one-out (top-K changes for): [J1, J5, J6] | 1st changes for: []
+single-judge manipulation within used range: 7/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 1 points (笑い飯>麒麟); 1st 24 points (フットボールアワー>チュートリアル)
+final: votes {'チュートリアル': 7}; first-round-implied votes {'チュートリアル': '13/2', 'フットボールアワー': '1/2'}; judges whose vote = their unique first-round favourite among finalists: 6, tied favourites: 1
+
+==================== 2007  acts=9 voters=7 K=3
+voters: カウス, 大竹, 巨人, 石井, 上沼, 松本, 紳助
+official top-K: {キングコング, サンドウィッチマン, トータルテンボス} | 1st: {サンドウィッチマン} | actual finalists: {キングコング, サンドウィッチマン, トータルテンボス}
+Condorcet winner: ['サンドウィッチマン'] | weak CW: ['サンドウィッチマン'] | Condorcet loser: ['POISON GIRL BAND'] | Smith set: {サンドウィッチマン}
+Kemeny: min disagreement 38, #optimal orders 4, one optimal order: サンドウィッチマン > トータルテンボス > キングコング > ハリセンボン > 笑い飯 > ザブングル > ダイアン > 千鳥 > POISON GIRL BAND
+  Kemeny top-K sets among optimal orders: ['{キングコング, サンドウィッチマン, トータルテンボス}']; winners: ['{サンドウィッチマン}']
+  sum(公式,同点は審査員の対戦数)           top-K {キングコング, サンドウィッチマン, トータルテンボス}                                [同じ]  1位 {サンドウィッチマン} [同じ]
+  sum(同点処理なし)                  top-K {キングコング, サンドウィッチマン, トータルテンボス}                                [同じ]  1位 {サンドウィッチマン} [同じ]
+  Borda(同点は平均順位)               top-K {キングコング, サンドウィッチマン, トータルテンボス}                                [同じ]  1位 {サンドウィッチマン} [同じ]
+  順位和(同点は上の順位)                 top-K {キングコング, サンドウィッチマン, トータルテンボス}                                [同じ]  1位 {サンドウィッチマン} [同じ]
+  Copeland(引分け1/2)             top-K {キングコング, サンドウィッチマン, トータルテンボス}                                [同じ]  1位 {サンドウィッチマン} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {キングコング, サンドウィッチマン, トータルテンボス}                                [同じ]  1位 {サンドウィッチマン} [同じ]
+  最高最低除外の合計                    top-K {キングコング, サンドウィッチマン, トータルテンボス}                                [同じ]  1位 {サンドウィッチマン} [同じ]
+  z得点の合計                       top-K {キングコング, サンドウィッチマン, トータルテンボス}                                [同じ]  1位 {キングコング} [異なる]
+  Kemeny                       top-K {キングコング, サンドウィッチマン, トータルテンボス} [同じ] 1位 {サンドウィッチマン}
+Positional family: possible (co-)winners ['笑い飯', 'トータルテンボス', 'キングコング', 'ハリセンボン', 'ダイアン', 'サンドウィッチマン']; possible unique winners ['キングコング', 'サンドウィッチマン']; possible top-K members (ties allowed) ['笑い飯', 'トータルテンボス', 'キングコング', 'ハリセンボン', 'ダイアン', 'サンドウィッチマン']; strictly ['トータルテンボス', 'キングコング', 'サンドウィッチマン']
+leave-one-out (top-K changes for): [] | 1st changes for: [J1, J3, J7]
+single-judge manipulation within used range: 0/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 38 points (ハリセンボン>トータルテンボス); 1st 2 points (キングコング>サンドウィッチマン)
+final: votes {'トータルテンボス': 2, 'キングコング': 1, 'サンドウィッチマン': 4}; first-round-implied votes {'トータルテンボス': '4/3', 'キングコング': '7/3', 'サンドウィッチマン': '10/3'}; judges whose vote = their unique first-round favourite among finalists: 5, tied favourites: 1
+
+==================== 2008  acts=9 voters=7 K=3
+voters: カウス, 大竹, 巨人, 渡辺, 上沼, 松本, 紳助
+official top-K: {NON STYLE, オードリー, ナイツ} | 1st: {オードリー} | actual finalists: {NON STYLE, オードリー, ナイツ}
+Condorcet winner: ['オードリー'] | weak CW: ['オードリー'] | Condorcet loser: ['ザ・パンチ'] | Smith set: {オードリー}
+Kemeny: min disagreement 35, #optimal orders 1, one optimal order: オードリー > NON STYLE > ナイツ > 笑い飯 > U字工事 > ダイアン > モンスターエンジン > キングコング > ザ・パンチ
+  Kemeny top-K sets among optimal orders: ['{NON STYLE, オードリー, ナイツ}']; winners: ['{オードリー}']
+  sum(公式,同点は審査員の対戦数)           top-K {NON STYLE, オードリー, ナイツ}                                      [同じ]  1位 {オードリー} [同じ]
+  sum(同点処理なし)                  top-K {NON STYLE, オードリー, ナイツ}                                      [同じ]  1位 {オードリー} [同じ]
+  Borda(同点は平均順位)               top-K {NON STYLE, オードリー, ナイツ}                                      [同じ]  1位 {オードリー} [同じ]
+  順位和(同点は上の順位)                 top-K {NON STYLE, オードリー, ナイツ}                                      [同じ]  1位 {オードリー} [同じ]
+  Copeland(引分け1/2)             top-K {NON STYLE, オードリー, ナイツ}                                      [同じ]  1位 {オードリー} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {NON STYLE, オードリー, ナイツ}                                      [同じ]  1位 {オードリー} [同じ]
+  最高最低除外の合計                    top-K {NON STYLE, オードリー, ナイツ}                                      [同じ]  1位 {オードリー} [同じ]
+  z得点の合計                       top-K {NON STYLE, オードリー, 笑い飯}                                      [異なる]  1位 {オードリー} [同じ]
+  Kemeny                       top-K {NON STYLE, オードリー, ナイツ} [同じ] 1位 {オードリー}
+Positional family: possible (co-)winners ['ダイアン', '笑い飯', 'ナイツ', 'U字工事', 'NON STYLE', 'キングコング', 'オードリー']; possible unique winners ['ナイツ', 'NON STYLE', 'オードリー']; possible top-K members (ties allowed) ['ダイアン', '笑い飯', 'ナイツ', 'U字工事', 'NON STYLE', 'キングコング', 'オードリー']; strictly ['笑い飯', 'ナイツ', 'NON STYLE', 'オードリー']
+leave-one-out (top-K changes for): [J4, J5] | 1st changes for: [J5]
+single-judge manipulation within used range: 6/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 3 points (笑い飯>ナイツ); 1st 5 points (NON STYLE>オードリー)
+final: votes {'NON STYLE': 5, 'オードリー': 2}; first-round-implied votes {'オードリー': '9/2', 'NON STYLE': '2', 'ナイツ': '1/2'}; judges whose vote = their unique first-round favourite among finalists: 3, tied favourites: 2
+
+==================== 2009  acts=9 voters=7 K=3
+voters: カウス, 渡辺, 巨人, 東国原, 上沼, 松本, 紳助
+official top-K: {NON STYLE, パンクブーブー, 笑い飯} | 1st: {笑い飯} | actual finalists: {NON STYLE, パンクブーブー, 笑い飯}
+Condorcet winner: ['笑い飯'] | weak CW: ['笑い飯'] | Condorcet loser: ['ハリセンボン'] | Smith set: {笑い飯}
+Kemeny: min disagreement 22, #optimal orders 1, one optimal order: 笑い飯 > パンクブーブー > ナイツ > NON STYLE > ハライチ > 東京ダイナマイト > モンスターエンジン > 南海キャンディーズ > ハリセンボン
+  Kemeny top-K sets among optimal orders: ['{ナイツ, パンクブーブー, 笑い飯}']; winners: ['{笑い飯}']
+  sum(公式,同点は審査員の対戦数)           top-K {NON STYLE, パンクブーブー, 笑い飯}                                    [同じ]  1位 {笑い飯} [同じ]
+  sum(同点処理なし)                  top-K {NON STYLE, パンクブーブー, 笑い飯}                                    [同じ]  1位 {笑い飯} [同じ]
+  Borda(同点は平均順位)               top-K {ナイツ, パンクブーブー, 笑い飯}                                          [異なる]  1位 {笑い飯} [同じ]
+  順位和(同点は上の順位)                 top-K {NON STYLE, パンクブーブー, 笑い飯}                                    [同じ]  1位 {笑い飯} [同じ]
+  Copeland(引分け1/2)             top-K {ナイツ, パンクブーブー, 笑い飯}                                          [異なる]  1位 {笑い飯} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {ナイツ, パンクブーブー, 笑い飯}                                          [異なる]  1位 {笑い飯} [同じ]
+  最高最低除外の合計                    top-K {NON STYLE, パンクブーブー, 笑い飯}                                    [同じ]  1位 {笑い飯} [同じ]
+  z得点の合計                       top-K {NON STYLE, パンクブーブー, 笑い飯}                                    [同じ]  1位 {笑い飯} [同じ]
+  Kemeny                       top-K {ナイツ, パンクブーブー, 笑い飯} [異なる] 1位 {笑い飯}
+Positional family: possible (co-)winners ['ナイツ', '笑い飯', 'ハライチ', 'パンクブーブー', 'NON STYLE']; possible unique winners ['笑い飯']; possible top-K members (ties allowed) ['ナイツ', '笑い飯', 'ハライチ', 'パンクブーブー', 'NON STYLE']; strictly ['ナイツ', '笑い飯', 'パンクブーブー', 'NON STYLE']
+leave-one-out (top-K changes for): [J6] | 1st changes for: []
+single-judge manipulation within used range: 5/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 7 points (ナイツ>NON STYLE); 1st 17 points (パンクブーブー>笑い飯)
+final: votes {'パンクブーブー': 7}; first-round-implied votes {'笑い飯': '19/3', 'パンクブーブー': '1/3', 'NON STYLE': '1/3'}; judges whose vote = their unique first-round favourite among finalists: 0, tied favourites: 1
+
+==================== 2010  acts=9 voters=7 K=3
+voters: カウス, 宮迫, 渡辺, 大竹, 南原, 松本, 紳助
+official top-K: {スリムクラブ, パンクブーブー, 笑い飯} | 1st: {パンクブーブー} | actual finalists: {スリムクラブ, パンクブーブー, 笑い飯}
+Condorcet winner: ['パンクブーブー'] | weak CW: ['パンクブーブー'] | Condorcet loser: ['カナリア'] | Smith set: {パンクブーブー}
+Kemeny: min disagreement 27, #optimal orders 1, one optimal order: パンクブーブー > 笑い飯 > スリムクラブ > ピース > ナイツ > 銀シャリ > ハライチ > ジャルジャル > カナリア
+  Kemeny top-K sets among optimal orders: ['{スリムクラブ, パンクブーブー, 笑い飯}']; winners: ['{パンクブーブー}']
+  sum(公式,同点は審査員の対戦数)           top-K {スリムクラブ, パンクブーブー, 笑い飯}                                       [同じ]  1位 {パンクブーブー} [同じ]
+  sum(同点処理なし)                  top-K {スリムクラブ, パンクブーブー, 笑い飯}                                       [同じ]  1位 候補{パンクブーブー, 笑い飯} [同点(実際の1位を含む)]
+  Borda(同点は平均順位)               top-K {スリムクラブ, パンクブーブー, 笑い飯}                                       [同じ]  1位 {パンクブーブー} [同じ]
+  順位和(同点は上の順位)                 top-K {スリムクラブ, パンクブーブー, 笑い飯}                                       [同じ]  1位 {パンクブーブー} [同じ]
+  Copeland(引分け1/2)             top-K {スリムクラブ, パンクブーブー, 笑い飯}                                       [同じ]  1位 {パンクブーブー} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {スリムクラブ, パンクブーブー, 笑い飯}                                       [同じ]  1位 {笑い飯} [異なる]
+  最高最低除外の合計                    top-K {スリムクラブ, パンクブーブー, 笑い飯}                                       [同じ]  1位 {笑い飯} [異なる]
+  z得点の合計                       top-K {スリムクラブ, パンクブーブー, 笑い飯}                                       [同じ]  1位 {笑い飯} [異なる]
+  Kemeny                       top-K {スリムクラブ, パンクブーブー, 笑い飯} [同じ] 1位 {パンクブーブー}
+Positional family: possible (co-)winners ['スリムクラブ', '銀シャリ', 'ナイツ', '笑い飯', 'ハライチ', 'ピース', 'パンクブーブー']; possible unique winners ['パンクブーブー']; possible top-K members (ties allowed) ['カナリア', 'ジャルジャル', 'スリムクラブ', '銀シャリ', 'ナイツ', '笑い飯', 'ハライチ', 'ピース', 'パンクブーブー']; strictly ['スリムクラブ', '笑い飯', 'パンクブーブー']
+leave-one-out (top-K changes for): [] | 1st changes for: [J1, J2, J6, J7]
+single-judge manipulation within used range: 4/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 15 points (ピース>スリムクラブ); 1st 1 points (笑い飯>パンクブーブー)
+final: votes {'スリムクラブ': 3, '笑い飯': 4}; first-round-implied votes {'笑い飯': '5/2', 'パンクブーブー': '9/2'}; judges whose vote = their unique first-round favourite among finalists: 2, tied favourites: 1
+
+==================== 2015  acts=9 voters=9 K=3
+voters: 哲夫, 佐藤, 石田, 富澤, 徳井, 吉田, 岩尾, 増田, 礼二
+official top-K: {ジャルジャル, トレンディエンジェル, 銀シャリ} | 1st: {ジャルジャル} | actual finalists: {ジャルジャル, トレンディエンジェル, 銀シャリ}
+Condorcet winner: ['ジャルジャル'] | weak CW: ['ジャルジャル'] | Condorcet loser: ['ハライチ'] | Smith set: {ジャルジャル}
+Kemeny: min disagreement 74, #optimal orders 2, one optimal order: ジャルジャル > トレンディエンジェル > スーパーマラドーナ > 銀シャリ > タイムマシーン3号 > 和牛 > 馬鹿よ貴方は > メイプル超合金 > ハライチ
+  Kemeny top-K sets among optimal orders: ['{ジャルジャル, スーパーマラドーナ, トレンディエンジェル}']; winners: ['{ジャルジャル}']
+  sum(公式,同点は審査員の対戦数)           top-K {ジャルジャル, トレンディエンジェル, 銀シャリ}                                   [同じ]  1位 {ジャルジャル} [同じ]
+  sum(同点処理なし)                  top-K {ジャルジャル, トレンディエンジェル, 銀シャリ}                                   [同じ]  1位 {ジャルジャル} [同じ]
+  Borda(同点は平均順位)               top-K {ジャルジャル, スーパーマラドーナ, トレンディエンジェル}                              [異なる]  1位 {ジャルジャル} [同じ]
+  順位和(同点は上の順位)                 top-K {ジャルジャル, スーパーマラドーナ, トレンディエンジェル}                              [異なる]  1位 {ジャルジャル} [同じ]
+  Copeland(引分け1/2)             top-K {ジャルジャル, スーパーマラドーナ, トレンディエンジェル}                              [異なる]  1位 {ジャルジャル} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {ジャルジャル, トレンディエンジェル, 銀シャリ}                                   [同じ]  1位 {ジャルジャル} [同じ]
+  最高最低除外の合計                    top-K {ジャルジャル, トレンディエンジェル, 銀シャリ}                                   [同じ]  1位 {ジャルジャル} [同じ]
+  z得点の合計                       top-K {ジャルジャル, トレンディエンジェル, 銀シャリ}                                   [同じ]  1位 {ジャルジャル} [同じ]
+  Kemeny                       top-K {ジャルジャル, スーパーマラドーナ, トレンディエンジェル} [異なる] 1位 {ジャルジャル}
+Positional family: possible (co-)winners ['スーパーマラドーナ', '和牛', 'ジャルジャル', '銀シャリ', 'トレンディエンジェル']; possible unique winners ['ジャルジャル']; possible top-K members (ties allowed) ['スーパーマラドーナ', '和牛', 'ジャルジャル', '銀シャリ', 'タイムマシーン3号', 'トレンディエンジェル']; strictly ['スーパーマラドーナ', '和牛', 'ジャルジャル', '銀シャリ', 'タイムマシーン3号', 'トレンディエンジェル']
+leave-one-out (top-K changes for): [J3, J4, J6] | 1st changes for: []
+single-judge manipulation within used range: 9/9 voters can change top-K; within 0-100: 9/9
+margin of victory: top-K 2 points (タイムマシーン3号>銀シャリ); 1st 9 points (トレンディエンジェル>ジャルジャル)
+final: votes {'銀シャリ': 2, 'トレンディエンジェル': 6, 'ジャルジャル': 1}; first-round-implied votes {'ジャルジャル': '6', 'トレンディエンジェル': '3'}; judges whose vote = their unique first-round favourite among finalists: 4, tied favourites: 0
+
+==================== 2016  acts=9 voters=5 K=3
+voters: 巨人, 礼二, 大吉, 松本, 上沼
+official top-K: {スーパーマラドーナ, 和牛, 銀シャリ} | 1st: {銀シャリ} | actual finalists: {スーパーマラドーナ, 和牛, 銀シャリ}
+Condorcet winner: ['銀シャリ'] | weak CW: ['銀シャリ'] | Condorcet loser: ['相席スタート'] | Smith set: {銀シャリ}
+Kemeny: min disagreement 25, #optimal orders 1, one optimal order: 銀シャリ > 和牛 > スーパーマラドーナ > さらば青春の光 > カミナリ > アキナ > ハライチ > スリムクラブ > 相席スタート
+  Kemeny top-K sets among optimal orders: ['{スーパーマラドーナ, 和牛, 銀シャリ}']; winners: ['{銀シャリ}']
+  sum(公式,同点は審査員の対戦数)           top-K {スーパーマラドーナ, 和牛, 銀シャリ}                                        [同じ]  1位 {銀シャリ} [同じ]
+  sum(同点処理なし)                  top-K {スーパーマラドーナ, 和牛, 銀シャリ}                                        [同じ]  1位 {銀シャリ} [同じ]
+  Borda(同点は平均順位)               top-K {スーパーマラドーナ, 和牛, 銀シャリ}                                        [同じ]  1位 {銀シャリ} [同じ]
+  順位和(同点は上の順位)                 top-K {スーパーマラドーナ, 和牛, 銀シャリ}                                        [同じ]  1位 {銀シャリ} [同じ]
+  Copeland(引分け1/2)             top-K {スーパーマラドーナ, 和牛, 銀シャリ}                                        [同じ]  1位 {銀シャリ} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {スーパーマラドーナ, 和牛, 銀シャリ}                                        [同じ]  1位 {銀シャリ} [同じ]
+  最高最低除外の合計                    top-K {スーパーマラドーナ, 和牛, 銀シャリ}                                        [同じ]  1位 候補{和牛, 銀シャリ} [同点(実際の1位を含む)]
+  z得点の合計                       top-K {スーパーマラドーナ, 和牛, 銀シャリ}                                        [同じ]  1位 {銀シャリ} [同じ]
+  Kemeny                       top-K {スーパーマラドーナ, 和牛, 銀シャリ} [同じ] 1位 {銀シャリ}
+Positional family: possible (co-)winners ['アキナ', '銀シャリ', 'スーパーマラドーナ', 'さらば青春の光', '和牛']; possible unique winners ['銀シャリ']; possible top-K members (ties allowed) ['アキナ', '銀シャリ', 'スーパーマラドーナ', 'さらば青春の光', '和牛']; strictly ['銀シャリ', 'スーパーマラドーナ', 'さらば青春の光', '和牛']
+leave-one-out (top-K changes for): [] | 1st changes for: [J2, J3]
+single-judge manipulation within used range: 4/5 voters can change top-K; within 0-100: 5/5
+margin of victory: top-K 11 points (さらば青春の光>スーパーマラドーナ); 1st 2 points (和牛>銀シャリ)
+final: votes {'スーパーマラドーナ': 1, '和牛': 1, '銀シャリ': 3}; first-round-implied votes {'銀シャリ': '7/2', 'スーパーマラドーナ': '1/2', '和牛': '1'}; judges whose vote = their unique first-round favourite among finalists: 2, tied favourites: 2
+
+==================== 2017  acts=10 voters=7 K=3
+voters: 巨人, 渡辺, 礼二, 小朝, 大吉, 松本, 上沼
+official top-K: {とろサーモン, ミキ, 和牛} | 1st: {和牛} | actual finalists: {とろサーモン, ミキ, 和牛}
+Condorcet winner: なし | weak CW: ['ミキ', '和牛'] | Condorcet loser: ['マヂカルラブリー'] | Smith set: {ミキ, 和牛}
+Kemeny: min disagreement 52, #optimal orders 8, one optimal order: ミキ > 和牛 > とろサーモン > スーパーマラドーナ > かまいたち > ゆにばーす > ジャルジャル > さや香 > カミナリ > マヂカルラブリー
+  Kemeny top-K sets among optimal orders: ['{とろサーモン, ミキ, 和牛}']; winners: ['{ミキ}', '{和牛}']
+  sum(公式,同点は審査員の対戦数)           top-K {とろサーモン, ミキ, 和牛}                                             [同じ]  1位 {和牛} [同じ]
+  sum(同点処理なし)                  top-K {とろサーモン, ミキ, 和牛}                                             [同じ]  1位 {和牛} [同じ]
+  Borda(同点は平均順位)               top-K {とろサーモン, ミキ, 和牛}                                             [同じ]  1位 {和牛} [同じ]
+  順位和(同点は上の順位)                 top-K {とろサーモン, ミキ, 和牛}                                             [同じ]  1位 {和牛} [同じ]
+  Copeland(引分け1/2)             top-K {とろサーモン, ミキ, 和牛}                                             [同じ]  1位 候補{ミキ, 和牛} [同点(実際の1位を含む)]
+  中央値(MJ, Balinski-Laraki)     top-K {とろサーモン, ミキ, 和牛}                                             [同じ]  1位 {和牛} [同じ]
+  最高最低除外の合計                    top-K {とろサーモン, ミキ, 和牛}                                             [同じ]  1位 {和牛} [同じ]
+  z得点の合計                       top-K {とろサーモン, ミキ, 和牛}                                             [同じ]  1位 {和牛} [同じ]
+  Kemeny                       top-K {とろサーモン, ミキ, 和牛} [同じ] 1位 {ミキ} / {和牛}
+Positional family: possible (co-)winners ['ゆにばーす', 'とろサーモン', 'スーパーマラドーナ', 'かまいたち', 'さや香', 'ミキ', '和牛', 'ジャルジャル']; possible unique winners ['和牛']; possible top-K members (ties allowed) ['ゆにばーす', 'とろサーモン', 'スーパーマラドーナ', 'かまいたち', 'さや香', 'ミキ', '和牛', 'ジャルジャル']; strictly ['とろサーモン', 'かまいたち', 'ミキ', '和牛']
+leave-one-out (top-K changes for): [] | 1st changes for: [J5]
+single-judge manipulation within used range: 6/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 5 points (かまいたち>とろサーモン); 1st 3 points (ミキ>和牛)
+final: votes {'とろサーモン': 4, '和牛': 3}; first-round-implied votes {'ミキ': '7/2', 'とろサーモン': '1/2', '和牛': '3'}; judges whose vote = their unique first-round favourite among finalists: 0, tied favourites: 2
+
+==================== 2018  acts=10 voters=7 K=3
+voters: 巨人, 礼二, 塙, 志らく, 富澤, 松本, 上沼
+official top-K: {ジャルジャル, 和牛, 霜降り明星} | 1st: {霜降り明星} | actual finalists: {ジャルジャル, 和牛, 霜降り明星}
+Condorcet winner: ['霜降り明星'] | weak CW: ['霜降り明星'] | Condorcet loser: ['ゆにばーす'] | Smith set: {霜降り明星}
+Kemeny: min disagreement 37, #optimal orders 1, one optimal order: 霜降り明星 > 和牛 > ジャルジャル > ミキ > かまいたち > トム・ブラウン > スーパーマラドーナ > ギャロップ > 見取り図 > ゆにばーす
+  Kemeny top-K sets among optimal orders: ['{ジャルジャル, 和牛, 霜降り明星}']; winners: ['{霜降り明星}']
+  sum(公式,同点は審査員の対戦数)           top-K {ジャルジャル, 和牛, 霜降り明星}                                          [同じ]  1位 {霜降り明星} [同じ]
+  sum(同点処理なし)                  top-K {ジャルジャル, 和牛, 霜降り明星}                                          [同じ]  1位 {霜降り明星} [同じ]
+  Borda(同点は平均順位)               top-K {ジャルジャル, 和牛, 霜降り明星}                                          [同じ]  1位 {霜降り明星} [同じ]
+  順位和(同点は上の順位)                 top-K {ジャルジャル, 和牛, 霜降り明星}                                          [同じ]  1位 {霜降り明星} [同じ]
+  Copeland(引分け1/2)             top-K {ジャルジャル, 和牛, 霜降り明星}                                          [同じ]  1位 {霜降り明星} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {ジャルジャル, 和牛, 霜降り明星}                                          [同じ]  1位 {霜降り明星} [同じ]
+  最高最低除外の合計                    top-K {ジャルジャル, 和牛, 霜降り明星}                                          [同じ]  1位 {霜降り明星} [同じ]
+  z得点の合計                       top-K {ジャルジャル, 和牛, 霜降り明星}                                          [同じ]  1位 {霜降り明星} [同じ]
+  Kemeny                       top-K {ジャルジャル, 和牛, 霜降り明星} [同じ] 1位 {霜降り明星}
+Positional family: possible (co-)winners ['かまいたち', 'ジャルジャル', 'ミキ', '霜降り明星', '和牛']; possible unique winners ['霜降り明星', '和牛']; possible top-K members (ties allowed) ['かまいたち', 'ジャルジャル', 'ミキ', '霜降り明星', '和牛']; strictly ['かまいたち', 'ジャルジャル', 'ミキ', '霜降り明星', '和牛']
+leave-one-out (top-K changes for): [] | 1st changes for: []
+single-judge manipulation within used range: 5/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 10 points (ミキ>ジャルジャル); 1st 6 points (和牛>霜降り明星)
+final: votes {'和牛': 3, '霜降り明星': 4}; first-round-implied votes {'ジャルジャル': '3/2', '霜降り明星': '7/2', '和牛': '2'}; judges whose vote = their unique first-round favourite among finalists: 4, tied favourites: 1
+
+==================== 2019  acts=10 voters=7 K=3
+voters: 巨人, 塙, 志らく, 富澤, 礼二, 松本, 上沼
+official top-K: {かまいたち, ぺこぱ, ミルクボーイ} | 1st: {ミルクボーイ} | actual finalists: {かまいたち, ぺこぱ, ミルクボーイ}
+Condorcet winner: ['ミルクボーイ'] | weak CW: ['ミルクボーイ'] | Condorcet loser: ['ニューヨーク'] | Smith set: {ミルクボーイ}
+Kemeny: min disagreement 38, #optimal orders 2, one optimal order: ミルクボーイ > かまいたち > ぺこぱ > 和牛 > 見取り図 > からし蓮根 > オズワルド > すゑひろがりず > インディアンス > ニューヨーク
+  Kemeny top-K sets among optimal orders: ['{かまいたち, ぺこぱ, ミルクボーイ}']; winners: ['{ミルクボーイ}']
+  sum(公式,同点は審査員の対戦数)           top-K {かまいたち, ぺこぱ, ミルクボーイ}                                         [同じ]  1位 {ミルクボーイ} [同じ]
+  sum(同点処理なし)                  top-K {かまいたち, ぺこぱ, ミルクボーイ}                                         [同じ]  1位 {ミルクボーイ} [同じ]
+  Borda(同点は平均順位)               top-K {かまいたち, ぺこぱ, ミルクボーイ}                                         [同じ]  1位 {ミルクボーイ} [同じ]
+  順位和(同点は上の順位)                 top-K {かまいたち, ぺこぱ, ミルクボーイ}                                         [同じ]  1位 {ミルクボーイ} [同じ]
+  Copeland(引分け1/2)             top-K {かまいたち, ぺこぱ, ミルクボーイ}                                         [同じ]  1位 {ミルクボーイ} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {かまいたち, ぺこぱ, ミルクボーイ}                                         [同じ]  1位 {ミルクボーイ} [同じ]
+  最高最低除外の合計                    top-K {かまいたち, ぺこぱ, ミルクボーイ}                                         [同じ]  1位 {ミルクボーイ} [同じ]
+  z得点の合計                       top-K {かまいたち, ぺこぱ, ミルクボーイ}                                         [同じ]  1位 {ミルクボーイ} [同じ]
+  Kemeny                       top-K {かまいたち, ぺこぱ, ミルクボーイ} [同じ] 1位 {ミルクボーイ}
+Positional family: possible (co-)winners ['かまいたち', '和牛', 'すゑひろがりず', 'からし蓮根', '見取り図', 'ミルクボーイ', 'ぺこぱ']; possible unique winners ['ミルクボーイ']; possible top-K members (ties allowed) ['ニューヨーク', 'かまいたち', '和牛', 'すゑひろがりず', 'からし蓮根', '見取り図', 'ミルクボーイ', 'オズワルド', 'インディアンス', 'ぺこぱ']; strictly ['かまいたち', '和牛', '見取り図', 'ミルクボーイ', 'ぺこぱ']
+leave-one-out (top-K changes for): [J2, J5, J6] | 1st changes for: []
+single-judge manipulation within used range: 7/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 2 points (和牛>ぺこぱ); 1st 21 points (かまいたち>ミルクボーイ)
+final: votes {'かまいたち': 1, 'ミルクボーイ': 6}; first-round-implied votes {'ミルクボーイ': '7'}; judges whose vote = their unique first-round favourite among finalists: 6, tied favourites: 0
+
+==================== 2020  acts=10 voters=7 K=3
+voters: 巨人, 富澤, 塙, 志らく, 礼二, 松本, 上沼
+official top-K: {おいでやすこが, マヂカルラブリー, 見取り図} | 1st: {おいでやすこが} | actual finalists: {おいでやすこが, マヂカルラブリー, 見取り図}
+Condorcet winner: なし | weak CW: ['おいでやすこが', 'マヂカルラブリー'] | Condorcet loser: ['東京ホテイソン'] | Smith set: {おいでやすこが, マヂカルラブリー}
+Kemeny: min disagreement 52, #optimal orders 4, one optimal order: おいでやすこが > マヂカルラブリー > 見取り図 > ニューヨーク > 錦鯉 > オズワルド > インディアンス > アキナ > ウエストランド > 東京ホテイソン
+  Kemeny top-K sets among optimal orders: ['{おいでやすこが, マヂカルラブリー, 見取り図}']; winners: ['{おいでやすこが}', '{マヂカルラブリー}']
+  sum(公式,同点は審査員の対戦数)           top-K {おいでやすこが, マヂカルラブリー, 見取り図}                                    [同じ]  1位 {おいでやすこが} [同じ]
+  sum(同点処理なし)                  top-K {おいでやすこが, マヂカルラブリー, 見取り図}                                    [同じ]  1位 {おいでやすこが} [同じ]
+  Borda(同点は平均順位)               top-K {おいでやすこが, マヂカルラブリー, 見取り図}                                    [同じ]  1位 {おいでやすこが} [同じ]
+  順位和(同点は上の順位)                 top-K {おいでやすこが, マヂカルラブリー, 見取り図}                                    [同じ]  1位 {おいでやすこが} [同じ]
+  Copeland(引分け1/2)             top-K {おいでやすこが, マヂカルラブリー, 見取り図}                                    [同じ]  1位 候補{おいでやすこが, マヂカルラブリー} [同点(実際の1位を含む)]
+  中央値(MJ, Balinski-Laraki)     top-K {おいでやすこが, マヂカルラブリー, 見取り図}                                    [同じ]  1位 {おいでやすこが} [同じ]
+  最高最低除外の合計                    top-K {おいでやすこが, マヂカルラブリー, 見取り図}                                    [同じ]  1位 {おいでやすこが} [同じ]
+  z得点の合計                       top-K {おいでやすこが, マヂカルラブリー, 見取り図}                                    [同じ]  1位 {おいでやすこが} [同じ]
+  Kemeny                       top-K {おいでやすこが, マヂカルラブリー, 見取り図} [同じ] 1位 {おいでやすこが} / {マヂカルラブリー}
+Positional family: possible (co-)winners ['ニューヨーク', '見取り図', 'おいでやすこが', 'マヂカルラブリー', '錦鯉']; possible unique winners ['おいでやすこが']; possible top-K members (ties allowed) ['ニューヨーク', '見取り図', 'おいでやすこが', 'マヂカルラブリー', '錦鯉']; strictly ['ニューヨーク', '見取り図', 'おいでやすこが', 'マヂカルラブリー']
+leave-one-out (top-K changes for): [] | 1st changes for: []
+single-judge manipulation within used range: 6/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 5 points (錦鯉>見取り図); 1st 9 points (マヂカルラブリー>おいでやすこが)
+final: votes {'見取り図': 2, 'マヂカルラブリー': 3, 'おいでやすこが': 2}; first-round-implied votes {'おいでやすこが': '3', 'マヂカルラブリー': '3', '見取り図': '1'}; judges whose vote = their unique first-round favourite among finalists: 3, tied favourites: 0
+
+==================== 2021  acts=10 voters=7 K=3
+voters: 巨人, 富澤, 塙, 志らく, 礼二, 松本, 上沼
+official top-K: {インディアンス, オズワルド, 錦鯉} | 1st: {オズワルド} | actual finalists: {インディアンス, オズワルド, 錦鯉}
+Condorcet winner: ['オズワルド'] | weak CW: ['オズワルド'] | Condorcet loser: なし | Smith set: {オズワルド}
+Kemeny: min disagreement 62, #optimal orders 4, one optimal order: オズワルド > 錦鯉 > インディアンス > もも > ロングコートダディ > モグライダー > 真空ジェシカ > ゆにばーす > ランジャタイ > ハライチ
+  Kemeny top-K sets among optimal orders: ['{インディアンス, オズワルド, 錦鯉}']; winners: ['{オズワルド}']
+  sum(公式,同点は審査員の対戦数)           top-K {インディアンス, オズワルド, 錦鯉}                                         [同じ]  1位 {オズワルド} [同じ]
+  sum(同点処理なし)                  top-K {インディアンス, オズワルド, 錦鯉}                                         [同じ]  1位 {オズワルド} [同じ]
+  Borda(同点は平均順位)               top-K {インディアンス, オズワルド, 錦鯉}                                         [同じ]  1位 {オズワルド} [同じ]
+  順位和(同点は上の順位)                 top-K {インディアンス, オズワルド, 錦鯉}                                         [同じ]  1位 {オズワルド} [同じ]
+  Copeland(引分け1/2)             top-K {インディアンス, オズワルド, 錦鯉}                                         [同じ]  1位 {オズワルド} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {インディアンス, オズワルド, 錦鯉}                                         [同じ]  1位 {オズワルド} [同じ]
+  最高最低除外の合計                    top-K {インディアンス, オズワルド, 錦鯉}                                         [同じ]  1位 {オズワルド} [同じ]
+  z得点の合計                       top-K {インディアンス, オズワルド, 錦鯉}                                         [同じ]  1位 {オズワルド} [同じ]
+  Kemeny                       top-K {インディアンス, オズワルド, 錦鯉} [同じ] 1位 {オズワルド}
+Positional family: possible (co-)winners ['ゆにばーす', 'オズワルド', 'ロングコートダディ', '錦鯉', 'インディアンス', 'もも']; possible unique winners ['オズワルド', 'インディアンス']; possible top-K members (ties allowed) ['ゆにばーす', 'ハライチ', 'オズワルド', 'ロングコートダディ', '錦鯉', 'インディアンス', 'もも']; strictly ['オズワルド', 'ロングコートダディ', '錦鯉', 'インディアンス', 'もも']
+leave-one-out (top-K changes for): [] | 1st changes for: []
+single-judge manipulation within used range: 6/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 6 points (ロングコートダディ>インディアンス; ロングコートダディ>錦鯉); 1st 10 points (インディアンス>オズワルド; 錦鯉>オズワルド)
+final: votes {'インディアンス': 1, '錦鯉': 5, 'オズワルド': 1}; first-round-implied votes {'オズワルド': '11/2', '錦鯉': '1/2', 'インディアンス': '1'}; judges whose vote = their unique first-round favourite among finalists: 2, tied favourites: 1
+
+==================== 2022  acts=10 voters=7 K=3
+voters: 邦子, 大吉, 塙, 富澤, 志らく, 礼二, 松本
+official top-K: {さや香, ウエストランド, ロングコートダディ} | 1st: {さや香} | actual finalists: {さや香, ウエストランド, ロングコートダディ}
+Condorcet winner: ['さや香'] | weak CW: ['さや香'] | Condorcet loser: ['ダイヤモンド'] | Smith set: {さや香}
+Kemeny: min disagreement 53, #optimal orders 2, one optimal order: さや香 > ウエストランド > ロングコートダディ > 男性ブランコ > 真空ジェシカ > ヨネダ2000 > カベポスター > オズワルド > キュウ > ダイヤモンド
+  Kemeny top-K sets among optimal orders: ['{さや香, ウエストランド, ロングコートダディ}']; winners: ['{さや香}']
+  sum(公式,同点は審査員の対戦数)           top-K {さや香, ウエストランド, ロングコートダディ}                                    [同じ]  1位 {さや香} [同じ]
+  sum(同点処理なし)                  top-K {さや香, ウエストランド, ロングコートダディ}                                    [同じ]  1位 {さや香} [同じ]
+  Borda(同点は平均順位)               top-K {さや香, ウエストランド, ロングコートダディ}                                    [同じ]  1位 {さや香} [同じ]
+  順位和(同点は上の順位)                 top-K {さや香, ウエストランド, ロングコートダディ}                                    [同じ]  1位 {さや香} [同じ]
+  Copeland(引分け1/2)             top-K {さや香, ウエストランド, ロングコートダディ}                                    [同じ]  1位 {さや香} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {さや香, ウエストランド, ロングコートダディ}                                    [同じ]  1位 {さや香} [同じ]
+  最高最低除外の合計                    top-K {さや香, ウエストランド, ロングコートダディ}                                    [同じ]  1位 {さや香} [同じ]
+  z得点の合計                       top-K {さや香, ウエストランド, ロングコートダディ}                                    [同じ]  1位 {さや香} [同じ]
+  Kemeny                       top-K {さや香, ウエストランド, ロングコートダディ} [同じ] 1位 {さや香}
+Positional family: possible (co-)winners ['真空ジェシカ', 'オズワルド', 'ロングコートダディ', 'さや香', '男性ブランコ', 'ヨネダ2000', 'ウエストランド']; possible unique winners ['さや香']; possible top-K members (ties allowed) ['真空ジェシカ', 'オズワルド', 'ロングコートダディ', 'さや香', '男性ブランコ', 'ヨネダ2000', 'ウエストランド']; strictly ['真空ジェシカ', 'ロングコートダディ', 'さや香', '男性ブランコ', 'ヨネダ2000', 'ウエストランド']
+leave-one-out (top-K changes for): [] | 1st changes for: []
+single-judge manipulation within used range: 5/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 9 points (男性ブランコ>ウエストランド); 1st 7 points (ロングコートダディ>さや香)
+final: votes {'ウエストランド': 6, 'さや香': 1}; first-round-implied votes {'ロングコートダディ': '1', 'さや香': '5', 'ウエストランド': '1'}; judges whose vote = their unique first-round favourite among finalists: 2, tied favourites: 0
+
+==================== 2023  acts=10 voters=7 K=3
+voters: 邦子, 大吉, 富澤, 塙, ともこ, 礼二, 松本
+official top-K: {さや香, ヤーレンズ, 令和ロマン} | 1st: {さや香} | actual finalists: {さや香, ヤーレンズ, 令和ロマン}
+Condorcet winner: ['さや香'] | weak CW: ['さや香'] | Condorcet loser: ['くらげ'] | Smith set: {さや香}
+Kemeny: min disagreement 49, #optimal orders 2, one optimal order: さや香 > ヤーレンズ > 令和ロマン > マユリカ > 真空ジェシカ > カベポスター > モグライダー > ダンビラムーチョ > シシガシラ > くらげ
+  Kemeny top-K sets among optimal orders: ['{さや香, ヤーレンズ, 令和ロマン}']; winners: ['{さや香}']
+  sum(公式,同点は審査員の対戦数)           top-K {さや香, ヤーレンズ, 令和ロマン}                                          [同じ]  1位 {さや香} [同じ]
+  sum(同点処理なし)                  top-K {さや香, ヤーレンズ, 令和ロマン}                                          [同じ]  1位 {さや香} [同じ]
+  Borda(同点は平均順位)               top-K {さや香, ヤーレンズ, 令和ロマン}                                          [同じ]  1位 {ヤーレンズ} [異なる]
+  順位和(同点は上の順位)                 top-K {さや香, ヤーレンズ, 令和ロマン}                                          [同じ]  1位 {ヤーレンズ} [異なる]
+  Copeland(引分け1/2)             top-K {さや香, ヤーレンズ, 令和ロマン}                                          [同じ]  1位 {さや香} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {さや香, ヤーレンズ, 令和ロマン}                                          [同じ]  1位 {さや香} [同じ]
+  最高最低除外の合計                    top-K {さや香, ヤーレンズ, 令和ロマン}                                          [同じ]  1位 {さや香} [同じ]
+  z得点の合計                       top-K {さや香, ヤーレンズ, 令和ロマン}                                          [同じ]  1位 {さや香} [同じ]
+  Kemeny                       top-K {さや香, ヤーレンズ, 令和ロマン} [同じ] 1位 {さや香}
+Positional family: possible (co-)winners ['令和ロマン', 'さや香', 'マユリカ', 'ヤーレンズ', '真空ジェシカ']; possible unique winners ['さや香', 'ヤーレンズ']; possible top-K members (ties allowed) ['令和ロマン', 'さや香', 'マユリカ', 'ヤーレンズ', '真空ジェシカ']; strictly ['令和ロマン', 'さや香', 'ヤーレンズ', '真空ジェシカ']
+leave-one-out (top-K changes for): [] | 1st changes for: [J2, J6]
+single-judge manipulation within used range: 7/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 3 points (マユリカ>令和ロマン); 1st 3 points (ヤーレンズ>さや香)
+final: votes {'令和ロマン': 4, 'ヤーレンズ': 3}; first-round-implied votes {'さや香': '10/3', 'ヤーレンズ': '17/6', '令和ロマン': '5/6'}; judges whose vote = their unique first-round favourite among finalists: 1, tied favourites: 3
+
+==================== 2024  acts=10 voters=9 K=3
+voters: 大吉, 塙, 哲夫, 若林, 石田, 山内, 柴田, ともこ, 礼二
+official top-K: {バッテリィズ, 令和ロマン, 真空ジェシカ} | 1st: {バッテリィズ} | actual finalists: {バッテリィズ, 令和ロマン, 真空ジェシカ}
+Condorcet winner: ['バッテリィズ'] | weak CW: ['バッテリィズ'] | Condorcet loser: ['ママタルト'] | Smith set: {バッテリィズ}
+Kemeny: min disagreement 80, #optimal orders 3, one optimal order: バッテリィズ > 令和ロマン > 真空ジェシカ > エバース > ヤーレンズ > ダイタク > マユリカ > ジョックロック > トム・ブラウン > ママタルト
+  Kemeny top-K sets among optimal orders: ['{バッテリィズ, 令和ロマン, 真空ジェシカ}', '{エバース, バッテリィズ, 令和ロマン}']; winners: ['{バッテリィズ}']
+  sum(公式,同点は審査員の対戦数)           top-K {バッテリィズ, 令和ロマン, 真空ジェシカ}                                      [同じ]  1位 {バッテリィズ} [同じ]
+  sum(同点処理なし)                  top-K {バッテリィズ, 令和ロマン, 真空ジェシカ}                                      [同じ]  1位 {バッテリィズ} [同じ]
+  Borda(同点は平均順位)               top-K {バッテリィズ, 令和ロマン, 真空ジェシカ}                                      [同じ]  1位 {バッテリィズ} [同じ]
+  順位和(同点は上の順位)                 top-K {バッテリィズ, 令和ロマン, 真空ジェシカ}                                      [同じ]  1位 {バッテリィズ} [同じ]
+  Copeland(引分け1/2)             top-K {バッテリィズ, 令和ロマン, 真空ジェシカ}                                      [同じ]  1位 {バッテリィズ} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {バッテリィズ, 令和ロマン, 真空ジェシカ}                                      [同じ]  1位 {バッテリィズ} [同じ]
+  最高最低除外の合計                    top-K {バッテリィズ, 令和ロマン, 真空ジェシカ}                                      [同じ]  1位 {バッテリィズ} [同じ]
+  z得点の合計                       top-K {バッテリィズ, 令和ロマン, 真空ジェシカ}                                      [同じ]  1位 {バッテリィズ} [同じ]
+  Kemeny                       top-K {バッテリィズ, 令和ロマン, 真空ジェシカ} / {エバース, バッテリィズ, 令和ロマン} [最適順位により異なる] 1位 {バッテリィズ}
+Positional family: possible (co-)winners ['令和ロマン', 'ヤーレンズ', '真空ジェシカ', 'ダイタク', 'ジョックロック', 'バッテリィズ', 'エバース']; possible unique winners ['バッテリィズ']; possible top-K members (ties allowed) ['令和ロマン', 'ヤーレンズ', '真空ジェシカ', 'ダイタク', 'ジョックロック', 'バッテリィズ', 'エバース', 'トム・ブラウン']; strictly ['令和ロマン', '真空ジェシカ', 'バッテリィズ', 'エバース', 'トム・ブラウン']
+leave-one-out (top-K changes for): [J2, J3, J5, J6] | 1st changes for: []
+single-judge manipulation within used range: 9/9 voters can change top-K; within 0-100: 9/9
+margin of victory: top-K 1 points (エバース>真空ジェシカ); 1st 11 points (令和ロマン>バッテリィズ)
+final: votes {'真空ジェシカ': 1, '令和ロマン': 5, 'バッテリィズ': 3}; first-round-implied votes {'真空ジェシカ': '3', 'バッテリィズ': '11/2', '令和ロマン': '1/2'}; judges whose vote = their unique first-round favourite among finalists: 4, tied favourites: 1
+
+==================== 2025  acts=10 voters=9 K=3
+voters: 大吉, 駒場, 塙, 山内, 後藤, 哲夫, 柴田, ともこ, 礼二
+official top-K: {たくろう, エバース, ドンデコルテ} | 1st: {エバース} | actual finalists: {たくろう, エバース, ドンデコルテ}
+Condorcet winner: ['エバース'] | weak CW: ['エバース'] | Condorcet loser: なし | Smith set: {エバース}
+Kemeny: min disagreement 72, #optimal orders 9, one optimal order: エバース > たくろう > ヤーレンズ > ドンデコルテ > 豪快キャプテン > 真空ジェシカ > カナメストーン > ヨネダ2000 > めぞん > ママタルト
+  Kemeny top-K sets among optimal orders: ['{たくろう, エバース, ヤーレンズ}', '{たくろう, エバース, ドンデコルテ}']; winners: ['{エバース}']
+  sum(公式,同点は審査員の対戦数)           top-K {たくろう, エバース, ドンデコルテ}                                         [同じ]  1位 {エバース} [同じ]
+  sum(同点処理なし)                  top-K {たくろう, エバース, ドンデコルテ}                                         [同じ]  1位 {エバース} [同じ]
+  Borda(同点は平均順位)               top-K {たくろう, エバース, ドンデコルテ}                                         [同じ]  1位 {エバース} [同じ]
+  順位和(同点は上の順位)                 top-K {たくろう, エバース, 真空ジェシカ}                                         [異なる]  1位 {エバース} [同じ]
+  Copeland(引分け1/2)             top-K {たくろう, エバース, ドンデコルテ}                                         [同じ]  1位 {エバース} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {たくろう, エバース, ドンデコルテ}                                         [同じ]  1位 {エバース} [同じ]
+  最高最低除外の合計                    top-K {たくろう, エバース, ドンデコルテ}                                         [同じ]  1位 {エバース} [同じ]
+  z得点の合計                       top-K {たくろう, エバース, ドンデコルテ}                                         [同じ]  1位 {エバース} [同じ]
+  Kemeny                       top-K {たくろう, エバース, ヤーレンズ} / {たくろう, エバース, ドンデコルテ} [最適順位により異なる] 1位 {エバース}
+Positional family: possible (co-)winners ['カナメストーン', 'エバース', '真空ジェシカ', 'たくろう']; possible unique winners ['エバース', 'たくろう']; possible top-K members (ties allowed) ['ヤーレンズ', 'カナメストーン', 'エバース', '真空ジェシカ', 'たくろう', 'ドンデコルテ', '豪快キャプテン']; strictly ['ヤーレンズ', 'エバース', '真空ジェシカ', 'たくろう', 'ドンデコルテ', '豪快キャプテン']
+leave-one-out (top-K changes for): [J1, J2, J3, J5, J7] | 1st changes for: []
+single-judge manipulation within used range: 9/9 voters can change top-K; within 0-100: 9/9
+margin of victory: top-K 2 points (ヤーレンズ>ドンデコルテ; 真空ジェシカ>ドンデコルテ); 1st 9 points (たくろう>エバース)
+final: votes {'ドンデコルテ': 1, 'たくろう': 8}; first-round-implied votes {'エバース': '6', 'たくろう': '3'}; judges whose vote = their unique first-round favourite among finalists: 3, tied favourites: 0
+
+==================== 2001[special7]  acts=10 voters=7 K=2
+voters: きよし, 青島, 小朝, 石井, 鴻上, 松本, 紳助
+official top-K: {ますだおかだ, 中川家} | 1st: {中川家} | actual finalists: {ハリガネロック, 中川家}
+Condorcet winner: ['中川家'] | weak CW: ['中川家'] | Condorcet loser: なし | Smith set: {中川家}
+Kemeny: min disagreement 57, #optimal orders 4, one optimal order: 中川家 > ますだおかだ > ハリガネロック > アメリカザリガニ > 麒麟 > フットボールアワー > DonDokoDon > おぎやはぎ > キングコング > チュートリアル
+  Kemeny top-K sets among optimal orders: ['{ますだおかだ, 中川家}', '{ハリガネロック, 中川家}']; winners: ['{中川家}']
+  sum(公式,同点は審査員の対戦数)           top-K {ますだおかだ, 中川家}                                                [異なる]  1位 {中川家} [同じ]
+  sum(同点処理なし)                  top-K {ますだおかだ, 中川家}                                                [異なる]  1位 {中川家} [同じ]
+  Borda(同点は平均順位)               top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  順位和(同点は上の順位)                 top-K 確定{中川家} 候補{ますだおかだ, ハリガネロック, 中川家}                             [境界に同点]  1位 {中川家} [同じ]
+  Copeland(引分け1/2)             top-K 確定{中川家} 候補{ますだおかだ, ハリガネロック, 中川家}                             [境界に同点]  1位 {中川家} [同じ]
+  中央値(MJ, Balinski-Laraki)     top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  最高最低除外の合計                    top-K {ハリガネロック, 中川家}                                               [同じ]  1位 {中川家} [同じ]
+  z得点の合計                       top-K {ますだおかだ, 中川家}                                                [異なる]  1位 {中川家} [同じ]
+  Kemeny                       top-K {ますだおかだ, 中川家} / {ハリガネロック, 中川家} [最適順位により異なる] 1位 {中川家}
+Positional family: possible (co-)winners ['中川家', 'フットボールアワー', 'アメリカザリガニ', 'ますだおかだ', 'ハリガネロック']; possible unique winners ['中川家']; possible top-K members (ties allowed) ['中川家', 'フットボールアワー', 'アメリカザリガニ', 'ますだおかだ', 'ハリガネロック']; strictly ['中川家', 'アメリカザリガニ', 'ますだおかだ', 'ハリガネロック']
+leave-one-out (top-K changes for): 5 of the 7 judges (see leave_one_out.csv, labels S1..S7) | 1st changes for: []
+single-judge manipulation within used range: 7/7 voters can change top-K; within 0-100: 7/7
+margin of victory: top-K 0 points (ますだおかだ>ハリガネロック; アメリカザリガニ>ハリガネロック); 1st 21 points (ますだおかだ>中川家)

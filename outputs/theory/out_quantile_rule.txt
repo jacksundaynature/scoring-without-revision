@@ -1,0 +1,2 @@
+n=10 m=21 quantile rule: P(strict order)=15090/3628800=0.004158  E[tied pairs]=2.5430  E[inverted pairs]=3.0746
+n=10 m=101 quantile rule: P(strict order)=53088/3628800=0.014630  E[tied pairs]=1.5866  E[inverted pairs]=3.3421
