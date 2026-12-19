@@ -1,5 +1,7 @@
 # Scoring without revision: order-preserving integer labels for items arriving in random order
 
+2026-12-19 (version 1)
+
 > **Status.** Version 1, 2026-12-19. Written by AI systems (Anthropic Claude; refereed by OpenAI Codex, which also contributed Theorem 4′ and several proof repairs; see "Verification"). **No human has verified any proof or computation.** The only human contribution is the check of two column headers of the data against a broadcast recording (§8.5 (a)). Statements about novelty mean only that we found nothing equivalent in the literature we searched (listed in §9). Every result carries one of these labels:
 > **[proved]** a proof is given here;
 > **[Lean]** also machine-checked in Lean 4 / Mathlib, with no `sorry` and only the standard axioms `propext`, `Classical.choice`, `Quot.sound`;
@@ -109,7 +111,7 @@ This threshold is essentially folklore. Assadi, Balkanski and Paes Leme [ABP, §
 - ($\ge$) The midpoint strategy keeps every gap at $g+1\ge\lfloor (m+1)/2^k\rfloor$ after $k$ items.
 - In random order every relative-rank sequence has positive probability, which gives the consequence. $\square$
 
-*Formalisation* (`../lean/WorstCase.lean`). The game state is the multiset of gap sizes. `Win s (n+1)` says: for every gap size $g\in s$ chosen by the adversary there is $a<g$ with `Win (a ::ₘ (g-1-a) ::ₘ s.erase g) n`. Proved statements:
+*Formalisation* (`../../lean/WorstCase.lean`). The game state is the multiset of gap sizes. `Win s (n+1)` says: for every gap size $g\in s$ chosen by the adversary there is $a<g$ with `Win (a ::ₘ (g-1-a) ::ₘ s.erase g) n`. Proved statements:
 
 - `win_iff : Win s n ↔ ∀ g ∈ s, n ≤ Nat.log 2 (g+1)`
 - `worst_case : Win {m} n ↔ n ≤ Nat.log 2 (m+1)`
@@ -133,7 +135,7 @@ $$V(n,m)\le L(n,m)\le 1-\frac{2^n-1-m}{n!}.$$
 
 An earlier version of these notes omitted the zero-gap cases. The referee supplied them, and they were already present in the Lean proof. $\square$
 
-The hypothesis $m\ge1$ is needed: for $(n,m)=(2,0)$ and $(3,0)$ the right-hand side is negative. *Formalisation* (`../lean/UpperBound.lean`): `L` is defined by well-founded recursion into `ℚ`, and the proved statement is `L_upper : 1 ≤ m → L n m ≤ 1 - (2^n - 1 - m)/n!`. A sanity check `#eval` reproduces $L(4,7)=2/3$, $L(5,7)=1/3$, $L(4,5)=1/3$ and $L(6,7)=1/9$. The modelling step $V\le L$ (the probabilistic semantics of adaptive strategies) is not formalised.
+The hypothesis $m\ge1$ is needed: for $(n,m)=(2,0)$ and $(3,0)$ the right-hand side is negative. *Formalisation* (`../../lean/UpperBound.lean`): `L` is defined by well-founded recursion into `ℚ`, and the proved statement is `L_upper : 1 ≤ m → L n m ≤ 1 - (2^n - 1 - m)/n!`. A sanity check `#eval` reproduces $L(4,7)=2/3$, $L(5,7)=1/3$, $L(4,5)=1/3$ and $L(6,7)=1/9$. The modelling step $V\le L$ (the probabilistic semantics of adaptive strategies) is not formalised.
 
 ---
 
@@ -358,16 +360,16 @@ This section reports descriptive statistics from real scores. They are the quant
 
 In total there are 199 acts and 1,463 first-round score cells. In 2001 the official total also included three audience venues, each contributing a score from 0 to 100 (100 spectators with one point each). The tables in (b) and (c) exclude these three columns, leaving 151 judge-years and 1,433 judge cells. The data also contain the 446 final-round vote cells (one vote per judge per year).
 
-**Sources and cross-checking.** The primary source is the Japanese Wikipedia: the main article on the contest for 2001–2010, and one article per contest from 2015 on. Revision ids are recorded in `../data/sources.md`. The second source is the archive of the official contest website. For 2021 the official page shows scores only as images, so we used a news article that lists every judge's scores instead (ORICON NEWS, <https://www.oricon.co.jp/news/2218321/full/>). On the official pages for 2022–2025, judges' names are rendered from CSS sprite images, and we read these images by eye. We parsed both sources by program and compared them cell by cell.
+**Sources and cross-checking.** The primary source is the Japanese Wikipedia: the main article on the contest for 2001–2010, and one article per contest from 2015 on. Revision ids are recorded in `../../data/sources.md`. The second source is the archive of the official contest website. For 2021 the official page shows scores only as images, so we used a news article that lists every judge's scores instead (ORICON NEWS, <https://www.oricon.co.jp/news/2218321/full/>). On the official pages for 2022–2025, judges' names are rendered from CSS sprite images, and we read these images by eye. We parsed both sources by program and compared them cell by cell.
 
-- **Scores:** 1,443 cells compared, 36 disagreeing. All 36 come from two cases in which the score columns are identical but two adjacent column headers are swapped: 2001 (18 cells) and 2006 (18 cells). In both cases a broadcast recording was checked by a person for one act (19 December 2026): the seating order and the score shown match the Wikipedia assignment, so the official archive's headers are transposed. For 2006, two personal blog posts written on the day of the broadcast and the day after also agree with the Wikipedia assignment. The data use the Wikipedia assignment. In any case, none of the analyses below depend on which judge is which, except the judge-by-judge robustness lists in `../outputs/data/summary.md`.
+- **Scores:** 1,443 cells compared, 36 disagreeing. All 36 come from two cases in which the score columns are identical but two adjacent column headers are swapped: 2001 (18 cells) and 2006 (18 cells). In both cases a broadcast recording was checked by a person for one act (19 December 2026): the seating order and the score shown match the Wikipedia assignment, so the official archive's headers are transposed. For 2006, two personal blog posts written on the day of the broadcast and the day after also agree with the Wikipedia assignment. The data use the Wikipedia assignment. In any case, none of the analyses below depend on which judge is which, except the judge-by-judge robustness lists in `../../outputs/data/summary.md`.
 - **Totals:** for all 199 acts, the sum of judges' scores equals the published total in both sources.
 - **Final-round votes:** these agree judge by judge in every year. For 2021 the comparison rests on a single article (Owarai Natalie, <https://natalie.mu/owarai/news/458406>).
 - **Advancement:** the official rule reproduces the set of acts that advanced in all 21 years. The rule is: highest total wins; on equal totals, the act scored higher by more judges ranks higher.
 - **Weak points:** the 2021 final-round votes rest on one article, and the 2022–2025 judge names come from images read by eye.
 - **A non-independent repository:** the repository <https://github.com/shinjimatsumiya/m1-order-effect> (2017–2025) agrees in all 670 overlapping cells. It was itself transcribed from Wikipedia and the official site, so this is a transcription check, not an independent source. It carries no license, so we used it only for comparison.
 
-**Reproducibility.** `../scripts/data/run_all.sh` re-runs the whole chain from the saved raw files: parsing, cross-checking, consistency checks, analysis, summaries and independent re-computations. All rank comparisons use integer or rational arithmetic.
+**Reproducibility.** `../../scripts/data/run_all.sh` re-runs the whole chain from the saved raw files: parsing, cross-checking, consistency checks, analysis, summaries and independent re-computations. All rank comparisons use integer or rational arithmetic.
 
 #### (b) What the model takes as input
 
@@ -473,7 +475,7 @@ Cases where only some of several Kemeny-optimal orders differ (2002, 2017, 2020,
 
 **Margin of victory.** Measure a change in the scores by $\sum_{j,a}|s'_j(a)-s_j(a)|$. Then the minimal change that alters the top three is
 $$\min_{x\notin I,\;y\in I}\bigl(g_{xy}+\epsilon_{xy}\bigr),$$
-where $I$ is the official top three and $g_{xy}=T(y)-T(x)\ge0$ is the gap in totals. The correction is $\epsilon_{xy}=0$ if $g_{xy}$ unit changes can equalise the totals while making the tie-break favour $x$, and $\epsilon_{xy}=1$ otherwise. Whether $\epsilon_{xy}=0$ is decided by a dynamic program over judges. The minimum is 1 point in 2006 and 2024, and the maximum is 38 points (2007). The minimal change of the top act is 1 point in 2010. Proofs and the full lists are in `../outputs/data/methods.md` and `../outputs/data/summary.md`.
+where $I$ is the official top three and $g_{xy}=T(y)-T(x)\ge0$ is the gap in totals. The correction is $\epsilon_{xy}=0$ if $g_{xy}$ unit changes can equalise the totals while making the tie-break favour $x$, and $\epsilon_{xy}=1$ otherwise. Whether $\epsilon_{xy}=0$ is decided by a dynamic program over judges. The minimum is 1 point in 2006 and 2024, and the maximum is 38 points (2007). The minimal change of the top act is 1 point in 2010. Proofs and the full lists are in `../../outputs/data/methods.md` and `../../outputs/data/summary.md`.
 
 #### Related work on these data
 
@@ -486,7 +488,7 @@ The repository <https://github.com/shinjimatsumiya/m1-order-effect> uses the 201
 
 In the literature we searched we found no application of Borda, Copeland, Kemeny, Condorcet, majority judgment, the positional family or margin-of-victory computations to M-1 scores, nor a comparison of judges' used ranges with an online-labelling bound.
 
-*Program outputs used in this section:* `out/desc_summary.md`, `out/desc_judge_year.csv`, `out/desc_position.csv` (scripts/descriptive.py); `../outputs/data/summary.md`, `out/rules.csv`, `out/condorcet.csv`, `out/margin.csv`, `../outputs/data/methods.md` (scripts/analyze.py, scripts/summarize.py); `../data/sources.md`, `out/crosscheck.txt` (scripts/crosscheck.py).
+*Program outputs used in this section:* `out/desc_summary.md`, `out/desc_judge_year.csv`, `out/desc_position.csv` (scripts/descriptive.py); `../../outputs/data/summary.md`, `out/rules.csv`, `out/condorcet.csv`, `out/margin.csv`, `../../outputs/data/methods.md` (scripts/analyze.py, scripts/summarize.py); `../../data/sources.md`, `out/crosscheck.txt` (scripts/crosscheck.py).
 
 ---
 
@@ -548,7 +550,7 @@ This does not establish novelty.
 
 ## Reproducibility
 
-The computations of §§2–8.4 use the Python scripts in `../scripts/theory/`; those of §8.5 use `../scripts/data/` on the files in `../data/` (outputs in `../outputs/`). Rational arithmetic is exact, except in the noisy simulations of §8, which use floating-point random numbers.
+The computations of §§2–8.4 use the Python scripts in `../../scripts/theory/`; those of §8.5 use `../../scripts/data/` on the files in `../../data/` (outputs in `../../outputs/`). Rational arithmetic is exact, except in the noisy simulations of §8, which use floating-point random numbers.
 
 | Script | Computes |
 |---|---|
@@ -564,4 +566,4 @@ The computations of §§2–8.4 use the Python scripts in `../scripts/theory/`; 
 | `dyadic_test.py` | the inequalities (C1)/(C2) |
 | `audit_codex_h3.py` | our audit of Theorem 4′ and of the referee's counterexample |
 
-Lean files are in `../lean/`. The referee's report is `../reviews/ANS-282-codex-sequential-scoring.md`.
+Lean files are in `../../lean/`. The referee's report is `../../reviews/ANS-282-codex-sequential-scoring.md`.

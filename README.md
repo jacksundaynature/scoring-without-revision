@@ -2,7 +2,7 @@
 
 A judge sees *n* performances one at a time, in random order, and must give each an integer score from a scale of *m* values right away; a score can never be changed. How should the judge score so that the final scores reproduce the true order, with no ties and no inversions? This repository contains a research report on that question, with machine-checked proofs of two of its theorems, the programs behind every number, and descriptive statistics of the scores of a real contest (the first round of the finals of the M-1 Grand Prix, 2001–2025).
 
-**Read the paper:** [paper/paper.md](paper/paper.md) (version 1, 2026-12-19; GitHub-flavoured Markdown with MathJax).
+**Read the paper:** [papers/sequential-scoring/paper.md](papers/sequential-scoring/paper.md) (version 1, 2026-12-19; GitHub-flavoured Markdown with MathJax).
 
 ## Status
 
@@ -23,7 +23,7 @@ The closest prior work is Assadi, Balkanski and Paes Leme, *Secretary Ranking wi
 
 ## Contents
 
-- `paper/paper.md` — the paper.
+- `papers/sequential-scoring/paper.md` — the paper.
 - `lean/` — Lean 4 / Mathlib files (`WorstCase.lean`, `UpperBound.lean`, `CheckValues.lean`). They were compiled with `lake env lean <file>` inside a project that depends on Mathlib (Lean 4 v4.33.1); no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`.
 - `scripts/theory/`, `outputs/theory/` — programs and outputs for Sections 2–8 (standard-library Python, exact rational arithmetic, except the simulation).
 - `data/` — the scores: `m1_scores.csv` (year, running position, act, judge, score), `m1_final.csv`, `m1_acts.csv`, `m1_judges.csv`, with `sources.md` (sources and cross-checks, in Japanese) and `rules.md` (contest rules by year, in Japanese).
@@ -38,7 +38,7 @@ The data files name acts and judges, as the sources do. In the derived tables th
 
 ## How to cite
 
-AI-produced research report, not peer reviewed: *Scoring without revision: order-preserving integer labels for items arriving in random order*, version 1, 2026-12-19, repository `jacksundaynature/scoring-without-revision`, file `paper/paper.md`, with the commit hash of the version you read.
+AI-produced research report, not peer reviewed: *Scoring without revision: order-preserving integer labels for items arriving in random order*, version 1, 2026-12-19, repository `jacksundaynature/scoring-without-revision`, file `papers/sequential-scoring/paper.md`, with the commit hash of the version you read.
 
 ## Licence
 
