@@ -1,0 +1,11 @@
+| dropped from stage 1 | top-k log loss | diff vs uniform ± SE | top-k Brier | win log loss |
+|---|---|---|---|---|
+| none (main model) | 0.5647 | -0.0543 ± 0.0235 | 0.1904 | 2.3053 |
+| log1p(prior finals) | 0.5608 | -0.0582 ± 0.0232 | 0.1885 | 2.2917 |
+| finalist previous edition | 0.5681 | -0.0510 ± 0.0223 | 0.1924 | 2.2973 |
+| reached final three before | 0.5649 | -0.0541 ± 0.0229 | 0.1906 | 2.3141 |
+| log1p(prior finals), finalist previous edition, reached final three before | 0.5880 | -0.0311 ± 0.0192 | 0.2004 | 2.3158 |
+| repechage, repechage x drawn era | 0.5834 | -0.0357 ± 0.0215 | 0.1981 | 2.3327 |
+| repechage x drawn era | 0.5887 | -0.0303 ± 0.0216 | 0.2005 | 2.3428 |
+| position 1-3 | 0.5811 | -0.0379 ± 0.0186 | 0.1977 | 2.2892 |
+| repechage, repechage x drawn era, position 1-3 | 0.6069 | -0.0121 ± 0.0162 | 0.2087 | 2.3232 |

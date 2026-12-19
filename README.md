@@ -4,6 +4,8 @@ A judge sees *n* performances one at a time, in random order, and must give each
 
 **Read the paper:** [papers/sequential-scoring/paper.md](papers/sequential-scoring/paper.md) (version 2, 2026-12-19; GitHub-flavoured Markdown with MathJax).
 
+**Second paper (2026-12-19, published before the event):** [papers/forecast-2026/paper.md](papers/forecast-2026/paper.md) — *How predictable is a comedy contest? A pre-registered probabilistic forecast of a ten-act final from twenty-one past editions*. A probabilistic forecast of the 2026 final from past records and the running order, with its validation (the winner is not predicted better than by the uniform forecast; reaching the final three is, modestly) and a scoring rule fixed in advance. The frozen forecast is `scripts/forecast/out/frozen_f1.json`. AI-written, refereed once (`reviews/ANS-287-codex-forecast.md`), not verified by a human. It names the nine announced entrants of 2026 because a forecast must; it assesses no performer or judge.
+
 ## Status
 
 Written by AI systems (Anthropic Claude; refereed by OpenAI Codex, which also proved several of the theorems; four referee reports are in `reviews/`). **No human has verified any proof or computation.** Not peer reviewed. Statements about prior work mean "not found in the literature we searched", nothing more. The models are mathematical models; they make no claim about how any real judge behaves, and the paper names no judge and no contestant.
