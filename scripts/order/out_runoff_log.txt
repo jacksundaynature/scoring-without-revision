@@ -1,0 +1,21 @@
+J=7 | N | R1: T exact 0.5272, s34 0.0000; elapsed 7s
+J=7 | N | R3 base: T exact 0.5249, s34 0.0778; elapsed 15s
+J=7 | N | R1 + step 1.5: T exact 0.3890, s34 0.1900; elapsed 22s
+J=7 | N | R3 theta=0.5 + step 2: T exact 0.4468, s34 0.2265; elapsed 30s
+J=7 | N | HEAP-b: T exact 0.4646, s34 0.2205; elapsed 38s
+J=7 | A | R1: T exact 0.5261, s34 0.0876; elapsed 45s
+J=7 | A | R3 base: T exact 0.5246, s34 0.1030; elapsed 53s
+J=7 | A | R1 + step 1.5: T exact 0.3883, s34 0.2337; elapsed 61s
+J=7 | A | R3 theta=0.5 + step 2: T exact 0.4479, s34 0.2453; elapsed 69s
+J=7 | A | HEAP-b: T exact 0.4646, s34 0.2205; elapsed 77s
+J=9 | N | R1: T exact 0.5704, s34 0.0000; elapsed 85s
+J=9 | N | R3 base: T exact 0.5686, s34 0.0738; elapsed 94s
+J=9 | N | R1 + step 1.5: T exact 0.4069, s34 0.1913; elapsed 102s
+J=9 | N | R3 theta=0.5 + step 2: T exact 0.4749, s34 0.2277; elapsed 111s
+J=9 | N | HEAP-b: T exact 0.5009, s34 0.2210; elapsed 120s
+J=9 | A | R1: T exact 0.5699, s34 0.0809; elapsed 129s
+J=9 | A | R3 base: T exact 0.5675, s34 0.0954; elapsed 138s
+J=9 | A | R1 + step 1.5: T exact 0.4065, s34 0.2329; elapsed 146s
+J=9 | A | R3 theta=0.5 + step 2: T exact 0.4762, s34 0.2440; elapsed 155s
+J=9 | A | HEAP-b: T exact 0.5009, s34 0.2210; elapsed 165s
+N = 100000 contests per configuration, seed 2851501; elapsed 165s

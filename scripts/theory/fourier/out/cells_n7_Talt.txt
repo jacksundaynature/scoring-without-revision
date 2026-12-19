@@ -1,0 +1,19 @@
+# cells v2: n=7 field Talt, types [0, 1, 0, 1, 0, 1, 0], 500 draws per order per replicate, 4 replicates, seed 20261240
+# second-order cell mass = sum over cells of R^2, estimated without bias by averaging R_r * R_t over replicate pairs r<t;
+# pooled over ALL acts without selection; adjacent share = adjacent mass / all mass; SE by delete-one-replicate jackknife
+# (the ratio is recomputed in each deletion).  The share is a descriptive conditional-cell quantity, not a Plancherel allocation.
+# baseline: adjacent ordered position pairs 12/42 = 0.2857
+| mechanism | pairs | mass (sum over acts) | adjacent share | SE | ratio to baseline |
+|---|---|---|---|---|---|
+| R3 | containing the act | 8.3662e-04 | 0.545 | 0.017 | 1.91 |
+| R3 | two other acts | 8.5906e-04 | 0.585 | 0.011 | 2.05 |
+| P | containing the act | 1.8541e-02 | 0.678 | 0.002 | 2.37 |
+| P | two other acts | 1.3172e-02 | 0.688 | 0.003 | 2.41 |
+| C | containing the act | 1.3592e+00 | 0.672 | 0.000 | 2.35 |
+| C | two other acts | 2.4306e+00 | 0.669 | 0.000 | 2.34 |
+| F | containing the act | 7.0635e-01 | 0.877 | 0.000 | 3.07 |
+| F | two other acts | 8.9845e-01 | 0.849 | 0.000 | 2.97 |
+| V | containing the act | 4.8285e-01 | 0.896 | 0.000 | 3.14 |
+| V | two other acts | 7.0485e-01 | 0.847 | 0.000 | 2.97 |
+| Vpm | containing the act | 3.8014e-01 | 0.817 | 0.001 | 2.86 |
+| Vpm | two other acts | 4.7751e-01 | 0.768 | 0.001 | 2.69 |

@@ -1,0 +1,198 @@
+J0=7 balanced r=2: near-bal., pair concurrence 0..1
+J0=7 balanced r=5: near-bal., pair concurrence 3..4
+J0=7 balanced r=7: near-bal., pair concurrence 4..5
+J0=7 | R1 | complete r=10: best raw exact 0.5299; elapsed 4s
+J0=7 | R1 | single r=1: best raw exact 0.4738; elapsed 4s
+J0=7 | R1 | balanced r=2: best raw exact 0.4807; elapsed 6s
+J0=7 | R1 | random r=2: best raw exact 0.4861; elapsed 8s
+J0=7 | R1 | blocks r=2: best raw exact 0.4872; elapsed 10s
+J0=7 | R1 | balanced r=5: best LS exact 0.5071; elapsed 12s
+J0=7 | R1 | random r=5: best LS exact 0.5053; elapsed 14s
+J0=7 | R1 | blocks r=5: best raw exact 0.5008; elapsed 16s
+J0=7 | R1 | balanced r=7: best LS exact 0.5224; elapsed 19s
+J0=7 | R1 | random r=7: best LS exact 0.5225; elapsed 21s
+J0=7 | R1 | windows r=7: best LS exact 0.5177; elapsed 23s
+J0=7 | R3 base | complete r=10: best raw exact 0.5289; elapsed 26s
+J0=7 | R3 base | single r=1: best raw exact 0.4738; elapsed 26s
+J0=7 | R3 base | balanced r=2: best raw exact 0.4808; elapsed 28s
+J0=7 | R3 base | random r=2: best raw exact 0.4857; elapsed 30s
+J0=7 | R3 base | blocks r=2: best raw exact 0.4861; elapsed 32s
+J0=7 | R3 base | balanced r=5: best LS exact 0.5072; elapsed 34s
+J0=7 | R3 base | random r=5: best LS exact 0.5044; elapsed 36s
+J0=7 | R3 base | blocks r=5: best raw exact 0.5015; elapsed 39s
+J0=7 | R3 base | balanced r=7: best LS exact 0.5189; elapsed 41s
+J0=7 | R3 base | random r=7: best LS exact 0.5217; elapsed 44s
+J0=7 | R3 base | windows r=7: best LS exact 0.5183; elapsed 46s
+J0=7 | R1 + own step 1.5 | complete r=10: best raw exact 0.3930; elapsed 48s
+J0=7 | R1 + own step 1.5 | single r=1: best raw exact 0.4729; elapsed 49s
+J0=7 | R1 + own step 1.5 | balanced r=2: best raw exact 0.4833; elapsed 51s
+J0=7 | R1 + own step 1.5 | random r=2: best raw exact 0.4865; elapsed 53s
+J0=7 | R1 + own step 1.5 | blocks r=2: best raw exact 0.4865; elapsed 54s
+J0=7 | R1 + own step 1.5 | balanced r=5: best raw exact 0.3817; elapsed 57s
+J0=7 | R1 + own step 1.5 | random r=5: best raw exact 0.3822; elapsed 59s
+J0=7 | R1 + own step 1.5 | blocks r=5: best raw exact 0.3386; elapsed 61s
+J0=7 | R1 + own step 1.5 | balanced r=7: best raw exact 0.3740; elapsed 64s
+J0=7 | R1 + own step 1.5 | random r=7: best raw exact 0.3759; elapsed 66s
+J0=7 | R1 + own step 1.5 | windows r=7: best raw exact 0.3954; elapsed 68s
+J0=7 | R1 + contest step 1.5 | complete r=10: best raw exact 0.3930; elapsed 71s
+J0=7 | R1 + contest step 1.5 | single r=1: best raw exact 0.3621; elapsed 71s
+J0=7 | R1 + contest step 1.5 | balanced r=2: best raw exact 0.3689; elapsed 73s
+J0=7 | R1 + contest step 1.5 | random r=2: best raw exact 0.3678; elapsed 75s
+J0=7 | R1 + contest step 1.5 | blocks r=2: best LS exact 0.3775; elapsed 77s
+J0=7 | R1 + contest step 1.5 | balanced r=5: best LS exact 0.3819; elapsed 79s
+J0=7 | R1 + contest step 1.5 | random r=5: best LS exact 0.3821; elapsed 81s
+J0=7 | R1 + contest step 1.5 | blocks r=5: best LS exact 0.3904; elapsed 83s
+J0=7 | R1 + contest step 1.5 | balanced r=7: best LS exact 0.3850; elapsed 86s
+J0=7 | R1 + contest step 1.5 | random r=7: best LS exact 0.3897; elapsed 88s
+J0=7 | R1 + contest step 1.5 | windows r=7: best centred exact 0.3968; elapsed 90s
+J0=7 | R3 th.5 + own step 2 | complete r=10: best Borda exact 0.5091; elapsed 93s
+J0=7 | R3 th.5 + own step 2 | single r=1: best raw exact 0.4750; elapsed 93s
+J0=7 | R3 th.5 + own step 2 | balanced r=2: best raw exact 0.4842; elapsed 95s
+J0=7 | R3 th.5 + own step 2 | random r=2: best raw exact 0.4893; elapsed 97s
+J0=7 | R3 th.5 + own step 2 | blocks r=2: best raw exact 0.4874; elapsed 99s
+J0=7 | R3 th.5 + own step 2 | balanced r=5: best BT exact 0.4764; elapsed 101s
+J0=7 | R3 th.5 + own step 2 | random r=5: best BT exact 0.4728; elapsed 103s
+J0=7 | R3 th.5 + own step 2 | blocks r=5: best raw exact 0.4117; elapsed 106s
+J0=7 | R3 th.5 + own step 2 | balanced r=7: best BT exact 0.4918; elapsed 108s
+J0=7 | R3 th.5 + own step 2 | random r=7: best BT exact 0.4926; elapsed 111s
+J0=7 | R3 th.5 + own step 2 | windows r=7: best BT exact 0.4917; elapsed 113s
+J0=7 | R3 th.5 + contest step 2 | complete r=10: best Borda exact 0.5091; elapsed 116s
+J0=7 | R3 th.5 + contest step 2 | single r=1: best raw exact 0.3120; elapsed 116s
+J0=7 | R3 th.5 + contest step 2 | balanced r=2: best BT exact 0.3346; elapsed 118s
+J0=7 | R3 th.5 + contest step 2 | random r=2: best raw exact 0.3285; elapsed 120s
+J0=7 | R3 th.5 + contest step 2 | blocks r=2: best LS exact 0.3338; elapsed 121s
+J0=7 | R3 th.5 + contest step 2 | balanced r=5: best BT exact 0.4698; elapsed 124s
+J0=7 | R3 th.5 + contest step 2 | random r=5: best BT exact 0.4656; elapsed 126s
+J0=7 | R3 th.5 + contest step 2 | blocks r=5: best LS exact 0.3923; elapsed 128s
+J0=7 | R3 th.5 + contest step 2 | balanced r=7: best BT exact 0.4890; elapsed 131s
+J0=7 | R3 th.5 + contest step 2 | random r=7: best BT exact 0.4883; elapsed 133s
+J0=7 | R3 th.5 + contest step 2 | windows r=7: best BT exact 0.4904; elapsed 136s
+J0=7 | HEAP-b | complete r=10: best Borda exact 0.5117; elapsed 138s
+J0=7 | HEAP-b | single r=1: best raw exact 0.0083; elapsed 138s
+J0=7 | HEAP-b | balanced r=2: best BT exact 0.3104; elapsed 140s
+J0=7 | HEAP-b | random r=2: best BT exact 0.2913; elapsed 142s
+J0=7 | HEAP-b | blocks r=2: best Borda exact 0.1532; elapsed 144s
+J0=7 | HEAP-b | balanced r=5: best BT exact 0.4693; elapsed 146s
+J0=7 | HEAP-b | random r=5: best BT exact 0.4667; elapsed 149s
+J0=7 | HEAP-b | blocks r=5: best Borda exact 0.3761; elapsed 151s
+J0=7 | HEAP-b | balanced r=7: best BT exact 0.4918; elapsed 154s
+J0=7 | HEAP-b | random r=7: best BT exact 0.4953; elapsed 156s
+J0=7 | HEAP-b | windows r=7: best BT exact 0.4909; elapsed 158s
+J0=9 balanced r=2: BIBD, pair concurrence 1..1
+J0=9 balanced r=3: BIBD, pair concurrence 2..2
+J0=9 balanced r=5: BIBD, pair concurrence 4..4
+J0=9 balanced r=6: BIBD, pair concurrence 5..5
+J0=9 balanced r=9: BIBD, pair concurrence 8..8
+J0=9 | R1 | complete r=10: best raw exact 0.5714; elapsed 163s
+J0=9 | R1 | single r=1: best raw exact 0.5225; elapsed 163s
+J0=9 | R1 | balanced r=2: best raw exact 0.5281; elapsed 165s
+J0=9 | R1 | random r=2: best raw exact 0.5258; elapsed 167s
+J0=9 | R1 | blocks r=2: best raw exact 0.5301; elapsed 169s
+J0=9 | R1 | balanced r=3: best raw exact 0.5318; elapsed 172s
+J0=9 | R1 | random r=3: best raw exact 0.5288; elapsed 174s
+J0=9 | R1 | windows r=3: best raw exact 0.5346; elapsed 176s
+J0=9 | R1 | balanced r=5: best centred exact 0.5515; elapsed 179s
+J0=9 | R1 | random r=5: best LS exact 0.5470; elapsed 181s
+J0=9 | R1 | blocks r=5: best raw exact 0.5446; elapsed 184s
+J0=9 | R1 | balanced r=6: best centred exact 0.5565; elapsed 186s
+J0=9 | R1 | random r=6: best LS exact 0.5606; elapsed 189s
+J0=9 | R1 | balanced r=9: best centred exact 0.5725; elapsed 192s
+J0=9 | R1 | random r=9: best centred exact 0.5726; elapsed 194s
+J0=9 | R1 | windows r=9: best centred exact 0.5705; elapsed 197s
+J0=9 | R3 base | complete r=10: best raw exact 0.5708; elapsed 200s
+J0=9 | R3 base | single r=1: best raw exact 0.5225; elapsed 200s
+J0=9 | R3 base | balanced r=2: best raw exact 0.5292; elapsed 203s
+J0=9 | R3 base | random r=2: best raw exact 0.5259; elapsed 205s
+J0=9 | R3 base | blocks r=2: best raw exact 0.5303; elapsed 207s
+J0=9 | R3 base | balanced r=3: best raw exact 0.5288; elapsed 209s
+J0=9 | R3 base | random r=3: best raw exact 0.5297; elapsed 211s
+J0=9 | R3 base | windows r=3: best raw exact 0.5343; elapsed 214s
+J0=9 | R3 base | balanced r=5: best centred exact 0.5497; elapsed 216s
+J0=9 | R3 base | random r=5: best LS exact 0.5466; elapsed 219s
+J0=9 | R3 base | blocks r=5: best raw exact 0.5426; elapsed 221s
+J0=9 | R3 base | balanced r=6: best centred exact 0.5562; elapsed 224s
+J0=9 | R3 base | random r=6: best LS exact 0.5603; elapsed 226s
+J0=9 | R3 base | balanced r=9: best centred exact 0.5695; elapsed 229s
+J0=9 | R3 base | random r=9: best centred exact 0.5690; elapsed 232s
+J0=9 | R3 base | windows r=9: best centred exact 0.5675; elapsed 235s
+J0=9 | R1 + own step 1.5 | complete r=10: best raw exact 0.4132; elapsed 238s
+J0=9 | R1 + own step 1.5 | single r=1: best raw exact 0.5224; elapsed 238s
+J0=9 | R1 + own step 1.5 | balanced r=2: best raw exact 0.5278; elapsed 240s
+J0=9 | R1 + own step 1.5 | random r=2: best raw exact 0.5290; elapsed 242s
+J0=9 | R1 + own step 1.5 | blocks r=2: best raw exact 0.5294; elapsed 245s
+J0=9 | R1 + own step 1.5 | balanced r=3: best raw exact 0.5337; elapsed 247s
+J0=9 | R1 + own step 1.5 | random r=3: best raw exact 0.5307; elapsed 249s
+J0=9 | R1 + own step 1.5 | windows r=3: best raw exact 0.5368; elapsed 251s
+J0=9 | R1 + own step 1.5 | balanced r=5: best raw exact 0.4038; elapsed 254s
+J0=9 | R1 + own step 1.5 | random r=5: best raw exact 0.4014; elapsed 256s
+J0=9 | R1 + own step 1.5 | blocks r=5: best raw exact 0.3559; elapsed 259s
+J0=9 | R1 + own step 1.5 | balanced r=6: best raw exact 0.3953; elapsed 261s
+J0=9 | R1 + own step 1.5 | random r=6: best raw exact 0.3972; elapsed 264s
+J0=9 | R1 + own step 1.5 | balanced r=9: best raw exact 0.4091; elapsed 267s
+J0=9 | R1 + own step 1.5 | random r=9: best raw exact 0.4119; elapsed 270s
+J0=9 | R1 + own step 1.5 | windows r=9: best raw exact 0.4106; elapsed 273s
+J0=9 | R1 + contest step 1.5 | complete r=10: best raw exact 0.4132; elapsed 276s
+J0=9 | R1 + contest step 1.5 | single r=1: best raw exact 0.3877; elapsed 276s
+J0=9 | R1 + contest step 1.5 | balanced r=2: best raw exact 0.3907; elapsed 278s
+J0=9 | R1 + contest step 1.5 | random r=2: best raw exact 0.3898; elapsed 280s
+J0=9 | R1 + contest step 1.5 | blocks r=2: best LS exact 0.3972; elapsed 282s
+J0=9 | R1 + contest step 1.5 | balanced r=3: best raw exact 0.3926; elapsed 284s
+J0=9 | R1 + contest step 1.5 | random r=3: best raw exact 0.3911; elapsed 287s
+J0=9 | R1 + contest step 1.5 | windows r=3: best raw exact 0.3923; elapsed 289s
+J0=9 | R1 + contest step 1.5 | balanced r=5: best centred exact 0.4029; elapsed 291s
+J0=9 | R1 + contest step 1.5 | random r=5: best LS exact 0.4004; elapsed 294s
+J0=9 | R1 + contest step 1.5 | blocks r=5: best LS exact 0.4116; elapsed 296s
+J0=9 | R1 + contest step 1.5 | balanced r=6: best centred exact 0.4062; elapsed 299s
+J0=9 | R1 + contest step 1.5 | random r=6: best LS exact 0.4073; elapsed 302s
+J0=9 | R1 + contest step 1.5 | balanced r=9: best centred exact 0.4089; elapsed 304s
+J0=9 | R1 + contest step 1.5 | random r=9: best centred exact 0.4115; elapsed 307s
+J0=9 | R1 + contest step 1.5 | windows r=9: best centred exact 0.4118; elapsed 310s
+J0=9 | R3 th.5 + own step 2 | complete r=10: best Borda exact 0.5472; elapsed 313s
+J0=9 | R3 th.5 + own step 2 | single r=1: best raw exact 0.5251; elapsed 313s
+J0=9 | R3 th.5 + own step 2 | balanced r=2: best raw exact 0.5278; elapsed 315s
+J0=9 | R3 th.5 + own step 2 | random r=2: best raw exact 0.5269; elapsed 317s
+J0=9 | R3 th.5 + own step 2 | blocks r=2: best raw exact 0.5288; elapsed 320s
+J0=9 | R3 th.5 + own step 2 | balanced r=3: best raw exact 0.5323; elapsed 322s
+J0=9 | R3 th.5 + own step 2 | random r=3: best raw exact 0.5305; elapsed 324s
+J0=9 | R3 th.5 + own step 2 | windows r=3: best raw exact 0.5377; elapsed 326s
+J0=9 | R3 th.5 + own step 2 | balanced r=5: best Borda exact 0.5114; elapsed 329s
+J0=9 | R3 th.5 + own step 2 | random r=5: best BT exact 0.5092; elapsed 332s
+J0=9 | R3 th.5 + own step 2 | blocks r=5: best raw exact 0.4353; elapsed 334s
+J0=9 | R3 th.5 + own step 2 | balanced r=6: best Borda exact 0.5214; elapsed 337s
+J0=9 | R3 th.5 + own step 2 | random r=6: best BT exact 0.5275; elapsed 339s
+J0=9 | R3 th.5 + own step 2 | balanced r=9: best Borda exact 0.5414; elapsed 342s
+J0=9 | R3 th.5 + own step 2 | random r=9: best Borda exact 0.5420; elapsed 345s
+J0=9 | R3 th.5 + own step 2 | windows r=9: best Borda exact 0.5436; elapsed 348s
+J0=9 | R3 th.5 + contest step 2 | complete r=10: best Borda exact 0.5472; elapsed 351s
+J0=9 | R3 th.5 + contest step 2 | single r=1: best raw exact 0.3296; elapsed 351s
+J0=9 | R3 th.5 + contest step 2 | balanced r=2: best Borda exact 0.3784; elapsed 353s
+J0=9 | R3 th.5 + contest step 2 | random r=2: best BT exact 0.3672; elapsed 355s
+J0=9 | R3 th.5 + contest step 2 | blocks r=2: best LS exact 0.3488; elapsed 357s
+J0=9 | R3 th.5 + contest step 2 | balanced r=3: best Borda exact 0.4527; elapsed 359s
+J0=9 | R3 th.5 + contest step 2 | random r=3: best BT exact 0.4482; elapsed 362s
+J0=9 | R3 th.5 + contest step 2 | windows r=3: best BT exact 0.4026; elapsed 364s
+J0=9 | R3 th.5 + contest step 2 | balanced r=5: best Borda exact 0.5022; elapsed 366s
+J0=9 | R3 th.5 + contest step 2 | random r=5: best BT exact 0.5005; elapsed 369s
+J0=9 | R3 th.5 + contest step 2 | blocks r=5: best LS exact 0.4037; elapsed 371s
+J0=9 | R3 th.5 + contest step 2 | balanced r=6: best Borda exact 0.5158; elapsed 374s
+J0=9 | R3 th.5 + contest step 2 | random r=6: best BT exact 0.5187; elapsed 376s
+J0=9 | R3 th.5 + contest step 2 | balanced r=9: best Borda exact 0.5389; elapsed 379s
+J0=9 | R3 th.5 + contest step 2 | random r=9: best Borda exact 0.5407; elapsed 382s
+J0=9 | R3 th.5 + contest step 2 | windows r=9: best Borda exact 0.5412; elapsed 385s
+J0=9 | HEAP-b | complete r=10: best Borda exact 0.5522; elapsed 388s
+J0=9 | HEAP-b | single r=1: best raw exact 0.0083; elapsed 388s
+J0=9 | HEAP-b | balanced r=2: best Borda exact 0.3497; elapsed 390s
+J0=9 | HEAP-b | random r=2: best BT exact 0.3379; elapsed 392s
+J0=9 | HEAP-b | blocks r=2: best Borda exact 0.1639; elapsed 394s
+J0=9 | HEAP-b | balanced r=3: best Borda exact 0.4411; elapsed 397s
+J0=9 | HEAP-b | random r=3: best BT exact 0.4383; elapsed 399s
+J0=9 | HEAP-b | windows r=3: best BT exact 0.3845; elapsed 401s
+J0=9 | HEAP-b | balanced r=5: best Borda exact 0.5084; elapsed 404s
+J0=9 | HEAP-b | random r=5: best BT exact 0.5084; elapsed 406s
+J0=9 | HEAP-b | blocks r=5: best Borda exact 0.3989; elapsed 409s
+J0=9 | HEAP-b | balanced r=6: best Borda exact 0.5256; elapsed 411s
+J0=9 | HEAP-b | random r=6: best BT exact 0.5299; elapsed 414s
+J0=9 | HEAP-b | balanced r=9: best Borda exact 0.5467; elapsed 417s
+J0=9 | HEAP-b | random r=9: best Borda exact 0.5464; elapsed 420s
+J0=9 | HEAP-b | windows r=9: best Borda exact 0.5478; elapsed 423s
+N = 40000 contests per cell, seed 2851601; elapsed 423s

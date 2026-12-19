@@ -1,0 +1,12 @@
+n=5 alpha=(3, 2): faces=10 (formula 10), components=10, sizes={12} (formula 12), labels leaving faces=[3] (block boundaries [3]), boundary fraction=0.250000 (formula 0.250000)
+   quotient: 30 adjacent face pairs (Johnson J(5,3) has 30), all differ by one exchange: True; edges per pair = {2} (formula 2)
+n=6 alpha=(3, 3): faces=20 (formula 20), components=20, sizes={36} (formula 36), labels leaving faces=[3] (block boundaries [3]), boundary fraction=0.200000 (formula 0.200000)
+   quotient: 90 adjacent face pairs (Johnson J(6,3) has 90), all differ by one exchange: True; edges per pair = {4} (formula 4)
+n=7 alpha=(3, 4): faces=35 (formula 35), components=35, sizes={144} (formula 144), labels leaving faces=[3] (block boundaries [3]), boundary fraction=0.166667 (formula 0.166667)
+   quotient: 210 adjacent face pairs (Johnson J(7,3) has 210), all differ by one exchange: True; edges per pair = {12} (formula 12)
+n=8 alpha=(3, 5): faces=56 (formula 56), components=56, sizes={720} (formula 720), labels leaving faces=[3] (block boundaries [3]), boundary fraction=0.142857 (formula 0.142857)
+   quotient: 420 adjacent face pairs (Johnson J(8,3) has 420), all differ by one exchange: True; edges per pair = {48} (formula 48)
+n=7 alpha=(1, 2, 4): faces=105 (formula 105), components=105, sizes={48} (formula 48), labels leaving faces=[1, 3] (block boundaries [1, 3]), boundary fraction=0.333333 (formula 0.333333)
+n=8 alpha=(2, 3, 3): faces=560 (formula 560), components=560, sizes={72} (formula 72), labels leaving faces=[2, 5] (block boundaries [2, 5]), boundary fraction=0.285714 (formula 0.285714)
+n=7 alpha=(1, 1, 5): faces=42 (formula 42), components=42, sizes={120} (formula 120), labels leaving faces=[1, 2] (block boundaries [1, 2]), boundary fraction=0.333333 (formula 0.333333)
+n=10, k0=3: facets of type (3,7) = 120, vertices each = 30240, all facets = 1022; label-3 edges = 1814400; Johnson J(10,3) edges = 1260, edges per adjacent pair = 1440, product = 1814400; all edges = 16329600

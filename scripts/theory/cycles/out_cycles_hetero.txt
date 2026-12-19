@@ -1,0 +1,44 @@
+
+== H1 Latin-square type bonuses (beta=1.5 quality SD per step), equal common quality
+  H1: population P(a>b)=0.6011 P(b>c)=0.6006 P(c>a)=0.6007; P(top)=[0.3335, 0.3329, 0.3336]; mean value=[1.5002, 1.4986, 1.5001]
+  H1 J=  5 cycle=0.1841 noCW=0.1841 sum!=plu=0.3058 sum!=CW|CW=0.1884 plu!=CW|CW=0.1194
+  H1 J=  7 cycle=0.2401 noCW=0.2401 sum!=plu=0.2857 sum!=CW|CW=0.1927 plu!=CW|CW=0.1131
+  H1 J=  9 cycle=0.2883 noCW=0.2883 sum!=plu=0.2914 sum!=CW|CW=0.1949 plu!=CW|CW=0.1127
+  H1 J= 15 cycle=0.4070 noCW=0.4070 sum!=plu=0.2953 sum!=CW|CW=0.1966 plu!=CW|CW=0.1084
+  H1 J= 51 cycle=0.7859 noCW=0.7859 sum!=plu=0.3011 sum!=CW|CW=0.1589 plu!=CW|CW=0.0576
+  H1 J=151 cycle=0.9817 noCW=0.9817 sum!=plu=0.3021 sum!=CW|CW=0.0926 plu!=CW|CW=0.0109
+  out["sum!=CW|CW"] = (SUM[has] != CW[has]).mean()
+  ret = ret.dtype.type(ret / rcount)
+  out["plu!=CW|CW"] = (PLU[has] != CW[has]).mean()
+  out["allagree|CW"] = ((SUM[has] == CW[has]) & (PLU[has] == CW[has])).mean()
+  H1 J=501 cycle=1.0000 noCW=1.0000 sum!=plu=0.3065 sum!=CW|CW=nan plu!=CW|CW=nan
+
+== H2 one dimension, w=+1 (60%) or -3 (40%), noise sigma; sign change of population preference at gap 1.1335; gaps 0.7934
+  H2: population P(a>b)=0.5413 P(b>c)=0.5413 P(c>a)=0.5469; P(top)=[0.4231, 0.1481, 0.4288]; mean value=[-0.0002, -0.4756, -0.9508]
+  H2 J=  5 cycle=0.0624 noCW=0.0624 sum!=plu=0.3334 sum!=CW|CW=0.3005 plu!=CW|CW=0.1334
+  H2 J=  7 cycle=0.0848 noCW=0.0848 sum!=plu=0.3576 sum!=CW|CW=0.3410 plu!=CW|CW=0.1636
+  H2 J=  9 cycle=0.1018 noCW=0.1018 sum!=plu=0.3753 sum!=CW|CW=0.3671 plu!=CW|CW=0.1800
+  H2 J= 15 cycle=0.1472 noCW=0.1472 sum!=plu=0.4215 sum!=CW|CW=0.4311 plu!=CW|CW=0.2080
+  H2 J= 51 cycle=0.3321 noCW=0.3321 sum!=plu=0.5023 sum!=CW|CW=0.5877 plu!=CW|CW=0.2397
+  H2 J=151 cycle=0.6177 noCW=0.6177 sum!=plu=0.5345 sum!=CW|CW=0.6716 plu!=CW|CW=0.2702
+  H2 J=501 cycle=0.9240 noCW=0.9240 sum!=plu=0.5534 sum!=CW|CW=0.7487 plu!=CW|CW=0.3507
+
+== H3 two dimensions, Gaussian weights (centrally symmetric about (1,0.8)); acts (1,0),(0,1),(0.6,0.6)
+  H3: population P(a>b)=0.5520 P(b>c)=0.4136 P(c>a)=0.5246; P(top)=[0.3633, 0.2853, 0.3514]; mean value=[1.0005, 0.7997, 1.0797]
+  H3 J=  5 cycle=0.0618 noCW=0.0618 sum!=plu=0.3239 sum!=CW|CW=0.2261 plu!=CW|CW=0.1726
+  H3 J=  7 cycle=0.0657 noCW=0.0657 sum!=plu=0.3176 sum!=CW|CW=0.2337 plu!=CW|CW=0.1755
+  H3 J=  9 cycle=0.0673 noCW=0.0673 sum!=plu=0.3225 sum!=CW|CW=0.2347 plu!=CW|CW=0.1860
+  H3 J= 15 cycle=0.0646 noCW=0.0646 sum!=plu=0.3265 sum!=CW|CW=0.2334 plu!=CW|CW=0.2069
+  H3 J= 51 cycle=0.0413 noCW=0.0413 sum!=plu=0.3445 sum!=CW|CW=0.2054 plu!=CW|CW=0.2566
+  H3 J=151 cycle=0.0109 noCW=0.0109 sum!=plu=0.3979 sum!=CW|CW=0.1694 plu!=CW|CW=0.3278
+  H3 J=501 cycle=0.0002 noCW=0.0002 sum!=plu=0.5355 sum!=CW|CW=0.1004 plu!=CW|CW=0.4861
+
+== H4 intense minority: 75% judges +1.0 to a, 25% +4.0 to b; c has +0.2 common quality
+  H4: population P(a>b)=0.6016 P(b>c)=0.5744 P(c>a)=0.3279; P(top)=[0.4908, 0.3574, 0.1518]; mean value=[0.7495, 1.001, 0.1997]
+  H4 J=  5 cycle=0.0432 noCW=0.0432 sum!=plu=0.3050 sum!=CW|CW=0.2947 plu!=CW|CW=0.1149
+  H4 J=  7 cycle=0.0421 noCW=0.0421 sum!=plu=0.3090 sum!=CW|CW=0.3278 plu!=CW|CW=0.1114
+  H4 J=  9 cycle=0.0392 noCW=0.0392 sum!=plu=0.3293 sum!=CW|CW=0.3599 plu!=CW|CW=0.1153
+  H4 J= 15 cycle=0.0279 noCW=0.0279 sum!=plu=0.3779 sum!=CW|CW=0.4352 plu!=CW|CW=0.1124
+  H4 J= 51 cycle=0.0031 noCW=0.0031 sum!=plu=0.6135 sum!=CW|CW=0.6914 plu!=CW|CW=0.0867
+  H4 J=151 cycle=0.0001 noCW=0.0001 sum!=plu=0.8575 sum!=CW|CW=0.8871 plu!=CW|CW=0.0299
+  H4 J=501 cycle=0.0000 noCW=0.0000 sum!=plu=0.9884 sum!=CW|CW=0.9889 plu!=CW|CW=0.0005

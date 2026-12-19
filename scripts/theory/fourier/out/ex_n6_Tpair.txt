@@ -1,0 +1,92 @@
+# exhaustive n=6 field=Tpair; dims U1=26 U2u=107 U2o=207; draws per permutation per replicate 2000, replicates 8, seed 20261222  (bases 0s)
+qualities [0.967, 0.967, 0.0, 0.0, -0.967, -0.967] types [0, 1, 0, 1, 0, 1]
+
+## mechanism R3: pooled over acts (sum of components / sum of total variance); jackknife over 8 groups, ratio recomputed per deletion
+total variance summed over acts 3.8325e-05 (SE 2.6e-06); Monte Carlo noise variance of one replicate's f, summed 2.62e-04
+| component | pooled sum | SE of sum | resolved | share of variance | SE of share |
+|---|---|---|---|---|---|
+| (alpha) own position only [part of (n-1,1)] | +8.3754e-08 | 7.6e-08 | yes | +0.0022 | 0.0020 |
+| (n-1,1) | +4.6747e-07 | 4.4e-07 | yes | +0.0122 | 0.0108 |
+| (n-2,2) | +9.7500e-06 | 1.6e-06 | yes | +0.2544 | 0.0529 |
+| (n-2,1,1) | +2.5447e-05 | 1.9e-06 | yes | +0.6640 | 0.0578 |
+| rest | +2.6600e-06 | 3.3e-06 | NO | — | — |
+per act (best quality first): total variance; shares alpha / (n-1,1) / (n-2,2) / (n-2,1,1) / rest (descriptive, no SEs)
+  act 0: mean f 0.9969, var -4.60e-09 (SE 1.7e-08); — / — / — / — / —
+  act 1: mean f 0.9969, var -2.02e-09 (SE 1.6e-08); — / — / — / — / —
+  act 2: mean f 0.4999, var 1.88e-05 (SE 1.2e-06); +0.000 / +0.013 / +0.252 / +0.668 / +0.067
+  act 3: mean f 0.5001, var 1.95e-05 (SE 1.5e-06); +0.004 / +0.011 / +0.257 / +0.659 / +0.074
+  act 4: mean f 0.0031, var 4.63e-09 (SE 1.3e-08); — / — / — / — / —
+  act 5: mean f 0.0031, var -4.20e-09 (SE 2.0e-08); — / — / — / — / —
+(33s)
+
+## mechanism C: pooled over acts (sum of components / sum of total variance); jackknife over 8 groups, ratio recomputed per deletion
+total variance summed over acts 6.5013e-02 (SE 7.1e-05); Monte Carlo noise variance of one replicate's f, summed 2.25e-04
+| component | pooled sum | SE of sum | resolved | share of variance | SE of share |
+|---|---|---|---|---|---|
+| (alpha) own position only [part of (n-1,1)] | +5.8305e-06 | 2.7e-07 | yes | +0.0001 | 0.0000 |
+| (n-1,1) | +1.0197e-02 | 3.4e-05 | yes | +0.1568 | 0.0005 |
+| (n-2,2) | +4.9015e-03 | 2.4e-05 | yes | +0.0754 | 0.0004 |
+| (n-2,1,1) | +4.6930e-02 | 6.2e-05 | yes | +0.7218 | 0.0006 |
+| rest | +2.9855e-03 | 1.5e-05 | yes | +0.0459 | 0.0002 |
+per act (best quality first): total variance; shares alpha / (n-1,1) / (n-2,2) / (n-2,1,1) / rest (descriptive, no SEs)
+  act 0: mean f 0.9955, var 2.57e-05 (SE 3.1e-07); +0.048 / +0.149 / +0.067 / +0.560 / +0.223
+  act 1: mean f 0.9955, var 2.46e-05 (SE 3.1e-07); +0.050 / +0.152 / +0.064 / +0.565 / +0.219
+  act 2: mean f 0.5002, var 3.25e-02 (SE 3.8e-05); +0.000 / +0.157 / +0.075 / +0.722 / +0.046
+  act 3: mean f 0.4997, var 3.24e-02 (SE 3.4e-05); +0.000 / +0.157 / +0.075 / +0.722 / +0.046
+  act 4: mean f 0.0046, var 2.66e-05 (SE 4.4e-07); +0.052 / +0.158 / +0.068 / +0.547 / +0.227
+  act 5: mean f 0.0046, var 2.65e-05 (SE 2.2e-07); +0.054 / +0.157 / +0.069 / +0.547 / +0.227
+(36s)
+
+## mechanism F: pooled over acts (sum of components / sum of total variance); jackknife over 8 groups, ratio recomputed per deletion
+total variance summed over acts 3.6404e-02 (SE 7.7e-05); Monte Carlo noise variance of one replicate's f, summed 2.39e-04
+| component | pooled sum | SE of sum | resolved | share of variance | SE of share |
+|---|---|---|---|---|---|
+| (alpha) own position only [part of (n-1,1)] | +5.3400e-03 | 2.5e-05 | yes | +0.1467 | 0.0006 |
+| (n-1,1) | +1.0222e-02 | 3.3e-05 | yes | +0.2808 | 0.0008 |
+| (n-2,2) | +2.6294e-03 | 1.7e-05 | yes | +0.0722 | 0.0005 |
+| (n-2,1,1) | +2.1386e-02 | 6.5e-05 | yes | +0.5875 | 0.0009 |
+| rest | +2.1668e-03 | 2.0e-05 | yes | +0.0595 | 0.0005 |
+per act (best quality first): total variance; shares alpha / (n-1,1) / (n-2,2) / (n-2,1,1) / rest (descriptive, no SEs)
+  act 0: mean f 0.9944, var 4.91e-05 (SE 3.6e-07); +0.080 / +0.163 / +0.133 / +0.499 / +0.205
+  act 1: mean f 0.9944, var 4.83e-05 (SE 8.1e-07); +0.080 / +0.164 / +0.129 / +0.506 / +0.201
+  act 2: mean f 0.5001, var 1.81e-02 (SE 3.7e-05); +0.148 / +0.281 / +0.072 / +0.588 / +0.058
+  act 3: mean f 0.5002, var 1.81e-02 (SE 4.1e-05); +0.146 / +0.281 / +0.072 / +0.589 / +0.059
+  act 4: mean f 0.0054, var 5.51e-05 (SE 7.9e-07); +0.177 / +0.230 / +0.172 / +0.346 / +0.253
+  act 5: mean f 0.0055, var 5.52e-05 (SE 9.3e-07); +0.179 / +0.230 / +0.172 / +0.346 / +0.251
+(35s)
+
+## mechanism V: pooled over acts (sum of components / sum of total variance); jackknife over 8 groups, ratio recomputed per deletion
+total variance summed over acts 3.9246e-02 (SE 7.0e-05); Monte Carlo noise variance of one replicate's f, summed 2.41e-04
+| component | pooled sum | SE of sum | resolved | share of variance | SE of share |
+|---|---|---|---|---|---|
+| (alpha) own position only [part of (n-1,1)] | +1.1054e-02 | 3.3e-05 | yes | +0.2817 | 0.0006 |
+| (n-1,1) | +1.8641e-02 | 4.9e-05 | yes | +0.4750 | 0.0008 |
+| (n-2,2) | +3.9277e-03 | 2.1e-05 | yes | +0.1001 | 0.0005 |
+| (n-2,1,1) | +1.6370e-02 | 4.2e-05 | yes | +0.4171 | 0.0007 |
+| rest | +3.0684e-04 | 6.4e-06 | yes | +0.0078 | 0.0002 |
+per act (best quality first): total variance; shares alpha / (n-1,1) / (n-2,2) / (n-2,1,1) / rest (descriptive, no SEs)
+  act 0: mean f 0.9946, var 4.02e-05 (SE 3.3e-07); +0.382 / +0.435 / +0.120 / +0.327 / +0.118
+  act 1: mean f 0.9946, var 4.08e-05 (SE 2.7e-07); +0.385 / +0.438 / +0.117 / +0.327 / +0.119
+  act 2: mean f 0.5002, var 1.96e-02 (SE 3.5e-05); +0.281 / +0.475 / +0.100 / +0.417 / +0.008
+  act 3: mean f 0.5004, var 1.96e-02 (SE 3.6e-05); +0.282 / +0.475 / +0.100 / +0.417 / +0.007
+  act 4: mean f 0.0051, var 2.37e-05 (SE 3.3e-07); +0.161 / +0.239 / +0.155 / +0.510 / +0.096
+  act 5: mean f 0.0051, var 2.33e-05 (SE 2.5e-07); +0.164 / +0.244 / +0.159 / +0.505 / +0.092
+(35s)
+
+## mechanism Vpm: pooled over acts (sum of components / sum of total variance); jackknife over 8 groups, ratio recomputed per deletion
+total variance summed over acts 5.4676e-02 (SE 1.1e-04); Monte Carlo noise variance of one replicate's f, summed 2.30e-04
+| component | pooled sum | SE of sum | resolved | share of variance | SE of share |
+|---|---|---|---|---|---|
+| (alpha) own position only [part of (n-1,1)] | +2.2121e-02 | 5.8e-05 | yes | +0.4046 | 0.0006 |
+| (n-1,1) | +4.1038e-02 | 9.1e-05 | yes | +0.7506 | 0.0005 |
+| (n-2,2) | +1.8066e-03 | 6.9e-06 | yes | +0.0330 | 0.0002 |
+| (n-2,1,1) | +1.1295e-02 | 3.9e-05 | yes | +0.2066 | 0.0005 |
+| rest | +5.3673e-04 | 7.1e-06 | yes | +0.0098 | 0.0001 |
+per act (best quality first): total variance; shares alpha / (n-1,1) / (n-2,2) / (n-2,1,1) / rest (descriptive, no SEs)
+  act 0: mean f 0.9943, var 3.60e-05 (SE 4.8e-07); +0.280 / +0.480 / +0.161 / +0.281 / +0.078
+  act 1: mean f 0.9943, var 3.51e-05 (SE 4.6e-07); +0.280 / +0.481 / +0.159 / +0.281 / +0.080
+  act 2: mean f 0.4983, var 2.72e-02 (SE 5.5e-05); +0.404 / +0.752 / +0.032 / +0.206 / +0.009
+  act 3: mean f 0.4987, var 2.72e-02 (SE 5.5e-05); +0.405 / +0.752 / +0.033 / +0.206 / +0.009
+  act 4: mean f 0.0072, var 1.22e-04 (SE 1.4e-06); +0.406 / +0.535 / +0.125 / +0.259 / +0.081
+  act 5: mean f 0.0072, var 1.24e-04 (SE 1.0e-06); +0.403 / +0.532 / +0.128 / +0.259 / +0.081
+(35s)

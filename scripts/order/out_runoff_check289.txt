@@ -1,0 +1,25 @@
+## (1) J_eff < c_J^2 in the 200000-draw replay
+J=7: c_J^2 = 4.78515625; below: 4 / 200000; min J_eff = 4.6091
+J=9: c_J^2 = 6.05621337890625; below: 1 / 200000; min J_eff = 5.9698
+
+## (2) At J_eff = c_J^2: exact P_T - P_a vs cubic term
+J=7 u=0.02: exact 4.018e-08, cubic 4.022e-08, coefficient 0.00503
+J=7 u=0.05: exact 6.246e-07, cubic 6.284e-07, coefficient 0.00503
+J=7 u=0.1: exact 4.906e-06, cubic 5.027e-06, coefficient 0.00503
+J=9 u=0.02: exact 4.804e-08, cubic 4.810e-08, coefficient 0.00601
+J=9 u=0.05: exact 7.458e-07, cubic 7.516e-07, coefficient 0.00601
+J=9 u=0.1: exact 5.831e-06, cubic 6.013e-06, coefficient 0.00601
+
+## (3) Conditional overturn probability given total difference g (v = SD of one judge's difference)
+J=7: | g/v bin | sim (pooled means 0, .5, 1) | formula |
+  (0.0, 0.25] | 0.4743 (n=22273) | 0.4717 (sim SE 0.0033)
+  (1.0, 1.25] | 0.2577 (n=24894) | 0.2610 (sim SE 0.0028)
+  (2.0, 2.25] | 0.1172 (n=26692) | 0.1176 (sim SE 0.0020)
+  (3.0, 3.25] | 0.0423 (n=27634) | 0.0435 (sim SE 0.0012)
+  (4.0, 4.25] | 0.0130 (n=27386) | 0.0134 (sim SE 0.0007)
+J=9: | g/v bin | sim (pooled means 0, .5, 1) | formula |
+  (0.0, 0.25] | 0.4774 (n=18100) | 0.4767 (sim SE 0.0037)
+  (1.0, 1.25] | 0.2926 (n=20015) | 0.2927 (sim SE 0.0032)
+  (2.0, 2.25] | 0.1556 (n=21374) | 0.1537 (sim SE 0.0025)
+  (3.0, 3.25] | 0.0726 (n=21745) | 0.0684 (sim SE 0.0017)
+  (4.0, 4.25] | 0.0267 (n=21943) | 0.0267 (sim SE 0.0011)

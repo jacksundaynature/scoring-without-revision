@@ -1,0 +1,5 @@
+J=9 | A | R1 | V1: P(set changes) 0.0194, given margin<=1 0.0854 (n=22148)
+J=9 | A | R3 base | V1: P(set changes) 0.0331, given margin<=1 0.1397 (n=22120)
+J=9 | A | R1 + step 1.5 | V1: P(set changes) 0.0196, given margin<=1 0.0823 (n=23056)
+J=9 | A | R3 theta=0.5 + step 2 | V1: P(set changes) 0.0387, given margin<=1 0.1531 (n=23119)
+J=9 | A | HEAP-b | V1: P(set changes) 0.0769, given margin<=1 0.2791 (n=22097)
