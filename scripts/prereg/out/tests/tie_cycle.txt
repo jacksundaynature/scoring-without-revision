@@ -1,0 +1,37 @@
+# Scoring of 2099: 9 judges, 10 acts
+input sha256 8945247a60d91e4632482b914207a5abdeedf815d3338bd834f8784e92f06e9b  (scores)
+NOTE: advancing set not fixed by the scores and the rule (3 possible sets)
+NOTE: early_finalists depends on the unresolved advancing set: VOID
+NOTE: mean_finalist_position depends on the unresolved advancing set: VOID
+NOTE: reversed_pairs depends on an unresolved order inside a group with a majority cycle: VOID
+
+| quantity | value | base: 90% | hit | score | anchor: 90% | hit | score | E: 90% | hit | score |
+|---|---|---|---|---|---|---|---|---|---|---|
+| mean_score | 87.7 | [90.2, 93.32] | no | QS 3.547, IS 53.12 | [90.19, 93.33] | no | QS 3.545, IS 52.92 | [89.68, 93.7] | no | QS 3.323, IS 43.57 |
+| sd_score | 4.981 | [2.28, 3.593] | no | QS 1.874, IS 29.07 | [2.284, 3.58] | no | QS 1.875, IS 29.31 | [2.001, 3.794] | no | QS 1.786, IS 25.53 |
+| mean_judge_range | 14 | [6.556, 10.89] | no | QS 4.738, IS 66.56 | [6.556, 10.78] | no | QS 4.75, IS 68.67 | [5.562, 11.16] | no | QS 4.714, IS 62.45 |
+| sd_totals | 44.65 | [11.48, 25.71] | no | QS 24.02, IS 392.9 | [11.53, 25.68] | no | QS 24.01, IS 393.4 | [9.093, 21.02] | no | QS 27.61, IS 484.4 |
+| tied_total_pairs | 3 | [0, 2] | no | -ln p 3.7476 | [0, 2] | no | -ln p 3.7329 | [0, 5] | yes | -ln p 3.2189 |
+| gap12_per_judge | 1 | [0.1111, 2.889] | yes | QS 0.2168, IS 2.778 | [0.1111, 3] | yes | QS 0.2208, IS 2.889 | [0, 2.683] | yes | QS 0.2147, IS 2.683 |
+| gap34_per_judge | 0 | [0, 1.778] | yes | QS 0.3256, IS 1.778 | [0, 1.778] | yes | QS 0.3375, IS 1.778 | [0, 1.595] | yes | QS 0.4152, IS 1.595 |
+| early_finalists | VOID | | | | | | | | | |
+| mean_finalist_position | VOID | | | | | | | | | |
+| strict_cycles | 1 | [0, 2] | yes | -ln p 2.0373 | [0, 2] | yes | -ln p 2.0085 | [0, 1] | yes | -ln p 1.9459 |
+| draw_cycles | 0 | [0, 5] | yes | -ln p 0.8213 | [0, 5] | yes | -ln p 0.7662 | [0, 6] | yes | -ln p 1.0217 |
+| condorcet | 1 | {0,1} | yes | -ln p 0.2162 | {0,1} | yes | -ln p 0.2199 | {0,1} | yes | -ln p 0.3365 |
+| reversed_pairs | VOID | | | | | | | | | |
+| W_finalists | 1 | [0.01307, 0.7157] | no | QS 0.6126, IS 6.389 | [0.01307, 0.7288] | no | QS 0.607, IS 6.141 | [0, 0.7007] | no | QS 0.5795, IS 6.686 |
+| W_all | 0.9758 | [0.3577, 0.767] | no | QS 0.3254, IS 4.585 | [0.3633, 0.7715] | no | QS 0.3198, IS 4.493 | [0.4164, 0.7639] | no | QS 0.3281, IS 4.584 |
+| radius | 0 | [0, 0.9091] | yes | QS 0.1711, IS 0.9091 | [0, 0.9167] | yes | QS 0.1747, IS 0.9167 | [0, 0.6756] | yes | QS 0.1972, IS 0.6756 |
+| sets_delta1 | 3 | [2, 10] | yes | -ln p 2.0107 | [2, 10] | yes | -ln p 1.9808 | [2, 9] | yes | -ln p 1.7228 |
+| loo_changes | 6 | [0, 6] | yes | -ln p 2.9869 | [0, 5] | no | -ln p 3.0612 | [0, 5] | no | -ln p 3.2189 |
+
+## Totals over the first-round quantities scored (lower QS / IS / log score = better)
+base: hits 8/15; sum QS 35.8270; sum IS 558.0905; sum log score 11.8200; expected hits 14.06; fewer than 12 hits would be below the 5% point under independence (rough guide)
+anchor: hits 7/15; sum QS 35.8357; sum IS 560.5506; sum log score 11.7695; expected hits 14.01; fewer than 12 hits would be below the 5% point under independence (rough guide)
+E: hits 8/15; sum QS 39.1723; sum IS 632.1797; sum log score 11.4646; expected hits 14.05; fewer than 12 hits would be below the 5% point under independence (rough guide)
+(E) - (M:base): QS +3.3453, IS +74.0892, log -0.3555  (positive = model better)
+(E) - (M:anchor): QS +3.3366, IS +71.6291, log -0.3049  (positive = model better)
+
+## All computed values
+{"mean_score": 87.7, "sd_score": 4.980963762164909, "mean_judge_range": 14.0, "sd_totals": 44.647620317324865, "tied_total_pairs": 3, "gap12_per_judge": 1.0, "gap34_per_judge": 0.0, "early_finalists": null, "mean_finalist_position": null, "strict_cycles": 1, "draw_cycles": 0, "W_finalists": 1.0, "W_all": 0.9757575757575757, "radius": 0.0, "loo_changes": 6, "radius_exact": "0/1", "condorcet": 1, "reversed_pairs": null, "sets_delta1": 3}

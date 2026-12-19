@@ -1,0 +1,22 @@
+ok   past_2017: 13 of 13 match
+ok   past_2018: 13 of 13 match
+ok   past_2019: 13 of 13 match
+ok   past_2020: 13 of 13 match
+ok   past_2021: 13 of 13 match
+ok   past_2022: 13 of 13 match
+ok   past_2023: 13 of 13 match
+ok   past_2024: 13 of 13 match
+ok   past_2025: 13 of 13 match
+ok   tie_cycle: VOID: ['early_finalists', 'mean_finalist_position', 'reversed_pairs']
+ok   tie_cycle_published: VOID: ['reversed_pairs']
+ok   q17_zero: sets_delta1 = 0, scored in category '0-1'
+ok   radius_none: radius recorded as 99 (no tie on the simplex)
+ok   radius_none_places: actual first-round places 4, 5, 6 kept
+ok   vote_override: winner place 3, margin 0
+ok   vote_no_override: without override the rule gives place 1
+ok   eight_voters: (U) VOID, (E) scored
+ok   w_degenerate: W VOID, no NaN in totals
+ok   missing_cell: stops with an input error
+ok   duplicate_cell: stops with an input error
+ok   two_votes: a voter with two votes: final quantities VOID
+all tests passed

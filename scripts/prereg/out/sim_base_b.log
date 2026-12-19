@@ -1,0 +1,11 @@
+base: 5000 contests, 63 s
+base: 10000 contests, 125 s
+base: 15000 contests, 188 s
+base: 20000 contests, 250 s
+base: 25000 contests, 313 s
+base: 30000 contests, 376 s
+base: 35000 contests, 440 s
+base: 40000 contests, 504 s
+base: 45000 contests, 569 s
+base: 50000 contests, 634 s
+done base N=50000 in 634 s

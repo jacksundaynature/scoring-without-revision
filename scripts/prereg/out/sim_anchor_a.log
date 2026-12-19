@@ -1,0 +1,11 @@
+anchor: 5000 contests, 65 s
+anchor: 10000 contests, 129 s
+anchor: 15000 contests, 193 s
+anchor: 20000 contests, 256 s
+anchor: 25000 contests, 319 s
+anchor: 30000 contests, 383 s
+anchor: 35000 contests, 447 s
+anchor: 40000 contests, 511 s
+anchor: 45000 contests, 576 s
+anchor: 50000 contests, 639 s
+done anchor N=50000 in 639 s
