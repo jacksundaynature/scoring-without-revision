@@ -1,0 +1,8 @@
+R=0 e00: rows 49, nonzeros restricted to primal support 263
+R=0 e10: rows 82, nonzeros restricted to primal support 437
+R=0 e01: rows 1969, nonzeros restricted to primal support 4513
+R=0 e11: rows 3922, nonzeros restricted to primal support 8602
+R=1 e00: rows 113, nonzeros restricted to primal support 441
+R=1 e10: rows 146, nonzeros restricted to primal support 622
+R=1 e01: rows 2033, nonzeros restricted to primal support 7490
+R=1 e11: rows 3986, nonzeros restricted to primal support 18639

@@ -1,0 +1,210 @@
+== M4/Basic.lean  23:28:37
+        3.70 real         1.24 user         2.67 sys
+          1624293376  maximum resident set size
+== done M4/Basic.lean  23:28:41
+== M4/Duality.lean  23:28:41
+        3.94 real         2.07 user         2.55 sys
+          1680719872  maximum resident set size
+== done M4/Duality.lean  23:28:45
+== M4/Achieve.lean  23:28:45
+        3.24 real         0.91 user         2.51 sys
+          1570832384  maximum resident set size
+== done M4/Achieve.lean  23:28:48
+== M4/Opt.lean  23:28:48
+        3.25 real         0.76 user         2.54 sys
+          1550008320  maximum resident set size
+== done M4/Opt.lean  23:28:51
+== M4/Cert/R0e00Data.lean  23:28:51
+        3.33 real         0.84 user         2.61 sys
+          1557676032  maximum resident set size
+== done M4/Cert/R0e00Data.lean  23:28:55
+== M4/Cert/R0e00Lower.lean  23:28:55
+        9.04 real         6.57 user         2.53 sys
+          1702608896  maximum resident set size
+== done M4/Cert/R0e00Lower.lean  23:29:04
+== M4/Cert/R0e00Achieve.lean  23:29:04
+        8.04 real         5.59 user         2.49 sys
+          1899020288  maximum resident set size
+== done M4/Cert/R0e00Achieve.lean  23:29:12
+== M4/Cert/R0e10Data.lean  23:29:12
+        3.24 real         0.90 user         2.47 sys
+          1560133632  maximum resident set size
+== done M4/Cert/R0e10Data.lean  23:29:15
+== M4/Cert/R0e10Lower.lean  23:29:15
+       18.96 real        16.46 user         2.55 sys
+          1904295936  maximum resident set size
+== done M4/Cert/R0e10Lower.lean  23:29:34
+== M4/Cert/R0e10Achieve.lean  23:29:34
+       12.64 real        10.09 user         2.60 sys
+          1901314048  maximum resident set size
+== done M4/Cert/R0e10Achieve.lean  23:29:47
+== M4/Cert/R0e01Data.lean  23:29:47
+        3.33 real         0.92 user         2.54 sys
+          1561853952  maximum resident set size
+== done M4/Cert/R0e01Data.lean  23:29:50
+== M4/Cert/R0e01Lower.lean  23:29:50
+       21.25 real        18.71 user         2.58 sys
+          1911685120  maximum resident set size
+== done M4/Cert/R0e01Lower.lean  23:30:11
+== M4/Cert/R0e01Achieve.lean  23:30:11
+       22.08 real        19.55 user         2.58 sys
+          1903296512  maximum resident set size
+== done M4/Cert/R0e01Achieve.lean  23:30:33
+== M4/Cert/R0e11Data.lean  23:30:33
+        3.30 real         0.92 user         2.50 sys
+          1564098560  maximum resident set size
+== done M4/Cert/R0e11Data.lean  23:30:37
+== M4/Cert/R0e11Lower.lean  23:30:37
+       20.30 real        17.77 user         2.59 sys
+          1905606656  maximum resident set size
+== done M4/Cert/R0e11Lower.lean  23:30:57
+== M4/Cert/R0e11Achieve.lean  23:30:57
+       37.54 real        35.00 user         2.57 sys
+          1905442816  maximum resident set size
+== done M4/Cert/R0e11Achieve.lean  23:31:35
+== M4/Cert/R1e00Data.lean  23:31:35
+        3.19 real         0.92 user         2.42 sys
+          1565147136  maximum resident set size
+== done M4/Cert/R1e00Data.lean  23:31:38
+== M4/Cert/R1e00Lower.lean  23:31:38
+        9.10 real         6.72 user         2.45 sys
+          1796866048  maximum resident set size
+== done M4/Cert/R1e00Lower.lean  23:31:47
+== M4/Cert/R1e00Achieve.lean  23:31:47
+        9.67 real         7.03 user         2.69 sys
+          1972862976  maximum resident set size
+== done M4/Cert/R1e00Achieve.lean  23:31:57
+== M4/Cert/R1e10Data.lean  23:31:57
+        3.24 real         0.94 user         2.46 sys
+          1564950528  maximum resident set size
+== done M4/Cert/R1e10Data.lean  23:32:00
+== M4/Cert/R1e10Lower.lean  23:32:00
+        9.29 real         6.87 user         2.49 sys
+          1798356992  maximum resident set size
+== done M4/Cert/R1e10Lower.lean  23:32:09
+== M4/Cert/R1e10Achieve.lean  23:32:09
+       13.91 real        11.45 user         2.53 sys
+          1975549952  maximum resident set size
+== done M4/Cert/R1e10Achieve.lean  23:32:23
+== M4/Cert/R1e01Data.lean  23:32:23
+        3.25 real         1.06 user         2.42 sys
+          1577205760  maximum resident set size
+== done M4/Cert/R1e01Data.lean  23:32:26
+== M4/Cert/R1e01Lower.lean  23:32:26
+       24.24 real        21.75 user         2.54 sys
+          1926479872  maximum resident set size
+== done M4/Cert/R1e01Lower.lean  23:32:51
+== M4/Cert/R1e01Achieve.lean  23:32:51
+       30.89 real        28.17 user         2.78 sys
+          1998258176  maximum resident set size
+== done M4/Cert/R1e01Achieve.lean  23:33:22
+== M4/Cert/R1e11Data.lean  23:33:22
+        3.75 real         1.44 user         2.55 sys
+          1592033280  maximum resident set size
+== done M4/Cert/R1e11Data.lean  23:33:25
+== M4/Cert/R1e11Lower.lean  23:33:25
+       44.90 real        42.42 user         2.54 sys
+          2300968960  maximum resident set size
+== done M4/Cert/R1e11Lower.lean  23:34:10
+== M4/Cert/R1e11Achieve.lean  23:34:10
+       58.48 real        55.68 user         2.83 sys
+          2009694208  maximum resident set size
+== done M4/Cert/R1e11Achieve.lean  23:35:09
+== M4/Fixed.lean  23:35:09
+        4.16 real         1.58 user         2.74 sys
+          1636859904  maximum resident set size
+== done M4/Fixed.lean  23:35:13
+== M4/Cert/F00Data.lean  23:35:13
+        3.56 real         1.08 user         2.64 sys
+          1568784384  maximum resident set size
+== done M4/Cert/F00Data.lean  23:35:16
+== M4/Cert/F00Lower.lean  23:35:16
+       10.27 real         7.64 user         2.68 sys
+          1807777792  maximum resident set size
+== done M4/Cert/F00Lower.lean  23:35:27
+== M4/Cert/F00Achieve.lean  23:35:27
+       10.14 real         7.51 user         2.68 sys
+          1980432384  maximum resident set size
+== done M4/Cert/F00Achieve.lean  23:35:37
+== M4/Cert/F10Data.lean  23:35:37
+        3.54 real         1.10 user         2.62 sys
+          1570619392  maximum resident set size
+== done M4/Cert/F10Data.lean  23:35:40
+== M4/Cert/F10Lower.lean  23:35:40
+       10.27 real         7.64 user         2.68 sys
+          1808351232  maximum resident set size
+== done M4/Cert/F10Lower.lean  23:35:51
+== M4/Cert/F10Achieve.lean  23:35:51
+       15.84 real        13.21 user         2.68 sys
+          1989066752  maximum resident set size
+== done M4/Cert/F10Achieve.lean  23:36:07
+== M4/Cert/F01Data.lean  23:36:07
+        3.63 real         1.21 user         2.65 sys
+          1581858816  maximum resident set size
+== done M4/Cert/F01Data.lean  23:36:10
+== M4/Cert/F01Lower.lean  23:36:10
+       24.30 real        21.62 user         2.72 sys
+          1938243584  maximum resident set size
+== done M4/Cert/F01Lower.lean  23:36:35
+== M4/Cert/F01Achieve.lean  23:36:35
+       31.20 real        28.51 user         2.72 sys
+          2001371136  maximum resident set size
+== done M4/Cert/F01Achieve.lean  23:37:06
+== M4/Cert/F11Data.lean  23:37:06
+        3.65 real         1.22 user         2.64 sys
+          1583022080  maximum resident set size
+== done M4/Cert/F11Data.lean  23:37:09
+== M4/Cert/F11Lower.lean  23:37:09
+       28.89 real        26.17 user         2.76 sys
+          2021244928  maximum resident set size
+== done M4/Cert/F11Lower.lean  23:37:38
+== M4/Cert/F11Achieve.lean  23:37:38
+       57.69 real        54.85 user         2.88 sys
+          2004303872  maximum resident set size
+== done M4/Cert/F11Achieve.lean  23:38:36
+== M4/ThmB.lean  23:38:36
+        3.47 real         0.82 user         2.71 sys
+          1558429696  maximum resident set size
+== done M4/ThmB.lean  23:38:40
+== M4/ThmA.lean  23:38:40
+        3.38 real         0.82 user         2.60 sys
+          1558740992  maximum resident set size
+== done M4/ThmA.lean  23:38:43
+== M4/ThmC.lean  23:38:43
+        3.37 real         0.83 user         2.60 sys
+          1559953408  maximum resident set size
+== done M4/ThmC.lean  23:38:46
+== M4/Main.lean  23:38:46
+        3.42 real         0.81 user         2.63 sys
+          1559101440  maximum resident set size
+== done M4/Main.lean  23:38:50
+== M4/Axioms.lean  23:38:50
+M4.thmA : IsLeast (M4.Attain {M4.Ctx.none} (1 / 10) none 1) (179 / 512) ∧
+  IsLeast (M4.Attain {M4.Ctx.none, M4.Ctx.contrast} (1 / 10) none 1) (179 / 512) ∧
+    IsLeast (M4.Attain {M4.Ctx.none} (1 / 10) (some (1 / 4)) 1) (1147 / 2176) ∧
+      IsLeast (M4.Attain {M4.Ctx.none, M4.Ctx.contrast} (1 / 10) (some (1 / 4)) 1)
+          (90442011295760902586273 / 165898096415751904632320) ∧
+        90442011295760902586273 / 165898096415751904632320 - 179 / 512 - 1147 / 2176 + 179 / 512 =
+            50911718677408511050461 / 2820267639067782378749440 ∧
+          0 < 50911718677408511050461 / 2820267639067782378749440
+M4.thmB : IsLeast (M4.Attain {M4.Ctx.none} (1 / 10) none 0) (59 / 128) ∧
+  IsLeast (M4.Attain {M4.Ctx.none, M4.Ctx.contrast} (1 / 10) none 0) (893 / 1920) ∧
+    IsLeast (M4.Attain {M4.Ctx.none} (1 / 10) (some (1 / 4)) 0) (173 / 256) ∧
+      IsLeast (M4.Attain {M4.Ctx.none, M4.Ctx.contrast} (1 / 10) (some (1 / 4)) 0) (173 / 256) ∧
+        173 / 256 - 893 / 1920 - 173 / 256 + 59 / 128 = -1 / 240
+M4.thmC : IsLeast (M4.AttainF {M4.Ctx.none} (1 / 10) none) (403 / 1024) ∧
+  IsLeast (M4.AttainF {M4.Ctx.none, M4.Ctx.contrast} (1 / 10) none) (403 / 1024) ∧
+    IsLeast (M4.AttainF {M4.Ctx.none} (1 / 10) (some (1 / 4))) (5939 / 10880) ∧
+      IsLeast (M4.AttainF {M4.Ctx.none, M4.Ctx.contrast} (1 / 10) (some (1 / 4))) (1417685 / 2585088) ∧
+        1417685 / 2585088 - 403 / 1024 - 5939 / 10880 + 403 / 1024 = 32893 / 12925440 ∧ 0 < 32893 / 12925440
+M4.FixedRR : M4.Mech → Prop
+'M4.thmA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M4.thmB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M4.thmC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M4.belief_term_R1_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M4.interaction_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M4.lower_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M4.feasible_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+        3.36 real         0.79 user         2.75 sys
+          1548828672  maximum resident set size
+== done M4/Axioms.lean  23:38:53

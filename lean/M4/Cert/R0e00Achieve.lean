@@ -1,0 +1,37 @@
+import M4.Cert.R0e00Data
+
+set_option Elab.async false
+
+namespace M4.R0e00
+
+theorem tX : ∀ i d, 0 ≤ xt i d := by decide +kernel
+theorem tY : ∀ i c b d, 0 ≤ yt i c b d := by decide +kernel
+theorem tN : ∀ i, ∑ d, xt i d + ∑ c, ∑ d, yt i c false d = 1 := by decide +kernel
+theorem tC : ∀ i c, ∑ d, yt i c false d = ∑ d, yt i c true d := by decide +kernel
+
+theorem tF_0_0 : ∀ k θ' k', (k = (0 : Fin 4) ↔ k' = θ') →
+    |Passt xt yt .none 0 k - Passt xt yt .none θ' k'| ≤ 1/10 := by decide +kernel
+
+theorem tF_0_1 : ∀ k θ' k', (k = (1 : Fin 4) ↔ k' = θ') →
+    |Passt xt yt .none 1 k - Passt xt yt .none θ' k'| ≤ 1/10 := by decide +kernel
+
+theorem tF_0_2 : ∀ k θ' k', (k = (2 : Fin 4) ↔ k' = θ') →
+    |Passt xt yt .none 2 k - Passt xt yt .none θ' k'| ≤ 1/10 := by decide +kernel
+
+theorem tF_0_3 : ∀ k θ' k', (k = (3 : Fin 4) ↔ k' = θ') →
+    |Passt xt yt .none 3 k - Passt xt yt .none θ' k'| ≤ 1/10 := by decide +kernel
+
+theorem tablesOK : TablesOK xt yt {Ctx.none} (1/10) none 0 :=
+  ⟨tX, tY, tN, tC, fun _ => by decide +kernel,
+    forall_mem_single (P := fun c => _) ⟨(forall_fin4 (fun θ => ∀ k θ' k', (k = θ ↔ k' = θ') → |Passt xt yt .none θ k - Passt xt yt .none θ' k'| ≤ 1/10) tF_0_0 tF_0_1 tF_0_2 tF_0_3),
+      trivial⟩⟩
+
+theorem errt : Errt xt yt .none = (59/128 : ℚ) := by
+  decide +kernel
+
+/-- Achievability: the tabulated mechanism is feasible and has worst-case error `59/128`. -/
+theorem achieve : ∃ M, Feasible {Ctx.none} (1/10) none 0 M ∧ MaxErr {Ctx.none} M = (59/128 : ℚ) :=
+  ⟨ofTables xt yt, feasible_of_tables xt yt _ _ _ _ tablesOK, by
+    rw [maxErr_single, Err_ofTables]; exact errt⟩
+
+end M4.R0e00

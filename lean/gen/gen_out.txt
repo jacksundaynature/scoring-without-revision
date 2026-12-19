@@ -1,0 +1,8 @@
+R0e00 rows 1 W nonzero 64
+R0e10 rows 7 W nonzero 100
+R0e01 rows 18 W nonzero 130
+R0e11 rows 17 W nonzero 130
+R1e00 rows 1 W nonzero 64
+R1e10 rows 1 W nonzero 64
+R1e01 rows 20 W nonzero 133
+R1e11 rows 44 W nonzero 109

@@ -1,0 +1,7 @@
+e00 0.349609375 e10 0.349609375 e01 0.527113971
+e11 (all): 0.545166058  second difference vs (e10,e01,e00): +0.018052088
+e11, I only under no-effect model: 0.527113971  second difference vs (e10,e01,e00): +0.000000000
+e11, I only under contrast model: 0.544879342  second difference vs (e10,e01,e00): +0.017765371
+e11, F only under no-effect model: 0.544953308  second difference vs (e10,e01,e00): +0.017839337
+e11, F dropped: 0.544329050  second difference vs (e10,e01,e00): +0.017215080
+no F at all: e00,e10,e01,e11: 0.349609375 0.349609375 0.527113971 0.544329050  second difference +0.017215080

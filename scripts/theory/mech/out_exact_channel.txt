@@ -1,0 +1,2 @@
+R=0 E(C,{c0}): float 0.675781250000 exact 173/256 dual 173/256 equal True
+R=1 E(C,{c0}): float 0.527113970588 exact 1147/2176 dual 1147/2176 equal True

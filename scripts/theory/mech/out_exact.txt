@@ -1,0 +1,10 @@
+R=0 e00: float 0.460937500000  exact primal 59/128  exact dual 59/128  equal True  support 26 active 10
+R=0 e10: float 0.465104166667  exact primal 893/1920  exact dual 893/1920  equal True  support 32 active 16
+R=0 e01: float 0.675781250000  exact primal 173/256  exact dual 173/256  equal True  support 67 active 409
+R=0 e11: float 0.675781250000  exact primal 173/256  exact dual 173/256  equal True  support 69 active 602
+R=0 interaction e11-e10-e01+e00 = -1/240 = -0.004166666667
+R=1 e00: float 0.349609375000  exact primal 179/512  exact dual 179/512  equal True  support 42 active 9
+R=1 e10: float 0.349609375000  exact primal 179/512  exact dual 179/512  equal True  support 45 active 11
+R=1 e01: float 0.527113970588  exact primal 1147/2176  exact dual 1147/2176  equal True  support 109 active 60
+R=1 e11: float 0.545166058260  exact primal 90442011295760902586273/165898096415751904632320  exact dual 90442011295760902586273/165898096415751904632320  equal True  support 144 active 100
+R=1 interaction e11-e10-e01+e00 = 50911718677408511050461/2820267639067782378749440 = 0.018052087671

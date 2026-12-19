@@ -1,0 +1,6 @@
+(i) no re-review context class A: e00 0.325439 e10 0.325439 e01 0.427979 e11 0.450882 E(C,c0) 0.427979 | 2nd diff +0.022903 belief +0.022903 robust -0.000000 | known c1: no-I 0.097768 I 0.376592  2nd diff(known) +0.176286  [13s]
+(i) no re-review context class N: e00 0.325439 e10 0.325439 e01 0.433105 e11 0.450957 E(C,c0) 0.433105 | 2nd diff +0.017852 belief +0.017852 robust +0.000000 | known c1: no-I 0.097768 I 0.376750  2nd diff(known) +0.171317  [14s]
+(i) no re-review context class NS: e00 0.325439 e10 0.325439 e01 0.433105 e11 0.450957 E(C,c0) 0.433105 | 2nd diff +0.017852 belief +0.017852 robust +0.000000 | known c1: no-I 0.097768 I 0.376750  2nd diff(known) +0.171317  [15s]
+(ii) re-review context class A: e00 0.325439 e10 0.325439 e01 0.427979 e11 0.432764 E(C,c0) 0.427979 | 2nd diff +0.004785 belief +0.004785 robust +0.000000 | known c1: no-I 0.000000 I 0.263276  2nd diff(known) +0.160737  [17s]
+(ii) re-review context class N: e00 0.325439 e10 0.325439 e01 0.433105 e11 0.439243 E(C,c0) 0.433105 | 2nd diff +0.006138 belief +0.006138 robust -0.000000 | known c1: no-I 0.000000 I 0.264876  2nd diff(known) +0.157210  [19s]
+(ii) re-review context class NS: e00 0.325439 e10 0.325439 e01 0.433105 e11 0.443818 E(C,c0) 0.433105 | 2nd diff +0.010713 belief +0.010713 robust +0.000000 | known c1: no-I 0.000000 I 0.265672  2nd diff(known) +0.158006  [17s]

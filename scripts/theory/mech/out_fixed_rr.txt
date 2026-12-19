@@ -1,0 +1,7 @@
+fixed e00: float 0.393554687500  exact primal 403/1024  exact dual 403/1024  equal True  support 104 active 10  vars 579 ub 33 eq 140
+fixed e10: float 0.393554687500  exact primal 403/1024  exact dual 403/1024  equal True  support 143 active 19  vars 581 ub 66 eq 140
+fixed e01: float 0.545863970588  exact primal 5939/10880  exact dual 5939/10880  equal True  support 205 active 118  vars 579 ub 1953 eq 140
+fixed e11: float 0.548408796915  exact primal 1417685/2585088  exact dual 1417685/2585088  equal True  support 202 active 138  vars 581 ub 3906 eq 140
+fixed interaction = 32893/12925440 = 0.002544826327
+fixed E(C,{c0}): exact 5939/10880 equal True = 0.545863970588
+robustness term = 0 ; belief term = 32893/12925440

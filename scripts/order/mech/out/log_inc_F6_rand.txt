@@ -1,0 +1,29 @@
+batch 0
+batch 1
+batch 2
+batch 3
+batch 4
+batch 5
+batch 6
+batch 7
+batch 8
+batch 9
+batch 10
+batch 11
+batch 12
+batch 13
+batch 14
+batch 15
+{'gamma': 0.0, 'format': 'F6(delta=1)', 'honest': '0.3002', 'gain': '0.0018', 'se_gain': '3e-06', 'gain_blind': '0.0018', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0018', 'share_honest_chosen': '0.000'}
+{'gamma': 0.0, 'format': 'F6(delta=100)', 'honest': '0.3012', 'gain': '0.0119', 'se_gain': '2.3e-05', 'gain_blind': '0.0119', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0119', 'share_honest_chosen': '0.000'}
+{'gamma': 0.0, 'format': 'F6(delta=1e+06)', 'honest': '0.3029', 'gain': '0.0356', 'se_gain': '0.00012', 'gain_blind': '0.0356', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0356', 'share_honest_chosen': '0.000'}
+{'gamma': 0.0, 'format': 'F6(delta=inf)', 'honest': '0.3095', 'gain': '0.1306', 'se_gain': '0.0051', 'gain_blind': '0.1306', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.1305', 'share_honest_chosen': '0.849'}
+{'gamma': 0.25, 'format': 'F6(delta=1)', 'honest': '0.3002', 'gain': '0.0017', 'se_gain': '3.9e-06', 'gain_blind': '0.0017', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0017', 'share_honest_chosen': '0.000'}
+{'gamma': 0.25, 'format': 'F6(delta=100)', 'honest': '0.3014', 'gain': '0.0117', 'se_gain': '2.8e-05', 'gain_blind': '0.0117', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0117', 'share_honest_chosen': '0.000'}
+{'gamma': 0.25, 'format': 'F6(delta=1e+06)', 'honest': '0.3032', 'gain': '0.0343', 'se_gain': '0.00014', 'gain_blind': '0.0343', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0343', 'share_honest_chosen': '0.000'}
+{'gamma': 0.25, 'format': 'F6(delta=inf)', 'honest': '0.3075', 'gain': '0.1079', 'se_gain': '0.0047', 'gain_blind': '0.1079', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.1080', 'share_honest_chosen': '0.875'}
+{'gamma': 0.5, 'format': 'F6(delta=1)', 'honest': '0.3003', 'gain': '0.0017', 'se_gain': '4.8e-06', 'gain_blind': '0.0017', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0017', 'share_honest_chosen': '0.000'}
+{'gamma': 0.5, 'format': 'F6(delta=100)', 'honest': '0.3016', 'gain': '0.0114', 'se_gain': '3.4e-05', 'gain_blind': '0.0114', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0114', 'share_honest_chosen': '0.000'}
+{'gamma': 0.5, 'format': 'F6(delta=1e+06)', 'honest': '0.3036', 'gain': '0.0329', 'se_gain': '0.00016', 'gain_blind': '0.0329', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0329', 'share_honest_chosen': '0.000'}
+{'gamma': 0.5, 'format': 'F6(delta=inf)', 'honest': '0.3109', 'gain': '0.0892', 'se_gain': '0.0043', 'gain_blind': '0.0892', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.0889', 'share_honest_chosen': '0.896'}
+N 4000 M 64 D 3 seed 6120201 target rand tau 0.0 mode review norm False h 2 -> out/inc_F6_rand_D3_tau0_review.csv
