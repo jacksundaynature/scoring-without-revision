@@ -1,0 +1,2 @@
+J=7: N=200000, seed 20261226: contests where a majority of judges report identical rows: 0 (share 0.000000); elsewhere H equals the sum by definition
+J=9: N=200000, seed 20261228: contests where a majority of judges report identical rows: 0 (share 0.000000); elsewhere H equals the sum by definition

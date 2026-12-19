@@ -1,0 +1,7 @@
+borda: profiles 36; breaking (B) agrees 36/36; recovery (R) agrees 36/36
+sum_plain: profiles 35; breaking (B) agrees 35/35; recovery (R) agrees 35/35
+median_MJ: profiles 40; breaking (B) agrees 40/40; recovery (R) agrees 40/40
+copeland: profiles 30; breaking (B) agrees 30/30; recovery (R) agrees 30/30
+trimmed_1: profiles 25; breaking (B) agrees 25/25; recovery (R) agrees 25/25
+borda_feasible vs all weak orders on C (n=6, |C|=4, t in {1,2}): agrees 300/300
+borda_feasible_R vs all weak orders on A (n=6, |A|=3, t in {1,2}): agrees 300/300

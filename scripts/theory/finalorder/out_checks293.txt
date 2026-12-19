@@ -1,0 +1,17 @@
+(1) configurations 400, t-steps 40 each (step 0.1), J in {1,2,3,4,5,7,9,11}
+    steps with W in (1e-9, 1-1e-9): increases 14742, non-increases 0; saturated steps skipped 1258
+    smallest relative increase among unsaturated steps: 2.646e-02
+(2) J=7, equal q, a=0: P(win) by rank = [0.372946, 0.333333, 0.293721] (same in all six assignments: True)
+(2) J=9, equal q, a=0: P(win) by rank = [0.378537, 0.322951, 0.298512] (same in all six assignments: True)
+(3) contrast gamma=0.5, q=(-3,.3,0), J=9: SPE 321; P(r1 wins) on path 0.00001797; after rank 1 takes the middle (rank 2 then takes the last slot, 231): 0.00001704
+    W[231] = [1.704e-05, 0.95845724, 0.04152572]
+    W[213] = [1.891e-05, 0.14457182, 0.85540927]
+(4) dominant q=(4,0,-0.5): P(r2 wins), P(r3 wins) by assignment (double precision, tail sums):
+    123: 2.006954e-37  9.455737e-45
+    132: 1.065986e-35  1.083512e-46
+    213: 5.315042e-41  1.098828e-46
+    231: 2.007344e-37  1.081103e-50
+    312: 7.474679e-43  1.096496e-50
+    321: 5.316088e-41  9.413296e-53
+    SPE from loss probabilities, exact comparisons (tol=0): 321, flag of any exact tie: False
+    rank 1 loss if it takes slot 3 / 2 / 1 (rank 2 best-responds): 5.3161e-41 / 2.0073e-37 / 1.0660e-35

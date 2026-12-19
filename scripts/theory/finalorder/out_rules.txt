@@ -1,0 +1,60 @@
+J=7 no order effect  N=6000
+  choice   P(best finalist wins)=0.6763  P(best of field wins)=0.6190  P(rank-1 finalist wins)=0.5741
+  lottery  P(best finalist wins)=0.6763  P(best of field wins)=0.6190  P(rank-1 finalist wins)=0.5741
+  fixed    P(best finalist wins)=0.6763  P(best of field wins)=0.6190  P(rank-1 finalist wins)=0.5741
+  reverse  P(best finalist wins)=0.6763  P(best of field wins)=0.6190  P(rank-1 finalist wins)=0.5741
+  P(rank-1 finalist is the best finalist)=0.6450
+J=7 additive a=(0,.1,.2)  N=6000
+  choice   P(best finalist wins)=0.6920  P(best of field wins)=0.6337  P(rank-1 finalist wins)=0.6210
+  lottery  P(best finalist wins)=0.6736  P(best of field wins)=0.6166  P(rank-1 finalist wins)=0.5724
+  fixed    P(best finalist wins)=0.6920  P(best of field wins)=0.6337  P(rank-1 finalist wins)=0.6210
+  reverse  P(best finalist wins)=0.6554  P(best of field wins)=0.5996  P(rank-1 finalist wins)=0.5248
+  P(rank-1 finalist is the best finalist)=0.6450
+J=7 additive a=(0,.25,.5)  N=6000
+  choice   P(best finalist wins)=0.7068  P(best of field wins)=0.6478  P(rank-1 finalist wins)=0.6854
+  lottery  P(best finalist wins)=0.6602  P(best of field wins)=0.6044  P(rank-1 finalist wins)=0.5640
+  fixed    P(best finalist wins)=0.7068  P(best of field wins)=0.6478  P(rank-1 finalist wins)=0.6854
+  reverse  P(best finalist wins)=0.6147  P(best of field wins)=0.5618  P(rank-1 finalist wins)=0.4480
+  P(rank-1 finalist is the best finalist)=0.6450
+J=7 contrast gamma=0.5  N=6000
+  choice   P(best finalist wins)=0.6858  P(best of field wins)=0.6284  P(rank-1 finalist wins)=0.6237
+  lottery  P(best finalist wins)=0.6614  P(best of field wins)=0.6050  P(rank-1 finalist wins)=0.5654
+  fixed    P(best finalist wins)=0.6601  P(best of field wins)=0.6035  P(rank-1 finalist wins)=0.5498
+  reverse  P(best finalist wins)=0.6458  P(best of field wins)=0.5909  P(rank-1 finalist wins)=0.4821
+  P(rank-1 finalist is the best finalist)=0.6450
+J=7 lam=(0,0,1.0), a=(0,.05,.1)  N=6000
+  choice   P(best finalist wins)=0.7593  P(best of field wins)=0.6948  P(rank-1 finalist wins)=0.6805
+  lottery  P(best finalist wins)=0.7208  P(best of field wins)=0.6587  P(rank-1 finalist wins)=0.5914
+  fixed    P(best finalist wins)=0.7583  P(best of field wins)=0.6939  P(rank-1 finalist wins)=0.6770
+  reverse  P(best finalist wins)=0.6945  P(best of field wins)=0.6338  P(rank-1 finalist wins)=0.5118
+  P(rank-1 finalist is the best finalist)=0.6450
+J=9 no order effect  N=6000
+  choice   P(best finalist wins)=0.6839  P(best of field wins)=0.6292  P(rank-1 finalist wins)=0.5834
+  lottery  P(best finalist wins)=0.6839  P(best of field wins)=0.6292  P(rank-1 finalist wins)=0.5834
+  fixed    P(best finalist wins)=0.6839  P(best of field wins)=0.6292  P(rank-1 finalist wins)=0.5834
+  reverse  P(best finalist wins)=0.6839  P(best of field wins)=0.6292  P(rank-1 finalist wins)=0.5834
+  P(rank-1 finalist is the best finalist)=0.6550
+J=9 additive a=(0,.1,.2)  N=6000
+  choice   P(best finalist wins)=0.7005  P(best of field wins)=0.6447  P(rank-1 finalist wins)=0.6308
+  lottery  P(best finalist wins)=0.6810  P(best of field wins)=0.6266  P(rank-1 finalist wins)=0.5816
+  fixed    P(best finalist wins)=0.7005  P(best of field wins)=0.6447  P(rank-1 finalist wins)=0.6308
+  reverse  P(best finalist wins)=0.6617  P(best of field wins)=0.6086  P(rank-1 finalist wins)=0.5333
+  P(rank-1 finalist is the best finalist)=0.6550
+J=9 additive a=(0,.25,.5)  N=6000
+  choice   P(best finalist wins)=0.7160  P(best of field wins)=0.6592  P(rank-1 finalist wins)=0.6955
+  lottery  P(best finalist wins)=0.6666  P(best of field wins)=0.6133  P(rank-1 finalist wins)=0.5724
+  fixed    P(best finalist wins)=0.7160  P(best of field wins)=0.6592  P(rank-1 finalist wins)=0.6955
+  reverse  P(best finalist wins)=0.6183  P(best of field wins)=0.5684  P(rank-1 finalist wins)=0.4549
+  P(rank-1 finalist is the best finalist)=0.6550
+J=9 contrast gamma=0.5  N=6000
+  choice   P(best finalist wins)=0.6946  P(best of field wins)=0.6394  P(rank-1 finalist wins)=0.6338
+  lottery  P(best finalist wins)=0.6684  P(best of field wins)=0.6146  P(rank-1 finalist wins)=0.5742
+  fixed    P(best finalist wins)=0.6669  P(best of field wins)=0.6134  P(rank-1 finalist wins)=0.5574
+  reverse  P(best finalist wins)=0.6507  P(best of field wins)=0.5988  P(rank-1 finalist wins)=0.4898
+  P(rank-1 finalist is the best finalist)=0.6550
+J=9 lam=(0,0,1.0), a=(0,.05,.1)  N=6000
+  choice   P(best finalist wins)=0.7669  P(best of field wins)=0.7049  P(rank-1 finalist wins)=0.6887
+  lottery  P(best finalist wins)=0.7273  P(best of field wins)=0.6681  P(rank-1 finalist wins)=0.5997
+  fixed    P(best finalist wins)=0.7656  P(best of field wins)=0.7040  P(rank-1 finalist wins)=0.6854
+  reverse  P(best finalist wins)=0.6990  P(best of field wins)=0.6420  P(rank-1 finalist wins)=0.5195
+  P(rank-1 finalist is the best finalist)=0.6550

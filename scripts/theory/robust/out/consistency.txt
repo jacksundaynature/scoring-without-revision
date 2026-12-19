@@ -1,0 +1,22 @@
+2001 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2002 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2003 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2004 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2005 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2006 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2007 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2008 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2009 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2010 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2015 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2016 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2017 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2018 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2019 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2020 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2021 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2022 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2023 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2024 single judge, own range: True | single judge, 0-100: True | single erasure: True
+2025 single judge, own range: True | single judge, 0-100: True | single erasure: True
+disagreements: 0

@@ -1,0 +1,27 @@
+additive a=(0,.1,.2)
+  q1=-0.60: rank-1 slot 3, path 321, P(r1 wins)=0.1370
+  q1=-0.30: rank-1 slot 3, path 321, P(r1 wins)=0.2346
+  q1=+0.00: rank-1 slot 3, path 321, P(r1 wins)=0.3616
+  q1=+0.15: rank-1 slot 3, path 321, P(r1 wins)=0.4326
+  q1=+0.30: rank-1 slot 3, path 321, P(r1 wins)=0.5058
+  q1=+0.60: rank-1 slot 3, path 321, P(r1 wins)=0.6489
+  q1=+1.00: rank-1 slot 3, path 321, P(r1 wins)=0.8079
+  q1=+2.00: rank-1 slot 3, path 321, P(r1 wins)=0.9811
+lam=(0,0,1.0), a=(0,.05,.1)
+  q1=-0.60: rank-1 slot 2, path 231, P(r1 wins)=0.0519
+  q1=-0.30: rank-1 slot 2, path 231, P(r1 wins)=0.1210
+  q1=+0.00: rank-1 slot 3, path 321, P(r1 wins)=0.2878
+  q1=+0.15: rank-1 slot 3, path 321, P(r1 wins)=0.4008
+  q1=+0.30: rank-1 slot 3, path 321, P(r1 wins)=0.5226
+  q1=+0.60: rank-1 slot 3, path 321, P(r1 wins)=0.7486
+  q1=+1.00: rank-1 slot 3, path 321, P(r1 wins)=0.9307
+  q1=+2.00: rank-1 slot 3, path 321, P(r1 wins)=0.9997
+contrast gamma=0.5, a=0
+  q1=-0.60: rank-1 slot 2, path 231, P(r1 wins)=0.1356
+  q1=-0.30: rank-1 slot 2, path 231, P(r1 wins)=0.2368
+  q1=+0.00: rank-1 slot 2, path 231, P(r1 wins)=0.3697
+  q1=+0.15: rank-1 slot 2, path 231, P(r1 wins)=0.4441
+  q1=+0.30: rank-1 slot 2, path 231, P(r1 wins)=0.5205
+  q1=+0.60: rank-1 slot 2, path 231, P(r1 wins)=0.6682
+  q1=+1.00: rank-1 slot 2, path 213, P(r1 wins)=0.8001
+  q1=+2.00: rank-1 slot 2, path 213, P(r1 wins)=0.9790

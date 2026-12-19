@@ -1,0 +1,5 @@
+random instances 4000, swap checks 72000
+most negative change in the mover's win probability: -1.887e-15 at (15, 0.0, 0.3, [0.0, 0.461, 0.525], [-1.449, 0.279, -1.495], '213', 1, 0)
+SPE path differs from (last, middle, first): 0
+tau=0 checks where the third act's per-judge vote probability rises: 11417
+J=3, sigma=0.5, tau=0, q=[-0.151, -0.182, 0.277]: lowering rank 2 by 1.283 changes rank 1's win prob 0.2559 -> 0.1838
