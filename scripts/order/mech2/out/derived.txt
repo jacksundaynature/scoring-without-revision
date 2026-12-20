@@ -1,0 +1,2 @@
+(a) largest standardised excess of (N) over oracle: 1.53
+(b) smallest gain separation from F1 in sums of SE: 32.21

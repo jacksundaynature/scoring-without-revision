@@ -1,0 +1,35 @@
+batch done 57 s
+batch done 115 s
+batch done 172 s
+batch done 230 s
+batch done 287 s
+batch done 344 s
+batch done 402 s
+batch done 461 s
+batch done 462 s
+batch done 462 s
+batch done 463 s
+batch done 463 s
+batch done 464 s
+batch done 465 s
+batch done 465 s
+batch done 466 s
+{'gamma': 0.0, 'format': 'F1', 'disc': 'A', 'honest': '0.3001', 'gain': '0.1277', 'se_gain': '0.0017', 'gain_blind': '0.1277', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_simple': '0.1277', 'se_simple': '0.0017', 'train_gain': '0.1273', 'policy': '(3, 3, 2, 3, 0, 0)', 'policy_blind': '(3, 3, 2, 3, 0, 0)'}
+{'gamma': 0.0, 'format': 'F2', 'disc': 'A', 'honest': '0.2980', 'gain': '0.1880', 'se_gain': '0.0020', 'gain_blind': '0.1315', 'trigger_part': '0.0566', 'se_trigger_part': '0.0012', 'gain_simple': '0.1880', 'se_simple': '0.0020', 'train_gain': '0.1887', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.0, 'format': 'F3(h=2)', 'disc': 'A', 'honest': '0.2984', 'gain': '0.1874', 'se_gain': '0.0020', 'gain_blind': '0.1347', 'trigger_part': '0.0527', 'se_trigger_part': '0.0014', 'gain_simple': '0.1874', 'se_simple': '0.0020', 'train_gain': '0.1873', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.0, 'format': 'F4(h=2,b=1)', 'disc': 'A', 'honest': '0.2991', 'gain': '0.1858', 'se_gain': '0.0019', 'gain_blind': '0.1376', 'trigger_part': '0.0483', 'se_trigger_part': '0.0013', 'gain_simple': '0.1858', 'se_simple': '0.0019', 'train_gain': '0.1860', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.0, 'format': 'F4(h=2,b=4)', 'disc': 'A', 'honest': '0.2988', 'gain': '0.1842', 'se_gain': '0.0019', 'gain_blind': '0.1464', 'trigger_part': '0.0379', 'se_trigger_part': '0.0011', 'gain_simple': '0.1842', 'se_simple': '0.0019', 'train_gain': '0.1851', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.0, 'format': 'F5', 'disc': 'A', 'honest': '0.2980', 'gain': '0.1880', 'se_gain': '0.0020', 'gain_blind': '0.1315', 'trigger_part': '0.0566', 'se_trigger_part': '0.0012', 'gain_simple': '0.1880', 'se_simple': '0.0020', 'train_gain': '0.1887', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.25, 'format': 'F1', 'disc': 'A', 'honest': '0.2985', 'gain': '0.1033', 'se_gain': '0.0015', 'gain_blind': '0.1033', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_simple': '0.1033', 'se_simple': '0.0015', 'train_gain': '0.1020', 'policy': '(3, 3, 2, 3, 0, 0)', 'policy_blind': '(3, 3, 2, 3, 0, 0)'}
+{'gamma': 0.25, 'format': 'F2', 'disc': 'A', 'honest': '0.2975', 'gain': '0.1462', 'se_gain': '0.0018', 'gain_blind': '0.1060', 'trigger_part': '0.0402', 'se_trigger_part': '0.0010', 'gain_simple': '0.1462', 'se_simple': '0.0018', 'train_gain': '0.1458', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.25, 'format': 'F3(h=2)', 'disc': 'A', 'honest': '0.2967', 'gain': '0.1474', 'se_gain': '0.0018', 'gain_blind': '0.1066', 'trigger_part': '0.0408', 'se_trigger_part': '0.0013', 'gain_simple': '0.1474', 'se_simple': '0.0018', 'train_gain': '0.1446', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.25, 'format': 'F4(h=2,b=1)', 'disc': 'A', 'honest': '0.2974', 'gain': '0.1468', 'se_gain': '0.0018', 'gain_blind': '0.1096', 'trigger_part': '0.0372', 'se_trigger_part': '0.0012', 'gain_simple': '0.1468', 'se_simple': '0.0018', 'train_gain': '0.1453', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.25, 'format': 'F4(h=2,b=4)', 'disc': 'A', 'honest': '0.2977', 'gain': '0.1463', 'se_gain': '0.0018', 'gain_blind': '0.1168', 'trigger_part': '0.0295', 'se_trigger_part': '0.0010', 'gain_simple': '0.1463', 'se_simple': '0.0018', 'train_gain': '0.1444', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.25, 'format': 'F5', 'disc': 'A', 'honest': '0.2984', 'gain': '0.1447', 'se_gain': '0.0018', 'gain_blind': '0.1047', 'trigger_part': '0.0400', 'se_trigger_part': '0.0010', 'gain_simple': '0.1447', 'se_simple': '0.0018', 'train_gain': '0.1485', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.5, 'format': 'F1', 'disc': 'A', 'honest': '0.2992', 'gain': '0.0845', 'se_gain': '0.0014', 'gain_blind': '0.0845', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_simple': '0.0845', 'se_simple': '0.0014', 'train_gain': '0.0852', 'policy': '(3, 3, 2, 3, 0, 0)', 'policy_blind': '(3, 3, 2, 3, 0, 0)'}
+{'gamma': 0.5, 'format': 'F2', 'disc': 'A', 'honest': '0.2961', 'gain': '0.1218', 'se_gain': '0.0016', 'gain_blind': '0.0879', 'trigger_part': '0.0339', 'se_trigger_part': '0.0009', 'gain_simple': '0.1218', 'se_simple': '0.0016', 'train_gain': '0.1188', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.5, 'format': 'F3(h=2)', 'disc': 'A', 'honest': '0.2961', 'gain': '0.1222', 'se_gain': '0.0016', 'gain_blind': '0.0842', 'trigger_part': '0.0380', 'se_trigger_part': '0.0012', 'gain_simple': '0.1222', 'se_simple': '0.0016', 'train_gain': '0.1204', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.5, 'format': 'F4(h=2,b=1)', 'disc': 'A', 'honest': '0.2967', 'gain': '0.1220', 'se_gain': '0.0016', 'gain_blind': '0.0867', 'trigger_part': '0.0353', 'se_trigger_part': '0.0011', 'gain_simple': '0.1220', 'se_simple': '0.0016', 'train_gain': '0.1196', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.5, 'format': 'F4(h=2,b=4)', 'disc': 'A', 'honest': '0.2970', 'gain': '0.1206', 'se_gain': '0.0016', 'gain_blind': '0.0935', 'trigger_part': '0.0271', 'se_trigger_part': '0.0009', 'gain_simple': '0.1206', 'se_simple': '0.0016', 'train_gain': '0.1190', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+{'gamma': 0.5, 'format': 'F5', 'disc': 'A', 'honest': '0.2979', 'gain': '0.1208', 'se_gain': '0.0016', 'gain_blind': '0.0874', 'trigger_part': '0.0334', 'se_trigger_part': '0.0009', 'gain_simple': '0.1208', 'se_simple': '0.0016', 'train_gain': '0.1216', 'policy': '(3, 3, 2, 3, 3, 0)', 'policy_blind': '(3, 3, 2, 3, 3, 0)'}
+N_TR 40000 N_EV 40000 seed 7100001 target rand disc A policies 488 -> out/real_rand_A.csv 466 s

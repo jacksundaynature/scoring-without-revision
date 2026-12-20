@@ -1,0 +1,3 @@
+statistic,observed,model_null_mean,model_null_sd,diff_from_model,p_model,p_model_holm2,p_model_mcse,perm_mean,perm_sd,p_perm
+beta_J,-0.0587,-0.1158,0.0311,0.0571,0.0710,0.1419,0.0083,-0.1163,0.0325,0.0760
+beta_C,-0.1084,-0.1074,0.0690,-0.0010,0.9865,0.9865,0.0224,-0.1189,0.0703,0.8599

@@ -1,0 +1,11 @@
+  earlier normalised runs: runs 6120101 and 6130101 share 6 batches
+  earlier normalised runs: runs 6130101 and 6140101 share 6 batches
+  earlier normalised runs: runs 6140101 and 6150101 share 6 batches
+  earlier normalised runs: runs 6150101 and 6160101 share 6 batches
+  earlier normalised runs: runs 6160101 and 6170101 share 6 batches
+  earlier normalised runs: runs 6170101 and 6180101 share 6 batches
+  earlier normalised runs: runs 6180101 and 6190101 share 6 batches
+  earlier normalised runs: runs 6190101 and 6200101 share 6 batches
+earlier normalised runs: 9 runs, OVERLAP
+confirmation runs: 8 runs, disjoint
+confirmation runs against all earlier oracle runs: 19 runs, disjoint

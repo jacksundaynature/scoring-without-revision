@@ -1,0 +1,35 @@
+batch 0
+batch 1
+batch 2
+batch 3
+batch 4
+batch 5
+batch 6
+batch 7
+batch 8
+batch 9
+batch 10
+batch 11
+batch 12
+batch 13
+batch 14
+batch 15
+{'gamma': 0.0, 'format': 'F1', 'honest': '0.2908', 'gain': '0.3475', 'se_gain': '0.0075', 'gain_blind': '0.3475', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.3475', 'share_honest_chosen': '0.652'}
+{'gamma': 0.0, 'format': 'F2', 'honest': '0.2734', 'gain': '0.5044', 'se_gain': '0.0044', 'gain_blind': '0.4015', 'trigger_part': '0.1029', 'se_trigger_part': '0.0040', 'gain_insample': '0.5124', 'share_honest_chosen': '0.080'}
+{'gamma': 0.0, 'format': 'F3(h=2)', 'honest': '0.2831', 'gain': '0.4986', 'se_gain': '0.0056', 'gain_blind': '0.3829', 'trigger_part': '0.1157', 'se_trigger_part': '0.0047', 'gain_insample': '0.5027', 'share_honest_chosen': '0.248'}
+{'gamma': 0.0, 'format': 'F4(h=2,b=1)', 'honest': '0.2865', 'gain': '0.4840', 'se_gain': '0.0054', 'gain_blind': '0.3822', 'trigger_part': '0.1017', 'se_trigger_part': '0.0040', 'gain_insample': '0.4920', 'share_honest_chosen': '0.157'}
+{'gamma': 0.0, 'format': 'F4(h=2,b=4)', 'honest': '0.2911', 'gain': '0.4663', 'se_gain': '0.0054', 'gain_blind': '0.3897', 'trigger_part': '0.0766', 'se_trigger_part': '0.0028', 'gain_insample': '0.4755', 'share_honest_chosen': '0.110'}
+{'gamma': 0.0, 'format': 'F5', 'honest': '0.2734', 'gain': '0.5044', 'se_gain': '0.0044', 'gain_blind': '0.4015', 'trigger_part': '0.1029', 'se_trigger_part': '0.0040', 'gain_insample': '0.5124', 'share_honest_chosen': '0.080'}
+{'gamma': 0.25, 'format': 'F1', 'honest': '0.2908', 'gain': '0.3475', 'se_gain': '0.0075', 'gain_blind': '0.3475', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.3475', 'share_honest_chosen': '0.652'}
+{'gamma': 0.25, 'format': 'F2', 'honest': '0.2772', 'gain': '0.4946', 'se_gain': '0.0044', 'gain_blind': '0.3886', 'trigger_part': '0.1060', 'se_trigger_part': '0.0041', 'gain_insample': '0.5027', 'share_honest_chosen': '0.084'}
+{'gamma': 0.25, 'format': 'F3(h=2)', 'honest': '0.2851', 'gain': '0.4934', 'se_gain': '0.0057', 'gain_blind': '0.3747', 'trigger_part': '0.1187', 'se_trigger_part': '0.0048', 'gain_insample': '0.4979', 'share_honest_chosen': '0.250'}
+{'gamma': 0.25, 'format': 'F4(h=2,b=1)', 'honest': '0.2885', 'gain': '0.4784', 'se_gain': '0.0055', 'gain_blind': '0.3742', 'trigger_part': '0.1041', 'se_trigger_part': '0.0041', 'gain_insample': '0.4868', 'share_honest_chosen': '0.161'}
+{'gamma': 0.25, 'format': 'F4(h=2,b=4)', 'honest': '0.2929', 'gain': '0.4611', 'se_gain': '0.0054', 'gain_blind': '0.3827', 'trigger_part': '0.0784', 'se_trigger_part': '0.0028', 'gain_insample': '0.4704', 'share_honest_chosen': '0.116'}
+{'gamma': 0.25, 'format': 'F5', 'honest': '0.2751', 'gain': '0.4980', 'se_gain': '0.0044', 'gain_blind': '0.3932', 'trigger_part': '0.1048', 'se_trigger_part': '0.0040', 'gain_insample': '0.5066', 'share_honest_chosen': '0.078'}
+{'gamma': 0.5, 'format': 'F1', 'honest': '0.2908', 'gain': '0.3475', 'se_gain': '0.0075', 'gain_blind': '0.3475', 'trigger_part': '0.0000', 'se_trigger_part': '0.0000', 'gain_insample': '0.3475', 'share_honest_chosen': '0.652'}
+{'gamma': 0.5, 'format': 'F2', 'honest': '0.2847', 'gain': '0.4835', 'se_gain': '0.0045', 'gain_blind': '0.3739', 'trigger_part': '0.1096', 'se_trigger_part': '0.0041', 'gain_insample': '0.4913', 'share_honest_chosen': '0.087'}
+{'gamma': 0.5, 'format': 'F3(h=2)', 'honest': '0.2891', 'gain': '0.4874', 'se_gain': '0.0058', 'gain_blind': '0.3652', 'trigger_part': '0.1222', 'se_trigger_part': '0.0049', 'gain_insample': '0.4925', 'share_honest_chosen': '0.254'}
+{'gamma': 0.5, 'format': 'F4(h=2,b=1)', 'honest': '0.2924', 'gain': '0.4729', 'se_gain': '0.0055', 'gain_blind': '0.3653', 'trigger_part': '0.1076', 'se_trigger_part': '0.0042', 'gain_insample': '0.4814', 'share_honest_chosen': '0.166'}
+{'gamma': 0.5, 'format': 'F4(h=2,b=4)', 'honest': '0.2963', 'gain': '0.4558', 'se_gain': '0.0054', 'gain_blind': '0.3752', 'trigger_part': '0.0806', 'se_trigger_part': '0.0028', 'gain_insample': '0.4652', 'share_honest_chosen': '0.121'}
+{'gamma': 0.5, 'format': 'F5', 'honest': '0.2786', 'gain': '0.4934', 'se_gain': '0.0044', 'gain_blind': '0.3854', 'trigger_part': '0.1080', 'se_trigger_part': '0.0041', 'gain_insample': '0.5019', 'share_honest_chosen': '0.082'}
+set main ctx rr N 4000 M 64 D 3 seed 20000101 target t4 tau 0.0 mode review norm True h 2 -> out/inc_t4_D3_tau0_review_norm_ctxrr_s20000101.csv

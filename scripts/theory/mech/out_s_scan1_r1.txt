@@ -1,0 +1,24 @@
+R=1 mode=honest lam=0    mu=0    k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.527114 e11 0.545166 eC0 0.527114 2nd +0.018052 belief +0.018052
+R=1 mode=sep    lam=0    mu=0    k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.602496 e11 0.605306 eC0 0.602496 2nd +0.002810 belief +0.002810
+R=1 mode=sep    lam=0    mu=1/8  k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.600378 e11 0.602007 eC0 0.600378 2nd +0.001629 belief +0.001629
+R=1 mode=sep    lam=1/4  mu=0    k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.580623 e11 0.587189 eC0 0.580623 2nd +0.006566 belief +0.006566
+R=1 mode=sep    lam=1/4  mu=1/8  k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.569734 e11 0.575398 eC0 0.569734 2nd +0.005664 belief +0.005664
+R=1 mode=sep    lam=1/2  mu=0    k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.543311 e11 0.554684 eC0 0.543311 2nd +0.011373 belief +0.011373
+R=1 mode=sep    lam=1/2  mu=1/8  k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.537574 e11 0.548854 eC0 0.537574 2nd +0.011280 belief +0.011280
+R=1 mode=honest lam=0    mu=0    k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.527114 e11 0.545166 eC0 0.527114 2nd +0.018052 belief +0.018052
+R=1 mode=same   lam=0    mu=0    k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.649902 e11 0.649902 eC0 0.649902 2nd -0.000000 belief +0.000000
+R=1 mode=same   lam=0    mu=1/8  k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.635573 e11 0.650514 eC0 0.635573 2nd +0.014941 belief +0.014941
+R=1 mode=same   lam=1/2  mu=0    k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.435960 e11 0.488254 eC0 0.435960 2nd +0.052293 belief +0.052293
+R=1 mode=same   lam=1/2  mu=1/8  k1=0     k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.369030 e11 0.449562 eC0 0.369038 2nd +0.080532 belief +0.080524
+R=1 mode=honest lam=0    mu=0    k1=1/4   k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.527114 e11 0.540819 eC0 0.527114 2nd +0.013706 belief +0.013706
+R=1 mode=same   lam=0    mu=0    k1=1/4   k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.649902 e11 0.649902 eC0 0.649902 2nd +0.000000 belief +0.000000
+R=1 mode=same   lam=0    mu=1/8  k1=1/4   k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.635573 e11 0.644000 eC0 0.635573 2nd +0.008426 belief +0.008426
+R=1 mode=same   lam=1/2  mu=0    k1=1/4   k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.435960 e11 0.446512 eC0 0.435960 2nd +0.010551 belief +0.010551
+R=1 mode=same   lam=1/2  mu=1/8  k1=1/4   k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.369030 e11 0.386599 eC0 0.369030 2nd +0.017570 belief +0.017570
+R=1 mode=honest lam=0    mu=0    k1=-1/4  k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.527114 e11 0.534770 eC0 0.530766 2nd +0.007656 belief +0.004004
+R=1 mode=same   lam=0    mu=0    k1=-1/4  k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.649902 e11 0.649902 eC0 0.649902 2nd +0.000000 belief +0.000000
+R=1 mode=same   lam=0    mu=1/8  k1=-1/4  k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.635573 e11 0.650291 eC0 0.635573 2nd +0.014718 belief +0.014718
+R=1 mode=same   lam=1/2  mu=0    k1=-1/4  k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.435960 e11 0.488275 eC0 0.435960 2nd +0.052315 belief +0.052315
+R=1 mode=same   lam=1/2  mu=1/8  k1=-1/4  k2=0     restr=None: e00 0.349609 e10 0.349609 e01 0.369030 e11 0.452279 eC0 0.370315 2nd +0.083250 belief +0.081964
+
+[exited with code 0]

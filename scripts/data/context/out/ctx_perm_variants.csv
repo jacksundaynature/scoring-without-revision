@@ -1,0 +1,5 @@
+reference,mean,sd,p_two_sided
+v1 independent residual rows (withdrawn),-0.1164,0.0291,0.0452
+"independent raw score rows, recomputed",-0.1178,0.0271,0.0300
+"joint act columns drawn by lot, recomputed",-0.1169,0.0322,0.0720
+mean inter-judge correlation: observed / under (b),0.6031,0.0001,

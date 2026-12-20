@@ -1,0 +1,7 @@
+dual value at delta=1/4: 18423/36500 ; lower bound as function of delta: 3/5 + -3477/9125 * delta
+matches 3/5 - 3477/9125 delta: True
+robust optimum at delta=1/2, kappa=1/5: 7473/18250 primal==dual True ; target 7473/18250: True
+mechanism evaluated under kappa=0: least feasible error bound 7473/18250 (exact, primal==dual True)
+mechanism evaluated under kappa=1/5: least feasible error bound 7473/18250 (exact, primal==dual True)
+delta=0 report-independent mechanism under kappa=0: error 3/5 (primal==dual True)
+delta=0 report-independent mechanism under kappa=1/5: error 3/5 (primal==dual True)

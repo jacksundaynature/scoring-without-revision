@@ -1,0 +1,43 @@
+n K J delta | optimum | method | max(K,n-K)/n (1-J delta) | match
+3 1 1 1/10 | 3/5 | exact (certified) | 3/5 | True
+3 1 1 1/5 | 8/15 | exact (certified) | 8/15 | True
+3 1 1 3/10 | 7/15 | exact (certified) | 7/15 | True
+4 1 1 1/10 | 27/40 | exact (certified) | 27/40 | True
+4 1 1 1/5 | 3/5 | exact (certified) | 3/5 | True
+4 1 1 3/10 | 21/40 | exact (certified) | 21/40 | True
+4 2 1 1/10 | 9/20 | exact (certified) | 9/20 | True
+4 2 1 1/5 | 2/5 | exact (certified) | 2/5 | True
+4 2 1 3/10 | 7/20 | exact (certified) | 7/20 | True
+5 1 1 1/10 | 18/25 | exact (certified) | 18/25 | True
+5 1 1 1/5 | 16/25 | exact (certified) | 16/25 | True
+5 1 1 3/10 | 14/25 | exact (certified) | 14/25 | True
+3 2 1 1/10 | 3/5 | exact (certified) | 3/5 | True
+3 2 1 1/5 | 8/15 | exact (certified) | 8/15 | True
+3 2 1 3/10 | 7/15 | exact (certified) | 7/15 | True
+3 1 2 1/10 | 8/15 | exact (certified) | 8/15 | True
+3 1 2 1/5 | 2/5 | exact (certified) | 2/5 | True
+3 1 2 3/10 | 4/15 | exact (certified) | 4/15 | True
+4 3 1 1/10 | 27/40 | exact (certified) | 27/40 | True
+4 3 1 1/5 | 3/5 | exact (certified) | 3/5 | True
+4 3 1 3/10 | 21/40 | exact (certified) | 21/40 | True
+5 2 1 1/10 | 0.540000000 | float | 0.540000000 | True
+5 2 1 1/5 | 0.480000000 | float | 0.480000000 | True
+5 2 1 3/10 | 0.420000000 | float | 0.420000000 | True
+4 1 2 1/10 | 0.600000000 | float | 0.600000000 | True
+4 1 2 1/5 | 0.450000000 | float | 0.450000000 | True
+4 1 2 3/10 | 0.300000000 | float | 0.300000000 | True
+4 2 2 1/10 | 0.400000000 | float | 0.400000000 | True
+4 2 2 1/5 | 0.300000000 | float | 0.300000000 | True
+4 2 2 3/10 | 0.200000000 | float | 0.200000000 | True
+5 2 2 1/10 | 0.480000000 | float | 0.480000000 | True
+5 2 2 1/5 | 0.360000000 | float | 0.360000000 | True
+5 2 2 3/10 | 0.240000000 | float | 0.240000000 | True
+3 1 3 1/10 | 0.466666667 | float | 0.466666667 | True
+3 1 3 1/5 | 0.266666667 | float | 0.266666667 | True
+3 1 3 3/10 | 0.066666667 | float | 0.066666667 | True
+6 2 1 1/10 | 0.600000000 | float | 0.600000000 | True
+6 2 1 1/5 | 0.533333333 | float | 0.533333333 | True
+6 2 1 3/10 | 0.466666667 | float | 0.466666667 | True
+6 3 1 1/10 | 0.450000000 | float | 0.450000000 | True
+6 3 1 1/5 | 0.400000000 | float | 0.400000000 | True
+6 3 1 3/10 | 0.350000000 | float | 0.350000000 | True

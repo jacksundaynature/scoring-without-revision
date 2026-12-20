@@ -1,0 +1,5 @@
+statistic,contests_outside_central95,null_mean_count,p_count,dispersion_sum_z2,null_mean_dispersion,p_dispersion
+beta_J,4,1.050,0.0140,35.296,21.000,0.0210
+beta_C,0,1.050,1.0000,18.142,21.000,0.6432
+beta_J_vs_permutation,1,1.050,0.6574,28.079,21.000,0.1282
+beta_C_vs_permutation,0,1.050,1.0000,17.872,21.000,0.6795
