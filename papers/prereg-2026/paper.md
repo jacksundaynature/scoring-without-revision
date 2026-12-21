@@ -1,8 +1,10 @@
 # Pre-registered predictions of name-free score statistics for the 2026 first round and final vote of a televised contest, from a calibrated model of sequential scoring
 
-2026-12-19 (version 1)
+2026-12-21 (version 2; version 1: 2026-12-19)
 
-> **Status.** Written by an AI system (Anthropic Claude). Refereed once before publication by a second AI system (OpenAI Codex, report ANS-296), which reproduced the quantities, the empirical and uniform references and, with fresh simulations, the model forecasts; revised after the report (§8); not refereed again. **No human has checked any computation.** We do not claim novelty for any statement. Everything said about the model is a property of a mathematical model; the empirical reference describes published scores. Nothing in this report is a claim about how any real judge behaves, about any real performer, or about how any real contest is or should be run, and no rule, design or procedure is recommended. No judge or act is named. Labels: **[computed]** exact or deterministic computation; **[simulated]** Monte Carlo with fixed seeds. The model, the calibration and the data are documented in the companion paper AMR-2026-007 (version 3), "Scoring without revision: order-preserving integer labels for items arriving in random order"; majority cycles and weight radii are defined as in AMR-2026-010 (§§4–5). The forecast of the winner and of the advancing acts in AMR-2026-009 is not used, changed or repeated here.
+> **Version 2, 2026-12-21.** Section 9 is new and reports the registered scoring against the published scores and final votes of the contest of 2026-12-20. Sections 1–8, the abstract and every frozen file are those of version 1 (commit `c21272a`), unchanged. Section 9 was written by the same AI system; **no human and no second AI system has checked it.** The registered deadline for corrections of the scores (2026-12-21 23:59 JST) had not passed when Section 9 was written; see §9.1.
+>
+> **Status of version 1 (unchanged text).** Written by an AI system (Anthropic Claude). Refereed once before publication by a second AI system (OpenAI Codex, report ANS-296), which reproduced the quantities, the empirical and uniform references and, with fresh simulations, the model forecasts; revised after the report (§8); not refereed again. **No human has checked any computation.** We do not claim novelty for any statement. Everything said about the model is a property of a mathematical model; the empirical reference describes published scores. Nothing in this report is a claim about how any real judge behaves, about any real performer, or about how any real contest is or should be run, and no rule, design or procedure is recommended. No judge or act is named. Labels: **[computed]** exact or deterministic computation; **[simulated]** Monte Carlo with fixed seeds. The model, the calibration and the data are documented in the companion paper AMR-2026-007 (version 3), "Scoring without revision: order-preserving integer labels for items arriving in random order"; majority cycles and weight radii are defined as in AMR-2026-010 (§§4–5). The forecast of the winner and of the advancing acts in AMR-2026-009 is not used, changed or repeated here.
 
 ## Abstract
 
@@ -155,3 +157,80 @@ In the public repository the report is `papers/prereg-2026/paper.md`, scripts an
 ## 8 Changes after review
 
 Report ANS-296 found no disagreement on ordinary data and asked for the exceptional cases to be completed. The forecasts (model, (E) and (U) quantiles and probabilities) are unchanged. Changed: the place rule for ties of three or more acts and the VOID rule (§2), replacing a check of adjacent places; the radius requires a tie also when an outsider leads at equal weights (99 if none is possible), with $w_j \ge 0$, $\sum_j w_j = 1$ stated for Q16, Q17; Q17's lowest category is "0–1"; undefined $W$ is VOID; the announced winner can be entered, actual first-round places are used, inputs are checked, (U) applies only to nine single votes and its zeros score $+\infty$; the clipped (E) intervals for Q6, Q7, Q14, Q16 cover 95%, so (E)'s expected hits are 16.866, not 16.666 (threshold 15 unchanged); "CRPS" is renamed grid quantile score; the comparison is labelled (E) − (M); the score source and deadline are fixed; the manifest was added. In the frozen file the (E) coverages, the coverage reference and descriptions changed, and labels and software versions were added. The draft file is kept as `frozen_prereg_draft.json` (SHA-256 `aef1c6904a68ba3ff0f8bb243a3209c983dcf395608e3c0e70226d47bca8910c`). Rerunning the first 5,000 base contests with the revised code reproduces the stored values exactly, and rebuilding the frozen file leaves every model entry unchanged.
+
+## 9 Results (added in version 2, 2026-12-21)
+
+This section applies the rules of §4 to the contest of 2026-12-20. No forecast and no frozen file was changed (SHA-256 of `frozen_prereg.json` as in §7). `MANIFEST.sha256` is also unchanged; its first line is the digest of the version 1 text of this report, which is the file of commit `c21272a`, not the present file.
+
+### 9.1 Input
+
+There were nine judges and ten acts, three finalists, nine single votes and an announced winner, so no quantity is VOID and both (E) and (U) apply to the final vote.
+
+*Scores and votes.* The 90 first-round scores, the totals, the place order and the 27 final-vote cells were read from the organiser's official site (https://www.m-1gp.com/, results data file `2026/final/json/final_control.json`, retrieved 2026-12-21 about 09:30 JST; SHA-256 `c55496301d8286f789c64d1999978c734bd9e72db58c2a190245af7866a7238d`). The nine scores of each act add up to the published total. A secondary tabulation (https://delaymania.com/202612/entame/m1-2026/) agrees with the official file in all 90 scores and all 27 votes.
+
+*Running order.* The official results table is ordered by place and does not print the running order. The running positions were taken from the secondary tabulation above; they agree with the numbering of the official list of the ten first-round videos on the same site. This is weaker than the source rule of §4(c) intended for the scores, and we state it as a limitation. Only Q8 and Q9 depend on the running positions; every other quantity is unchanged by a permutation of the acts.
+
+*Deadline.* By §4(c) the scores are those confirmable by 2026-12-21 23:59 JST, including corrections made by then. The input was retrieved about fourteen hours before that time. The official file will be retrieved again after the deadline; if any cell differs, the scoring will be repeated on the corrected input and reported in a further version, and both inputs will be kept.
+
+The input files are `scripts/prereg/results_2026/scores_2026.csv` (SHA-256 `78bb82636767dcd74b9f4715eb9a5214d9d92cd06e84449e0dae195562eed385`) and `final_2026.csv` (`24295c3a45d7620e378c4b412f1374521b6f155e95fda08067f46413edc5d6d1`). The command was `python3 score_prereg.py frozen_prereg.json results_2026/scores_2026.csv 2026 results_2026/final_2026.csv --winner 7 --published-order 10,3,7,4,9,6,1,8,5,2`; its unedited output is `results_2026/score_prereg.txt`.
+
+### 9.2 First round
+
+**Table 6.** Realised values and scores of Q1–Q18 **[computed]**. "base" and "anchor" are the two parameter sets of the model (M); E is the empirical reference.
+
+| quantity | value | base: 90% | hit | score | anchor: 90% | hit | score | E: 90% | hit | score |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Q1 mean_score | 93.47 | [90.2, 93.32] | no | QS 1.189, IS 6.011 | [90.19, 93.33] | no | QS 1.191, IS 5.811 | [89.68, 93.7] | yes | QS 1.193, IS 4.026 |
+| Q2 sd_score | 2.31 | [2.28, 3.593] | yes | QS 0.37, IS 1.313 | [2.284, 3.58] | yes | QS 0.3744, IS 1.296 | [2.001, 3.794] | yes | QS 0.3657, IS 1.794 |
+| Q3 mean_judge_range | 7.111 | [6.556, 10.89] | yes | QS 0.8157, IS 4.333 | [6.556, 10.78] | yes | QS 0.8335, IS 4.222 | [5.562, 11.16] | yes | QS 0.7534, IS 5.595 |
+| Q4 sd_totals | 16.96 | [11.48, 25.71] | yes | QS 1.131, IS 14.23 | [11.53, 25.68] | yes | QS 1.132, IS 14.15 | [9.093, 21.02] | yes | QS 1.222, IS 11.93 |
+| Q5 tied_total_pairs | 0 | [0, 2] | yes | -ln p 0.6580 | [0, 2] | yes | -ln p 0.6472 | [0, 5] | yes | -ln p 1.0217 |
+| Q6 gap12_per_judge | 0.5556 | [0.1111, 2.889] | yes | QS 0.2537, IS 2.778 | [0.1111, 3] | yes | QS 0.2654, IS 2.889 | [0, 2.683] | yes | QS 0.3786, IS 2.683 |
+| Q7 gap34_per_judge | 1 | [0, 1.778] | yes | QS 0.3016, IS 1.778 | [0, 1.778] | yes | QS 0.2923, IS 1.778 | [0, 1.595] | yes | QS 0.2089, IS 1.595 |
+| Q8 early_finalists | 1 | [0, 2] | yes | -ln p 0.6530 | [0, 2] | yes | -ln p 0.6977 | [0, 2] | yes | -ln p 1.4816 |
+| Q9 mean_finalist_position | 6.667 | [3, 8] | yes | QS 0.6821, IS 5 | [3.333, 8] | yes | QS 0.524, IS 4.667 | [2.807, 8.971] | yes | QS 0.55, IS 6.164 |
+| Q10 strict_cycles | 0 | [0, 2] | yes | -ln p 0.2126 | [0, 2] | yes | -ln p 0.2251 | [0, 1] | yes | -ln p 0.2113 |
+| Q11 draw_cycles | 0 | [0, 5] | yes | -ln p 0.8213 | [0, 5] | yes | -ln p 0.7662 | [0, 6] | yes | -ln p 1.0217 |
+| Q12 condorcet | 1 | {0,1} | yes | -ln p 0.2162 | {0,1} | yes | -ln p 0.2199 | {0,1} | yes | -ln p 0.3365 |
+| Q13 reversed_pairs | 0 | [0, 4] | yes | -ln p 1.3008 | [0, 4] | yes | -ln p 1.4341 | [0, 4] | yes | -ln p 1.2321 |
+| Q14 W_finalists | 0.03922 | [0.01307, 0.7157] | yes | QS 0.1132, IS 0.7026 | [0.01307, 0.7288] | yes | QS 0.1161, IS 0.7157 | [0, 0.7007] | yes | QS 0.1459, IS 0.7007 |
+| Q15 W_all | 0.7258 | [0.3577, 0.767] | yes | QS 0.08457, IS 0.4093 | [0.3633, 0.7715] | yes | QS 0.07997, IS 0.4083 | [0.4164, 0.7639] | yes | QS 0.08804, IS 0.3475 |
+| Q16 radius | 0.5294 | [0, 0.9091] | yes | QS 0.1608, IS 0.9091 | [0, 0.9167] | yes | QS 0.1581, IS 0.9167 | [0, 0.6756] | yes | QS 0.1394, IS 0.6756 |
+| Q17 sets_delta1 | 2 | [2, 10] | yes | -ln p 2.6702 | [2, 10] | yes | -ln p 2.6408 | [2, 9] | yes | -ln p 3.3322 |
+| Q18 loo_changes | 0 | [0, 6] | yes | -ln p 0.7712 | [0, 5] | yes | -ln p 0.7586 | [0, 5] | yes | -ln p 0.6539 |
+
+**Table 7.** Totals over Q1–Q18 (lower QS, IS and log score are better).
+
+| reference | hits | expected hits | sum QS | sum IS | sum log score |
+|---|---|---|---|---|---|
+| (M) base | 17 of 18 | 16.97 | 5.1023 | 37.4671 | 7.3032 |
+| (M) anchor | 17 of 18 | 16.91 | 4.9665 | 36.8538 | 7.3898 |
+| (E) | 18 of 18 | 16.87 | 5.0446 | 35.5118 | 9.2910 |
+
+Differences (E) − (M), positive meaning that the model scored better: for base, QS −0.0577, IS −1.9554, log score +1.9877; for anchor, QS +0.0781, IS −1.3421, log score +1.9012.
+
+- *Coverage.* The number of hits is 17 (base), 17 (anchor) and 18 (E). All three are at or above the expected number and above the rough guide of §4 (fewer than 15 hits).
+- *The one miss.* Q1, the mean score, was 93.47. This is above the upper end of the model's 90% interval for both parameter sets (93.32 and 93.33), by 0.15 and 0.14, and inside the interval of (E), [89.68, 93.70]. It is the only miss, and it is among the quantities closest to the calibration targets (§6).
+- *Quantities not targeted by the calibration.* The cycle counts (Q10, Q11), the reversed pairs (Q13), the radius (Q16, exactly 9/17) and the leave-one-out count (Q18) all fall inside the model's 90% sets; there is no run of misses on one side. Q10, Q11, Q13 and Q18 are 0, the lower end of their sets. Q17 is 2, also the lower end of its set for all three references.
+- *Model against the empirical reference.* The signs are mixed. On the continuous quantities the two are close: (E) has the lower summed interval score for both parameter sets, and the summed grid quantile score favours (E) for base and the model for anchor, by less than 0.08 in either direction out of about 5. On the eight discrete quantities the model has the lower summed log score, by about 1.9 to 2.0 nats; the largest single differences are Q8 (0.65 and 0.70 against 1.48) and Q17 (2.67 and 2.64 against 3.33).
+
+### 9.3 Final vote
+
+The finalists were placed first, second and third in the first round and received 0, 3 and 6 votes; the winner was the act placed third.
+
+**Table 8.** Realised values and scores of F1–F4 **[computed]**.
+
+| quantity | value | E: 90% set | hit | p | -ln p | U: 90% set | hit | p | -ln p |
+|---|---|---|---|---|---|---|---|---|---|
+| F1 winner_is_first | 0 | [0, 1] | yes | 0.7500 | 0.2877 | [0, 1] | yes | 0.5778 | 0.5486 |
+| F2 winner_place | 3 | [1, 3] | yes | 0.3333 | 1.0986 | [1, 3] | yes | 0.2729 | 1.2987 |
+| F3 unanimous | 0 | [0, 0] | yes | 0.9500 | 0.0513 | [0, 0] | yes | 0.9998 | 0.0002 |
+| F4 vote_margin | 3 | [1, 8] | yes | 0.0357 | 3.3322 | [0, 4] | yes | 0.1408 | 1.9602 |
+
+Both references have 4 hits of 4. The summed log score is 4.7698 for (E) and 3.8077 for (U); (U) − (E) = −0.9621, so the uniform reference scored better. The difference comes from F4: a margin of 3 has probability 0.0357 under (E) and 0.1408 under (U). On F1 and F2 (E) scored better; on F3 (U) scored better by 0.05.
+
+### 9.4 Reading
+
+The reading follows §6, which was written before the contest. The values of one contest fell inside the model's 90% sets for 17 of 18 quantities, about the expected number. As §6 states, this agreement does not validate the model or establish its mechanisms as a description of how any judge scores; it shows only that this contest gave no evidence of the kind §6 described (a run of one-sided misses among the quantities not targeted by the calibration). The miss on Q1 is by itself compatible, as §6 lists, with a change of score level, with model misspecification, or with sampling variation, and one contest does not separate these. The comparison with (E) is, as expected, of mixed sign on the continuous quantities; the model's advantage in log score on the discrete quantities is one observation over strongly dependent quantities and has no stated uncertainty. The final-vote comparison is between past frequencies and uniform voting and says nothing about the model.
+
+Limitations of this section: the running order rests on a secondary source checked against the numbering of official videos (§9.1); the input predates the registered deadline for corrections (§9.1); the section has not been refereed.
